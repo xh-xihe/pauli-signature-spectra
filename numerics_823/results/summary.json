@@ -1,0 +1,117 @@
+{
+  "code": {
+    "physical_qubits": 8,
+    "logical_dimension": 2,
+    "minimum_distance_at_least": 3
+  },
+  "units": "s = A1+A2 = (lambda*)^2",
+  "exact_minimum_s": 0,
+  "lower_witness_verification": {
+    "A1": 0.0,
+    "A2": 6.451755260557563e-32,
+    "s": 6.451755260557563e-32,
+    "lambda": 2.540030562918006e-16,
+    "max_kl": 5.551115123125783e-17,
+    "orthogonality": 0.0
+  },
+  "candidate_upper": {
+    "A1": 0.26301111983660214,
+    "A2": 9.600202064262698,
+    "s": 9.8632131840993,
+    "lambda": 3.1405752950851693,
+    "max_kl": 8.049159984299154e-16,
+    "orthogonality": 6.661346162091545e-16
+  },
+  "certified_s_enclosure_for_one_code": [
+    "9.863213184099290",
+    "9.863213184099300"
+  ],
+  "global_upper_optimality_proven": false,
+  "exactly_covered_s_interval": [
+    "0",
+    "s_high"
+  ],
+  "closed_form_s_interval": [
+    "0",
+    "68/7"
+  ],
+  "certified_pi_family": {
+    "attained_s_interval": [
+      "68/7",
+      "s_high"
+    ],
+    "s_high_definition": "Squared signature of the real high anchor enclosed above",
+    "verified_parameter_interval": [
+      "0",
+      "19/100"
+    ],
+    "rational_cells": 190,
+    "proof": "../permutation_invariant/pi_family_proof.md",
+    "verifier": "../permutation_invariant/pi_family.py"
+  },
+  "maximization": {
+    "trials": 54,
+    "accepted": 54,
+    "accepted_by_start": {
+      "family_perturbed": 18,
+      "haar": 18,
+      "pi_perturbed": 18
+    },
+    "accepted_s_range": [
+      9.863213183971066,
+      9.863213184099305
+    ],
+    "largest_kl_residual": 2.4147842940291503e-14
+  },
+  "target_trials": {
+    "trials": 50,
+    "accepted": 38,
+    "accepted_targets": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      8.5,
+      9.0,
+      9.3,
+      9.5,
+      9.7,
+      9.75,
+      9.8,
+      9.85,
+      9.86
+    ],
+    "failed_targets": [
+      0.0,
+      9.865,
+      9.9,
+      10.0,
+      10.2,
+      10.32
+    ],
+    "acceptance_tolerance": 1e-08
+  },
+  "full_space_continuation": {
+    "frames": 170,
+    "s_range": [
+      0.009820170656256056,
+      9.8632131840993
+    ],
+    "largest_kl_residual": 6.557431144053964e-13,
+    "minimum_adjacent_overlap": 0.9625605217065875
+  },
+  "symmetric_continuation": {
+    "frames": 87,
+    "s_range": [
+      9.714285714285726,
+      9.863213184099283
+    ],
+    "largest_kl_residual": 1.4155363479329529e-15
+  }
+}

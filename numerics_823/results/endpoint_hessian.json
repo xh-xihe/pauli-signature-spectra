@@ -1,0 +1,26 @@
+{
+  "s": 9.863213184099283,
+  "max_kl_real_coordinate": 5.828670879282072e-16,
+  "singular_rank_jacobian": 503,
+  "first_nonzero_singular": 0.15799809675780696,
+  "largest_discarded_singular": 8.671090689093509e-15,
+  "tangent_dimension": 521,
+  "stationarity_residual": 1.127823715905142e-13,
+  "hessian_symmetry_residual": 1.2434497875801753e-14,
+  "hessian_min": -27.803799341417673,
+  "hessian_max": 3.7366596265694434e-14,
+  "hessian_positive": 0,
+  "hessian_null": 28,
+  "hessian_negative": 493,
+  "closest_strictly_negative": -3.0186552693784767,
+  "orbit_rank": 28,
+  "orbit_minimum_singular": 1.1085652085449123,
+  "orbit_feasibility_residual": 1.0269562977782698e-15,
+  "orbit_tangent_hessian_residual": 1.078220851582077e-13,
+  "maximum_angle_orbit_to_null_radians": 1.0500789591260348e-14,
+  "finite_difference_hessian_errors": [
+    1.654347535488788e-09,
+    1.3737583186250265e-09,
+    1.4238844782836004e-09
+  ]
+}

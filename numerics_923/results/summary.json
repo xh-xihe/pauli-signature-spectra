@@ -1,0 +1,75 @@
+{
+  "n": 9,
+  "K": 2,
+  "d": 3,
+  "paulis_checked": 351,
+  "s": "A1 + A2 = (lambda*)^2",
+  "exactly_attained_interval": [
+    "0",
+    "987/8 - 33*sqrt(11)"
+  ],
+  "signature_at_upper_witness": 3.731806790051141,
+  "s_at_upper_witness": 13.926381918271801,
+  "global_optimality_established": false,
+  "rigorous_global_upper_bound_rational": "78401178007519064980429/5000000000000000000000",
+  "upper_bound_s_rounded_up": "15.680236",
+  "maximization_blind": {
+    "total": 20,
+    "passed": 20,
+    "accepted_s": [
+      13.926381918271494,
+      13.926381918271792
+    ],
+    "worst_accepted_kl": 3.5806423990242786e-15,
+    "missed_targets": []
+  },
+  "maximization_seeded": {
+    "total": 12,
+    "passed": 12,
+    "accepted_s": [
+      13.926381918271659,
+      13.926381918271785
+    ],
+    "worst_accepted_kl": 1.6375789660054372e-15,
+    "missed_targets": []
+  },
+  "target_sweep": {
+    "total": 16,
+    "passed": 12,
+    "accepted_s": [
+      8.483072212636187e-31,
+      13.924999999999766
+    ],
+    "worst_accepted_kl": 2.7279950086987747e-12,
+    "missed_targets": [
+      13.93,
+      14.0,
+      15.0,
+      15.7
+    ]
+  },
+  "low_endpoint": {
+    "A1": 0.0,
+    "A2": 1.3890769723892939e-32,
+    "s": 1.3890769723892939e-32,
+    "lambda": 1.1785910963473693e-16,
+    "max_kl": 2.2551405187698492e-17,
+    "orthogonality": 2.220446049250313e-16
+  },
+  "high_endpoint": {
+    "A1": 6.933347799794049e-33,
+    "A2": 13.926381918271796,
+    "s": 13.926381918271796,
+    "lambda": 3.7318067900511402,
+    "max_kl": 1.1449174941446927e-16,
+    "orthogonality": 6.661338147750939e-16
+  },
+  "code_s_13_5": {
+    "A1": 6.933721019250435e-33,
+    "A2": 13.499999999999973,
+    "s": 13.499999999999973,
+    "lambda": 3.6742346141747637,
+    "max_kl": 8.132557061122013e-17,
+    "orthogonality": 8.881784197015734e-16
+  }
+}

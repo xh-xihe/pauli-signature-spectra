@@ -1,0 +1,3286 @@
+{
+  "seed": 9237819,
+  "starts": 164,
+  "records": [
+    {
+      "start": 0,
+      "kind": "min",
+      "initial_residual": 7.991219249291374e-14,
+      "s": 12.375,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 140,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 0,
+      "kind": "max",
+      "initial_residual": 7.991219249291374e-14,
+      "s": 13.926381918274219,
+      "reduced_residual": 1.0302869668521453e-13,
+      "accepted": true,
+      "iterations": 36,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 1,
+      "kind": "min",
+      "initial_residual": 5.992428775414282e-14,
+      "s": 12.413536438705268,
+      "reduced_residual": 9.992007221626409e-15,
+      "accepted": true,
+      "iterations": 100,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 1,
+      "kind": "max",
+      "initial_residual": 5.992428775414282e-14,
+      "s": 13.926381918272723,
+      "reduced_residual": 3.574918139293004e-14,
+      "accepted": true,
+      "iterations": 116,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 2,
+      "kind": "min",
+      "initial_residual": 8.264882196636758e-14,
+      "s": 12.375,
+      "reduced_residual": 5.551115123125783e-17,
+      "accepted": true,
+      "iterations": 159,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 2,
+      "kind": "max",
+      "initial_residual": 8.264882196636758e-14,
+      "s": 13.926381918272842,
+      "reduced_residual": 4.707345624410664e-14,
+      "accepted": true,
+      "iterations": 25,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 3,
+      "kind": "min",
+      "initial_residual": 2.2361973384121825e-13,
+      "s": 12.383769278156937,
+      "reduced_residual": 0.00013549758109299148,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 3,
+      "kind": "max",
+      "initial_residual": 2.2361973384121825e-13,
+      "s": 13.926381918273059,
+      "reduced_residual": 5.995204332975845e-14,
+      "accepted": true,
+      "iterations": 36,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 4,
+      "kind": "min",
+      "initial_residual": 4.102622384180283e-14,
+      "s": 12.375000000000092,
+      "reduced_residual": 1.5543122344752192e-15,
+      "accepted": true,
+      "iterations": 86,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 4,
+      "kind": "max",
+      "initial_residual": 4.102622384180283e-14,
+      "s": 13.926381918272568,
+      "reduced_residual": 3.108624468950438e-14,
+      "accepted": true,
+      "iterations": 113,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 5,
+      "kind": "min",
+      "initial_residual": 9.560103367513616e-15,
+      "s": 12.375000000013712,
+      "reduced_residual": 7.860379014346108e-14,
+      "accepted": true,
+      "iterations": 254,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 5,
+      "kind": "max",
+      "initial_residual": 9.560103367513616e-15,
+      "s": 13.926381918272712,
+      "reduced_residual": 4.529709940470639e-14,
+      "accepted": true,
+      "iterations": 28,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 6,
+      "kind": "min",
+      "initial_residual": 1.2131962101591398e-13,
+      "s": 12.395376375508281,
+      "reduced_residual": 0.00010582241136591897,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 6,
+      "kind": "max",
+      "initial_residual": 1.2131962101591398e-13,
+      "s": 13.926381918272927,
+      "reduced_residual": 4.796163466380676e-14,
+      "accepted": true,
+      "iterations": 58,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 7,
+      "kind": "min",
+      "initial_residual": 1.2026411757855225e-14,
+      "s": 12.413536438703845,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 77,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 7,
+      "kind": "max",
+      "initial_residual": 1.2026411757855225e-14,
+      "s": 13.926381918272583,
+      "reduced_residual": 3.4861002973229915e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 8,
+      "kind": "min",
+      "initial_residual": 8.77491206747945e-14,
+      "s": 12.413536438704483,
+      "reduced_residual": 5.773159728050814e-15,
+      "accepted": true,
+      "iterations": 214,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 8,
+      "kind": "max",
+      "initial_residual": 8.77491206747945e-14,
+      "s": 13.926381918272321,
+      "reduced_residual": 2.4424906541753444e-14,
+      "accepted": true,
+      "iterations": 35,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 9,
+      "kind": "min",
+      "initial_residual": 3.457997777012167e-14,
+      "s": 12.374999999999998,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 103,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 9,
+      "kind": "max",
+      "initial_residual": 3.457997777012167e-14,
+      "s": 13.926381918273705,
+      "reduced_residual": 8.770761894538737e-14,
+      "accepted": true,
+      "iterations": 55,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 10,
+      "kind": "min",
+      "initial_residual": 6.422221487274728e-14,
+      "s": 12.374999999999993,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 139,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 10,
+      "kind": "max",
+      "initial_residual": 6.422221487274728e-14,
+      "s": 13.926381918272314,
+      "reduced_residual": 2.2648549702353193e-14,
+      "accepted": true,
+      "iterations": 58,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 11,
+      "kind": "min",
+      "initial_residual": 1.3573544083550073e-13,
+      "s": 12.413536438703858,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 216,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 11,
+      "kind": "max",
+      "initial_residual": 1.3573544083550073e-13,
+      "s": 13.926381918272956,
+      "reduced_residual": 5.240252676230739e-14,
+      "accepted": true,
+      "iterations": 41,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 12,
+      "kind": "min",
+      "initial_residual": 4.638650574761982e-15,
+      "s": 12.413560907073224,
+      "reduced_residual": 5.822948951905715e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 12,
+      "kind": "max",
+      "initial_residual": 4.638650574761982e-15,
+      "s": 13.926381918272885,
+      "reduced_residual": 4.8405723873656825e-14,
+      "accepted": true,
+      "iterations": 40,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 13,
+      "kind": "min",
+      "initial_residual": 2.071372181242763e-13,
+      "s": 12.375000000000426,
+      "reduced_residual": 1.6209256159527285e-14,
+      "accepted": true,
+      "iterations": 57,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 13,
+      "kind": "max",
+      "initial_residual": 2.071372181242763e-13,
+      "s": 13.926381918273098,
+      "reduced_residual": 6.150635556423367e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 14,
+      "kind": "min",
+      "initial_residual": 4.239317230592121e-14,
+      "s": 12.37500000000279,
+      "reduced_residual": 4.574118861455645e-14,
+      "accepted": true,
+      "iterations": 175,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 14,
+      "kind": "max",
+      "initial_residual": 4.239317230592121e-14,
+      "s": 13.926381918273327,
+      "reduced_residual": 6.972200594645983e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 15,
+      "kind": "min",
+      "initial_residual": 1.2478791677124572e-13,
+      "s": 12.374999999999996,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 222,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 15,
+      "kind": "max",
+      "initial_residual": 1.2478791677124572e-13,
+      "s": 13.92638191827275,
+      "reduced_residual": 4.3076653355456074e-14,
+      "accepted": true,
+      "iterations": 57,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 16,
+      "kind": "min",
+      "initial_residual": 6.094911117122954e-14,
+      "s": 12.395247983167199,
+      "reduced_residual": 4.315035619262275e-06,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 16,
+      "kind": "max",
+      "initial_residual": 6.094911117122954e-14,
+      "s": 13.926381918273966,
+      "reduced_residual": 7.904787935331115e-14,
+      "accepted": true,
+      "iterations": 40,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 17,
+      "kind": "min",
+      "initial_residual": 1.3697355452403454e-13,
+      "s": 12.375000000000618,
+      "reduced_residual": 1.687538997430238e-14,
+      "accepted": true,
+      "iterations": 109,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 17,
+      "kind": "max",
+      "initial_residual": 1.3697355452403454e-13,
+      "s": 13.926381918272366,
+      "reduced_residual": 2.55351295663786e-14,
+      "accepted": true,
+      "iterations": 25,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 18,
+      "kind": "min",
+      "initial_residual": 1.7160628034140254e-13,
+      "s": 12.37500000000069,
+      "reduced_residual": 2.5757174171303632e-14,
+      "accepted": true,
+      "iterations": 49,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 18,
+      "kind": "max",
+      "initial_residual": 1.7160628034140254e-13,
+      "s": 13.926381918272146,
+      "reduced_residual": 1.5987211554602254e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 19,
+      "kind": "min",
+      "initial_residual": 4.64855516536364e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 114,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 19,
+      "kind": "max",
+      "initial_residual": 4.64855516536364e-14,
+      "s": 13.926381918273231,
+      "reduced_residual": 6.23945339839338e-14,
+      "accepted": true,
+      "iterations": 135,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 20,
+      "kind": "min",
+      "initial_residual": 5.85209637384099e-14,
+      "s": 12.413536438703847,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 201,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 20,
+      "kind": "max",
+      "initial_residual": 5.85209637384099e-14,
+      "s": 13.926381918272469,
+      "reduced_residual": 2.531308496145357e-14,
+      "accepted": true,
+      "iterations": 57,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 21,
+      "kind": "min",
+      "initial_residual": 1.3630638613602247e-13,
+      "s": 12.375000000000005,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 92,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 21,
+      "kind": "max",
+      "initial_residual": 1.3630638613602247e-13,
+      "s": 13.92638191827347,
+      "reduced_residual": 7.505107646466058e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 22,
+      "kind": "min",
+      "initial_residual": 9.632951712667545e-14,
+      "s": 12.375000000000535,
+      "reduced_residual": 1.865174681370263e-14,
+      "accepted": true,
+      "iterations": 67,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 22,
+      "kind": "max",
+      "initial_residual": 9.632951712667545e-14,
+      "s": 13.92638191827362,
+      "reduced_residual": 8.415490526658687e-14,
+      "accepted": true,
+      "iterations": 59,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 23,
+      "kind": "min",
+      "initial_residual": 2.3209713672395634e-14,
+      "s": 12.413536438703852,
+      "reduced_residual": 2.7755575615628914e-16,
+      "accepted": true,
+      "iterations": 209,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 23,
+      "kind": "max",
+      "initial_residual": 2.3209713672395634e-14,
+      "s": 13.926381918272627,
+      "reduced_residual": 3.397282455352979e-14,
+      "accepted": true,
+      "iterations": 87,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 24,
+      "kind": "min",
+      "initial_residual": 7.889536782367903e-14,
+      "s": 12.375000000001105,
+      "reduced_residual": 1.6209256159527285e-14,
+      "accepted": true,
+      "iterations": 210,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 24,
+      "kind": "max",
+      "initial_residual": 7.889536782367903e-14,
+      "s": 13.926381918272433,
+      "reduced_residual": 2.886579864025407e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 25,
+      "kind": "min",
+      "initial_residual": 9.436943196773201e-14,
+      "s": 12.375000000000323,
+      "reduced_residual": 6.217248937900877e-15,
+      "accepted": true,
+      "iterations": 131,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 25,
+      "kind": "max",
+      "initial_residual": 9.436943196773201e-14,
+      "s": 13.926381918272636,
+      "reduced_residual": 3.730349362740526e-14,
+      "accepted": true,
+      "iterations": 76,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 26,
+      "kind": "min",
+      "initial_residual": 9.439746577039712e-14,
+      "s": 12.375000000000073,
+      "reduced_residual": 1.3322676295501878e-15,
+      "accepted": true,
+      "iterations": 206,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 26,
+      "kind": "max",
+      "initial_residual": 9.439746577039712e-14,
+      "s": 13.926381918274831,
+      "reduced_residual": 1.2079226507921703e-13,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 27,
+      "kind": "min",
+      "initial_residual": 2.0336510253571305e-13,
+      "s": 12.375000000002903,
+      "reduced_residual": 9.237055564881302e-14,
+      "accepted": true,
+      "iterations": 65,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 27,
+      "kind": "max",
+      "initial_residual": 2.0336510253571305e-13,
+      "s": 13.926381918273073,
+      "reduced_residual": 4.929390229335695e-14,
+      "accepted": true,
+      "iterations": 62,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 28,
+      "kind": "min",
+      "initial_residual": 8.118529181129754e-14,
+      "s": 12.375,
+      "reduced_residual": 1.6653345369377348e-16,
+      "accepted": true,
+      "iterations": 97,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 28,
+      "kind": "max",
+      "initial_residual": 8.118529181129754e-14,
+      "s": 13.926381918273362,
+      "reduced_residual": 6.417089082333405e-14,
+      "accepted": true,
+      "iterations": 50,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 29,
+      "kind": "min",
+      "initial_residual": 3.743744588807501e-14,
+      "s": 12.413843254797023,
+      "reduced_residual": 1.3426110700542893e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 29,
+      "kind": "max",
+      "initial_residual": 3.743744588807501e-14,
+      "s": 13.926381918272561,
+      "reduced_residual": 3.597122599785507e-14,
+      "accepted": true,
+      "iterations": 42,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 30,
+      "kind": "min",
+      "initial_residual": 1.0162358804172901e-13,
+      "s": 12.37500000000015,
+      "reduced_residual": 5.773159728050814e-15,
+      "accepted": true,
+      "iterations": 50,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 30,
+      "kind": "max",
+      "initial_residual": 1.0162358804172901e-13,
+      "s": 13.92638191827409,
+      "reduced_residual": 9.769962616701378e-14,
+      "accepted": true,
+      "iterations": 49,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 31,
+      "kind": "min",
+      "initial_residual": 3.18252368902705e-14,
+      "s": 12.375000000000094,
+      "reduced_residual": 2.220446049250313e-15,
+      "accepted": true,
+      "iterations": 97,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 31,
+      "kind": "max",
+      "initial_residual": 3.18252368902705e-14,
+      "s": 13.926381918273218,
+      "reduced_residual": 7.327471962526033e-14,
+      "accepted": true,
+      "iterations": 32,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 32,
+      "kind": "min",
+      "initial_residual": 4.948819132266635e-14,
+      "s": 12.375094228797892,
+      "reduced_residual": 2.4452203082336865e-06,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 32,
+      "kind": "max",
+      "initial_residual": 4.948819132266635e-14,
+      "s": 13.926381918273947,
+      "reduced_residual": 8.348877145181177e-14,
+      "accepted": true,
+      "iterations": 26,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 33,
+      "kind": "min",
+      "initial_residual": 1.204526106189353e-13,
+      "s": 12.402683185072394,
+      "reduced_residual": 0.00018888934012606384,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 33,
+      "kind": "max",
+      "initial_residual": 1.204526106189353e-13,
+      "s": 13.926381918274174,
+      "reduced_residual": 8.837375276016246e-14,
+      "accepted": true,
+      "iterations": 74,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 34,
+      "kind": "min",
+      "initial_residual": 1.0854199973409726e-13,
+      "s": 12.375,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 155,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 34,
+      "kind": "max",
+      "initial_residual": 1.0854199973409726e-13,
+      "s": 13.926381918272867,
+      "reduced_residual": 4.529709940470639e-14,
+      "accepted": true,
+      "iterations": 54,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 35,
+      "kind": "min",
+      "initial_residual": 4.288911446604948e-15,
+      "s": 12.406243420570334,
+      "reduced_residual": 0.00016421549370670974,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 35,
+      "kind": "max",
+      "initial_residual": 4.288911446604948e-15,
+      "s": 13.926381918272533,
+      "reduced_residual": 3.042011087472929e-14,
+      "accepted": true,
+      "iterations": 37,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 36,
+      "kind": "min",
+      "initial_residual": 4.2123900206259125e-14,
+      "s": 12.413507581218973,
+      "reduced_residual": 7.172040739078511e-14,
+      "accepted": true,
+      "iterations": 205,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 36,
+      "kind": "max",
+      "initial_residual": 4.2123900206259125e-14,
+      "s": 13.926381918273378,
+      "reduced_residual": 7.016609515630989e-14,
+      "accepted": true,
+      "iterations": 42,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 37,
+      "kind": "min",
+      "initial_residual": 7.146931445402885e-14,
+      "s": 12.374999999999998,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 92,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 37,
+      "kind": "max",
+      "initial_residual": 7.146931445402885e-14,
+      "s": 13.926381918273162,
+      "reduced_residual": 5.928590951498336e-14,
+      "accepted": true,
+      "iterations": 28,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 38,
+      "kind": "min",
+      "initial_residual": 8.798517470154366e-14,
+      "s": 12.413536438704227,
+      "reduced_residual": 3.552713678800501e-15,
+      "accepted": true,
+      "iterations": 225,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 38,
+      "kind": "max",
+      "initial_residual": 8.798517470154366e-14,
+      "s": 13.926381918272362,
+      "reduced_residual": 2.4868995751603507e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 39,
+      "kind": "min",
+      "initial_residual": 1.209762887318804e-13,
+      "s": 12.37500000000892,
+      "reduced_residual": 1.1501910535116622e-13,
+      "accepted": true,
+      "iterations": 206,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 39,
+      "kind": "max",
+      "initial_residual": 1.209762887318804e-13,
+      "s": 13.92638191827334,
+      "reduced_residual": 5.440092820663267e-14,
+      "accepted": true,
+      "iterations": 44,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 40,
+      "kind": "min",
+      "initial_residual": 8.371257971383564e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 135,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 40,
+      "kind": "max",
+      "initial_residual": 8.371257971383564e-14,
+      "s": 13.92638191827302,
+      "reduced_residual": 5.084821452783217e-14,
+      "accepted": true,
+      "iterations": 57,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 41,
+      "kind": "min",
+      "initial_residual": 6.079432397256486e-14,
+      "s": 12.374999999999995,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 162,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 41,
+      "kind": "max",
+      "initial_residual": 6.079432397256486e-14,
+      "s": 13.926381918272478,
+      "reduced_residual": 2.886579864025407e-14,
+      "accepted": true,
+      "iterations": 129,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 42,
+      "kind": "min",
+      "initial_residual": 3.6487772342786993e-14,
+      "s": 12.374999999999998,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 129,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 42,
+      "kind": "max",
+      "initial_residual": 3.6487772342786993e-14,
+      "s": 13.926381918272728,
+      "reduced_residual": 3.3306690738754696e-14,
+      "accepted": true,
+      "iterations": 50,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 43,
+      "kind": "min",
+      "initial_residual": 2.878955734992059e-14,
+      "s": 12.375000000000002,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 124,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 43,
+      "kind": "max",
+      "initial_residual": 2.878955734992059e-14,
+      "s": 13.926381918272712,
+      "reduced_residual": 3.9968028886505635e-14,
+      "accepted": true,
+      "iterations": 52,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 44,
+      "kind": "min",
+      "initial_residual": 8.352663749850218e-14,
+      "s": 12.41353643870495,
+      "reduced_residual": 5.10702591327572e-15,
+      "accepted": true,
+      "iterations": 123,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 44,
+      "kind": "max",
+      "initial_residual": 8.352663749850218e-14,
+      "s": 13.92638191827253,
+      "reduced_residual": 3.375077994860476e-14,
+      "accepted": true,
+      "iterations": 37,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 45,
+      "kind": "min",
+      "initial_residual": 1.3496442792290413e-13,
+      "s": 12.41353643870385,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 263,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 45,
+      "kind": "max",
+      "initial_residual": 1.3496442792290413e-13,
+      "s": 13.926381918272561,
+      "reduced_residual": 3.6193270602780103e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 46,
+      "kind": "min",
+      "initial_residual": 1.2229836581714194e-13,
+      "s": 12.374999999999995,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 85,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 46,
+      "kind": "max",
+      "initial_residual": 1.2229836581714194e-13,
+      "s": 13.92638191827186,
+      "reduced_residual": 2.220446049250313e-15,
+      "accepted": true,
+      "iterations": 22,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 47,
+      "kind": "min",
+      "initial_residual": 1.2311160662674197e-14,
+      "s": 12.413536438703956,
+      "reduced_residual": 3.774758283725532e-15,
+      "accepted": true,
+      "iterations": 116,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 47,
+      "kind": "max",
+      "initial_residual": 1.2311160662674197e-14,
+      "s": 13.926381918273204,
+      "reduced_residual": 5.728750807065808e-14,
+      "accepted": true,
+      "iterations": 47,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 48,
+      "kind": "min",
+      "initial_residual": 8.415490526658687e-14,
+      "s": 12.406802383984143,
+      "reduced_residual": 7.095036555915257e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 48,
+      "kind": "max",
+      "initial_residual": 8.415490526658687e-14,
+      "s": 13.926381918272261,
+      "reduced_residual": 1.84297022087776e-14,
+      "accepted": true,
+      "iterations": 56,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 49,
+      "kind": "min",
+      "initial_residual": 3.5591508790534145e-14,
+      "s": 12.375000000000014,
+      "reduced_residual": 8.881784197001252e-16,
+      "accepted": true,
+      "iterations": 161,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 49,
+      "kind": "max",
+      "initial_residual": 3.5591508790534145e-14,
+      "s": 13.926381918272522,
+      "reduced_residual": 2.930988785010413e-14,
+      "accepted": true,
+      "iterations": 56,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 50,
+      "kind": "min",
+      "initial_residual": 1.2616296896084123e-13,
+      "s": 12.399296919242653,
+      "reduced_residual": 0.00020245201077617736,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 50,
+      "kind": "max",
+      "initial_residual": 1.2616296896084123e-13,
+      "s": 13.926381918272531,
+      "reduced_residual": 3.4638958368304884e-14,
+      "accepted": true,
+      "iterations": 28,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 51,
+      "kind": "min",
+      "initial_residual": 3.0698209941636566e-14,
+      "s": 12.375,
+      "reduced_residual": 6.59000086749706e-17,
+      "accepted": true,
+      "iterations": 144,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 51,
+      "kind": "max",
+      "initial_residual": 3.0698209941636566e-14,
+      "s": 13.926381918273373,
+      "reduced_residual": 6.88338275267597e-14,
+      "accepted": true,
+      "iterations": 69,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 52,
+      "kind": "min",
+      "initial_residual": 1.711270032594646e-14,
+      "s": 12.413536438706576,
+      "reduced_residual": 6.483702463810914e-14,
+      "accepted": true,
+      "iterations": 275,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 52,
+      "kind": "max",
+      "initial_residual": 1.711270032594646e-14,
+      "s": 13.926381918272378,
+      "reduced_residual": 2.708944180085382e-14,
+      "accepted": true,
+      "iterations": 32,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 53,
+      "kind": "min",
+      "initial_residual": 1.7262931314839308e-13,
+      "s": 12.375000000000005,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 59,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 53,
+      "kind": "max",
+      "initial_residual": 1.7262931314839308e-13,
+      "s": 13.926381918272407,
+      "reduced_residual": 2.864375403532904e-14,
+      "accepted": true,
+      "iterations": 34,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 54,
+      "kind": "min",
+      "initial_residual": 1.1128944987781608e-13,
+      "s": 12.375000000000005,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 81,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 54,
+      "kind": "max",
+      "initial_residual": 1.1128944987781608e-13,
+      "s": 13.92638191827379,
+      "reduced_residual": 7.949196856316121e-14,
+      "accepted": true,
+      "iterations": 68,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 55,
+      "kind": "min",
+      "initial_residual": 2.2222241408131893e-14,
+      "s": 12.375000000002522,
+      "reduced_residual": 5.573319583618286e-14,
+      "accepted": true,
+      "iterations": 144,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 55,
+      "kind": "max",
+      "initial_residual": 2.2222241408131893e-14,
+      "s": 13.926381918272925,
+      "reduced_residual": 4.707345624410664e-14,
+      "accepted": true,
+      "iterations": 85,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 56,
+      "kind": "min",
+      "initial_residual": 3.820901928186515e-14,
+      "s": 12.375000000000004,
+      "reduced_residual": 4.440892098500626e-16,
+      "accepted": true,
+      "iterations": 137,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 56,
+      "kind": "max",
+      "initial_residual": 3.820901928186515e-14,
+      "s": 13.92638191827247,
+      "reduced_residual": 2.9753977059954195e-14,
+      "accepted": true,
+      "iterations": 63,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 57,
+      "kind": "min",
+      "initial_residual": 5.4095275453849895e-14,
+      "s": 12.414115701331262,
+      "reduced_residual": 6.18656891220315e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 57,
+      "kind": "max",
+      "initial_residual": 5.4095275453849895e-14,
+      "s": 13.926381918272654,
+      "reduced_residual": 3.68594044175552e-14,
+      "accepted": true,
+      "iterations": 53,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 58,
+      "kind": "min",
+      "initial_residual": 3.60851165931592e-14,
+      "s": 12.384185767277916,
+      "reduced_residual": 0.00029564466145481916,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 58,
+      "kind": "max",
+      "initial_residual": 3.60851165931592e-14,
+      "s": 13.926381918272646,
+      "reduced_residual": 3.6193270602780103e-14,
+      "accepted": true,
+      "iterations": 101,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 59,
+      "kind": "min",
+      "initial_residual": 8.549237706656498e-14,
+      "s": 12.375000000002615,
+      "reduced_residual": 3.730349362740526e-14,
+      "accepted": true,
+      "iterations": 95,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 59,
+      "kind": "max",
+      "initial_residual": 8.549237706656498e-14,
+      "s": 13.926381918272991,
+      "reduced_residual": 5.1514348342607263e-14,
+      "accepted": true,
+      "iterations": 63,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 60,
+      "kind": "min",
+      "initial_residual": 1.0175358324003877e-13,
+      "s": 12.375000000002174,
+      "reduced_residual": 1.4432899320127035e-14,
+      "accepted": true,
+      "iterations": 121,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 60,
+      "kind": "max",
+      "initial_residual": 1.0175358324003877e-13,
+      "s": 13.926381918272561,
+      "reduced_residual": 3.352873534367973e-14,
+      "accepted": true,
+      "iterations": 57,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 61,
+      "kind": "min",
+      "initial_residual": 8.110179194886769e-14,
+      "s": 12.408517366842627,
+      "reduced_residual": 2.8058165571387406e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 61,
+      "kind": "max",
+      "initial_residual": 8.110179194886769e-14,
+      "s": 13.9263819182728,
+      "reduced_residual": 4.3520742565306136e-14,
+      "accepted": true,
+      "iterations": 96,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 62,
+      "kind": "min",
+      "initial_residual": 3.0225821845419887e-14,
+      "s": 12.41353643870385,
+      "reduced_residual": 5.551115123125783e-17,
+      "accepted": true,
+      "iterations": 77,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 62,
+      "kind": "max",
+      "initial_residual": 3.0225821845419887e-14,
+      "s": 13.495678791714727,
+      "reduced_residual": 8.610823165611237e-11,
+      "accepted": true,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 63,
+      "kind": "min",
+      "initial_residual": 1.1304533741288279e-13,
+      "s": 12.375000708338128,
+      "reduced_residual": 2.6923970608550007e-08,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 63,
+      "kind": "max",
+      "initial_residual": 1.1304533741288279e-13,
+      "s": 13.926381918273542,
+      "reduced_residual": 7.260858581048524e-14,
+      "accepted": true,
+      "iterations": 65,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 64,
+      "kind": "min",
+      "initial_residual": 2.1579376785097496e-15,
+      "s": 12.375000013118182,
+      "reduced_residual": 1.2689471695637167e-10,
+      "accepted": true,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 64,
+      "kind": "max",
+      "initial_residual": 2.1579376785097496e-15,
+      "s": 13.926381918272513,
+      "reduced_residual": 2.5757174171303632e-14,
+      "accepted": true,
+      "iterations": 45,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 65,
+      "kind": "min",
+      "initial_residual": 1.2973373144230518e-13,
+      "s": 12.375000000000004,
+      "reduced_residual": 1.6653345369377348e-16,
+      "accepted": true,
+      "iterations": 157,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 65,
+      "kind": "max",
+      "initial_residual": 1.2973373144230518e-13,
+      "s": 13.926381918272993,
+      "reduced_residual": 5.773159728050814e-14,
+      "accepted": true,
+      "iterations": 27,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 66,
+      "kind": "min",
+      "initial_residual": 2.5721178659177113e-14,
+      "s": 12.400318131767893,
+      "reduced_residual": 0.00017434103915636712,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 66,
+      "kind": "max",
+      "initial_residual": 2.5721178659177113e-14,
+      "s": 13.926381918272359,
+      "reduced_residual": 2.7533531010703882e-14,
+      "accepted": true,
+      "iterations": 31,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 67,
+      "kind": "min",
+      "initial_residual": 8.588615929561172e-14,
+      "s": 12.375,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 100,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 67,
+      "kind": "max",
+      "initial_residual": 8.588615929561172e-14,
+      "s": 13.926381918272266,
+      "reduced_residual": 2.1760371282653068e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 68,
+      "kind": "min",
+      "initial_residual": 7.517691382181596e-14,
+      "s": 12.37500000000072,
+      "reduced_residual": 6.661338147750939e-15,
+      "accepted": true,
+      "iterations": 127,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 68,
+      "kind": "max",
+      "initial_residual": 7.517691382181596e-14,
+      "s": 13.926381918273051,
+      "reduced_residual": 4.529709940470639e-14,
+      "accepted": true,
+      "iterations": 55,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 69,
+      "kind": "min",
+      "initial_residual": 4.714252827135576e-16,
+      "s": 12.375000000000002,
+      "reduced_residual": 5.551115123125783e-17,
+      "accepted": true,
+      "iterations": 216,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 69,
+      "kind": "max",
+      "initial_residual": 4.714252827135576e-16,
+      "s": 13.926381918273455,
+      "reduced_residual": 7.149836278586008e-14,
+      "accepted": true,
+      "iterations": 47,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 70,
+      "kind": "min",
+      "initial_residual": 5.696681393830829e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 1.3877787807814457e-16,
+      "accepted": true,
+      "iterations": 114,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 70,
+      "kind": "max",
+      "initial_residual": 5.696681393830829e-14,
+      "s": 13.926381918273178,
+      "reduced_residual": 5.595524044110789e-14,
+      "accepted": true,
+      "iterations": 54,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 71,
+      "kind": "min",
+      "initial_residual": 6.097198267475495e-14,
+      "s": 12.374999999999998,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 102,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 71,
+      "kind": "max",
+      "initial_residual": 6.097198267475495e-14,
+      "s": 13.926381918272508,
+      "reduced_residual": 3.530509218307998e-14,
+      "accepted": true,
+      "iterations": 42,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 72,
+      "kind": "min",
+      "initial_residual": 6.801310165133158e-14,
+      "s": 12.413492354902338,
+      "reduced_residual": 1.8307199001199592e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 72,
+      "kind": "max",
+      "initial_residual": 6.801310165133158e-14,
+      "s": 13.926381918272867,
+      "reduced_residual": 4.773959005888173e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 73,
+      "kind": "min",
+      "initial_residual": 9.099800464356936e-14,
+      "s": 12.375000000000039,
+      "reduced_residual": 4.440892098500626e-16,
+      "accepted": true,
+      "iterations": 165,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 73,
+      "kind": "max",
+      "initial_residual": 9.099800464356936e-14,
+      "s": 13.926381918273625,
+      "reduced_residual": 8.060219158778636e-14,
+      "accepted": true,
+      "iterations": 48,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 74,
+      "kind": "min",
+      "initial_residual": 1.0911584136241714e-13,
+      "s": 12.413536438703852,
+      "reduced_residual": 1.3877787807814457e-16,
+      "accepted": true,
+      "iterations": 102,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 74,
+      "kind": "max",
+      "initial_residual": 1.0911584136241714e-13,
+      "s": 13.926381918273558,
+      "reduced_residual": 7.815970093361102e-14,
+      "accepted": true,
+      "iterations": 48,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 75,
+      "kind": "min",
+      "initial_residual": 8.866000154161431e-14,
+      "s": 12.396654349964344,
+      "reduced_residual": 0.00018667340537459332,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 75,
+      "kind": "max",
+      "initial_residual": 8.866000154161431e-14,
+      "s": 13.926381918272828,
+      "reduced_residual": 4.285460875053104e-14,
+      "accepted": true,
+      "iterations": 71,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 76,
+      "kind": "min",
+      "initial_residual": 9.988986551197967e-14,
+      "s": 12.413536438704162,
+      "reduced_residual": 3.1086244689504383e-15,
+      "accepted": true,
+      "iterations": 180,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 76,
+      "kind": "max",
+      "initial_residual": 9.988986551197967e-14,
+      "s": 13.92638191827317,
+      "reduced_residual": 6.128431095930864e-14,
+      "accepted": true,
+      "iterations": 59,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 77,
+      "kind": "min",
+      "initial_residual": 3.378970242271512e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 8.326672684688674e-17,
+      "accepted": true,
+      "iterations": 72,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 77,
+      "kind": "max",
+      "initial_residual": 3.378970242271512e-14,
+      "s": 13.92638191827259,
+      "reduced_residual": 3.4638958368304884e-14,
+      "accepted": true,
+      "iterations": 76,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 78,
+      "kind": "min",
+      "initial_residual": 1.62380525692285e-13,
+      "s": 12.412869971570563,
+      "reduced_residual": 1.884710194577366e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 78,
+      "kind": "max",
+      "initial_residual": 1.62380525692285e-13,
+      "s": 13.926381918272867,
+      "reduced_residual": 5.062616992290714e-14,
+      "accepted": true,
+      "iterations": 32,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 79,
+      "kind": "min",
+      "initial_residual": 9.458870776175702e-14,
+      "s": 12.413007985388013,
+      "reduced_residual": 4.155003271844038e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 79,
+      "kind": "max",
+      "initial_residual": 9.458870776175702e-14,
+      "s": 13.926381918272769,
+      "reduced_residual": 4.440892098500626e-14,
+      "accepted": true,
+      "iterations": 52,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 80,
+      "kind": "min",
+      "initial_residual": 7.642587237933622e-14,
+      "s": 12.41353643870491,
+      "reduced_residual": 7.105427357601002e-15,
+      "accepted": true,
+      "iterations": 135,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 80,
+      "kind": "max",
+      "initial_residual": 7.642587237933622e-14,
+      "s": 13.926381918273837,
+      "reduced_residual": 8.038014698286133e-14,
+      "accepted": true,
+      "iterations": 55,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 81,
+      "kind": "min",
+      "initial_residual": 8.886920621998582e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 56,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 81,
+      "kind": "max",
+      "initial_residual": 8.886920621998582e-14,
+      "s": 13.92638191827249,
+      "reduced_residual": 3.1308289294429414e-14,
+      "accepted": true,
+      "iterations": 27,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 82,
+      "kind": "min",
+      "initial_residual": 8.478620756290287e-14,
+      "s": 12.408023728752163,
+      "reduced_residual": 6.802000522787566e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 82,
+      "kind": "max",
+      "initial_residual": 8.478620756290287e-14,
+      "s": 13.9263819182721,
+      "reduced_residual": 1.4432899320127035e-14,
+      "accepted": true,
+      "iterations": 32,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 83,
+      "kind": "min",
+      "initial_residual": 8.763986012476237e-14,
+      "s": 12.4136433867048,
+      "reduced_residual": 4.876448980883907e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 83,
+      "kind": "max",
+      "initial_residual": 8.763986012476237e-14,
+      "s": 13.926381918274075,
+      "reduced_residual": 8.681944052568724e-14,
+      "accepted": true,
+      "iterations": 87,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 84,
+      "kind": "min",
+      "initial_residual": 1.6781359816334827e-13,
+      "s": 12.377383343227784,
+      "reduced_residual": 7.688901565483519e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 84,
+      "kind": "max",
+      "initial_residual": 1.6781359816334827e-13,
+      "s": 13.92638191827296,
+      "reduced_residual": 5.0182080713057076e-14,
+      "accepted": true,
+      "iterations": 44,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 85,
+      "kind": "min",
+      "initial_residual": 1.0721978860317449e-13,
+      "s": 12.375005754674815,
+      "reduced_residual": 1.931929878296046e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 85,
+      "kind": "max",
+      "initial_residual": 1.0721978860317449e-13,
+      "s": 13.926381918272586,
+      "reduced_residual": 3.6415315207705135e-14,
+      "accepted": true,
+      "iterations": 26,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 86,
+      "kind": "min",
+      "initial_residual": 2.463116914457681e-13,
+      "s": 12.374999999999996,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 58,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 86,
+      "kind": "max",
+      "initial_residual": 2.463116914457681e-13,
+      "s": 13.926381918272465,
+      "reduced_residual": 2.842170943040401e-14,
+      "accepted": true,
+      "iterations": 26,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 87,
+      "kind": "min",
+      "initial_residual": 6.880137282256778e-14,
+      "s": 12.374999999999998,
+      "reduced_residual": 2.8270665956168885e-17,
+      "accepted": true,
+      "iterations": 150,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 87,
+      "kind": "max",
+      "initial_residual": 6.880137282256778e-14,
+      "s": 13.926381918272522,
+      "reduced_residual": 3.419486915845482e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 88,
+      "kind": "min",
+      "initial_residual": 6.711162206238295e-14,
+      "s": 12.375000000000263,
+      "reduced_residual": 3.9968028886505635e-15,
+      "accepted": true,
+      "iterations": 93,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 88,
+      "kind": "max",
+      "initial_residual": 6.711162206238295e-14,
+      "s": 13.926381918273236,
+      "reduced_residual": 5.950795411990839e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 89,
+      "kind": "min",
+      "initial_residual": 2.6019464360871325e-13,
+      "s": 12.375000000000004,
+      "reduced_residual": 6.72915514584114e-17,
+      "accepted": true,
+      "iterations": 221,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 89,
+      "kind": "max",
+      "initial_residual": 2.6019464360871325e-13,
+      "s": 13.926381918273457,
+      "reduced_residual": 6.794564910705958e-14,
+      "accepted": true,
+      "iterations": 129,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 90,
+      "kind": "min",
+      "initial_residual": 2.8232982272424576e-13,
+      "s": 12.375000000000005,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 186,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 90,
+      "kind": "max",
+      "initial_residual": 2.8232982272424576e-13,
+      "s": 13.92638191827276,
+      "reduced_residual": 4.6851411639181606e-14,
+      "accepted": true,
+      "iterations": 34,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 91,
+      "kind": "min",
+      "initial_residual": 4.980764145668589e-14,
+      "s": 12.375000000002363,
+      "reduced_residual": 5.639932965095795e-14,
+      "accepted": true,
+      "iterations": 156,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 91,
+      "kind": "max",
+      "initial_residual": 4.980764145668589e-14,
+      "s": 13.92638191827228,
+      "reduced_residual": 2.1760371282653068e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 92,
+      "kind": "min",
+      "initial_residual": 1.023293795671251e-13,
+      "s": 12.37500000002487,
+      "reduced_residual": 1.0462741784067475e-12,
+      "accepted": true,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 92,
+      "kind": "max",
+      "initial_residual": 1.023293795671251e-13,
+      "s": 13.926381918273876,
+      "reduced_residual": 8.038014698286133e-14,
+      "accepted": true,
+      "iterations": 98,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 93,
+      "kind": "min",
+      "initial_residual": 7.604779246003765e-14,
+      "s": 12.375000000015605,
+      "reduced_residual": 4.070077608275824e-13,
+      "accepted": true,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 93,
+      "kind": "max",
+      "initial_residual": 7.604779246003765e-14,
+      "s": 13.926381918272295,
+      "reduced_residual": 2.353672812205332e-14,
+      "accepted": true,
+      "iterations": 27,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 94,
+      "kind": "min",
+      "initial_residual": 1.6502847186098996e-13,
+      "s": 12.375000000001126,
+      "reduced_residual": 2.6645352591003757e-14,
+      "accepted": true,
+      "iterations": 158,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 94,
+      "kind": "max",
+      "initial_residual": 1.6502847186098996e-13,
+      "s": 13.926381918272522,
+      "reduced_residual": 3.197442310920451e-14,
+      "accepted": true,
+      "iterations": 24,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 95,
+      "kind": "min",
+      "initial_residual": 6.942516015276131e-14,
+      "s": 12.375020824802583,
+      "reduced_residual": 5.043945259242122e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 95,
+      "kind": "max",
+      "initial_residual": 6.942516015276131e-14,
+      "s": 13.9263819182741,
+      "reduced_residual": 8.171241461241152e-14,
+      "accepted": true,
+      "iterations": 37,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 96,
+      "kind": "min",
+      "initial_residual": 5.279155226702372e-14,
+      "s": 12.374999999999993,
+      "reduced_residual": 2.7755575615628914e-16,
+      "accepted": true,
+      "iterations": 73,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 96,
+      "kind": "max",
+      "initial_residual": 5.279155226702372e-14,
+      "s": 13.92638191827316,
+      "reduced_residual": 6.217248937900877e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 97,
+      "kind": "min",
+      "initial_residual": 8.751332991607796e-14,
+      "s": 12.41365213871824,
+      "reduced_residual": 2.0129785673894673e-06,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 97,
+      "kind": "max",
+      "initial_residual": 8.751332991607796e-14,
+      "s": 13.92638191827293,
+      "reduced_residual": 5.040412531798211e-14,
+      "accepted": true,
+      "iterations": 42,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 98,
+      "kind": "min",
+      "initial_residual": 6.206941839902427e-14,
+      "s": 12.412607223849117,
+      "reduced_residual": 3.131268044853641e-08,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 98,
+      "kind": "max",
+      "initial_residual": 6.206941839902427e-14,
+      "s": 13.926381918272043,
+      "reduced_residual": 9.769962616701378e-15,
+      "accepted": true,
+      "iterations": 52,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 99,
+      "kind": "min",
+      "initial_residual": 2.813436678939584e-14,
+      "s": 12.413736101253367,
+      "reduced_residual": 3.2169448638263987e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 99,
+      "kind": "max",
+      "initial_residual": 2.813436678939584e-14,
+      "s": 13.92638191827272,
+      "reduced_residual": 3.375077994860476e-14,
+      "accepted": true,
+      "iterations": 68,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 100,
+      "kind": "min",
+      "initial_residual": 4.161427439675754e-14,
+      "s": 12.403265850298192,
+      "reduced_residual": 0.00012485839599429838,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 100,
+      "kind": "max",
+      "initial_residual": 4.161427439675754e-14,
+      "s": 13.926381918272313,
+      "reduced_residual": 2.4646951146678475e-14,
+      "accepted": true,
+      "iterations": 26,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 101,
+      "kind": "min",
+      "initial_residual": 3.952338256535928e-14,
+      "s": 12.413536438703858,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 110,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 101,
+      "kind": "max",
+      "initial_residual": 3.952338256535928e-14,
+      "s": 13.926381918273025,
+      "reduced_residual": 5.3290705182007514e-14,
+      "accepted": true,
+      "iterations": 78,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 102,
+      "kind": "min",
+      "initial_residual": 7.520800713512637e-14,
+      "s": 12.413536438703852,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 129,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 102,
+      "kind": "max",
+      "initial_residual": 7.520800713512637e-14,
+      "s": 13.92638191827254,
+      "reduced_residual": 3.397282455352979e-14,
+      "accepted": true,
+      "iterations": 72,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 103,
+      "kind": "min",
+      "initial_residual": 1.7227180309388977e-14,
+      "s": 12.398844957791052,
+      "reduced_residual": 0.000156048269959852,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 103,
+      "kind": "max",
+      "initial_residual": 1.7227180309388977e-14,
+      "s": 13.926381918272943,
+      "reduced_residual": 5.3734794391857577e-14,
+      "accepted": true,
+      "iterations": 46,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 104,
+      "kind": "min",
+      "initial_residual": 1.0352829704629585e-13,
+      "s": 12.413536106083594,
+      "reduced_residual": 2.973759016811073e-10,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 104,
+      "kind": "max",
+      "initial_residual": 1.0352829704629585e-13,
+      "s": 13.926381918272478,
+      "reduced_residual": 3.064215547965432e-14,
+      "accepted": true,
+      "iterations": 47,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 105,
+      "kind": "min",
+      "initial_residual": 5.418431378509216e-14,
+      "s": 12.374999999999995,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 125,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 105,
+      "kind": "max",
+      "initial_residual": 5.418431378509216e-14,
+      "s": 13.926381918272448,
+      "reduced_residual": 3.3084646133829665e-14,
+      "accepted": true,
+      "iterations": 25,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 106,
+      "kind": "min",
+      "initial_residual": 1.2548976308580485e-14,
+      "s": 12.375000000000004,
+      "reduced_residual": 4.440892098500626e-16,
+      "accepted": true,
+      "iterations": 65,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 106,
+      "kind": "max",
+      "initial_residual": 1.2548976308580485e-14,
+      "s": 13.926381918272927,
+      "reduced_residual": 5.795364188543317e-14,
+      "accepted": true,
+      "iterations": 23,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 107,
+      "kind": "min",
+      "initial_residual": 2.8239957510972154e-13,
+      "s": 12.375000000000021,
+      "reduced_residual": 4.440892098500626e-16,
+      "accepted": true,
+      "iterations": 108,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 107,
+      "kind": "max",
+      "initial_residual": 2.8239957510972154e-13,
+      "s": 13.926381918272941,
+      "reduced_residual": 5.417888360170764e-14,
+      "accepted": true,
+      "iterations": 44,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 108,
+      "kind": "min",
+      "initial_residual": 9.320322291728189e-14,
+      "s": 12.375,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 246,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 108,
+      "kind": "max",
+      "initial_residual": 9.320322291728189e-14,
+      "s": 13.92638191827342,
+      "reduced_residual": 7.127631818093505e-14,
+      "accepted": true,
+      "iterations": 62,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 109,
+      "kind": "min",
+      "initial_residual": 3.858813030829288e-14,
+      "s": 12.413538587393493,
+      "reduced_residual": 1.760725965027632e-08,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 109,
+      "kind": "max",
+      "initial_residual": 3.858813030829288e-14,
+      "s": 13.926381918272728,
+      "reduced_residual": 4.263256414560601e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 110,
+      "kind": "min",
+      "initial_residual": 4.008236517380894e-14,
+      "s": 12.41121356783899,
+      "reduced_residual": 1.3617235729679322e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 110,
+      "kind": "max",
+      "initial_residual": 4.008236517380894e-14,
+      "s": 13.926381918272611,
+      "reduced_residual": 3.2862601528904634e-14,
+      "accepted": true,
+      "iterations": 52,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 111,
+      "kind": "min",
+      "initial_residual": 4.6577668991288955e-14,
+      "s": 12.413536438704314,
+      "reduced_residual": 5.773159728050814e-15,
+      "accepted": true,
+      "iterations": 91,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 111,
+      "kind": "max",
+      "initial_residual": 4.6577668991288955e-14,
+      "s": 13.926381918273488,
+      "reduced_residual": 7.860379014346108e-14,
+      "accepted": true,
+      "iterations": 35,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 112,
+      "kind": "min",
+      "initial_residual": 7.231067782681073e-14,
+      "s": 12.413536438704558,
+      "reduced_residual": 2.3092638912203256e-14,
+      "accepted": true,
+      "iterations": 95,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 112,
+      "kind": "max",
+      "initial_residual": 7.231067782681073e-14,
+      "s": 13.926381918272892,
+      "reduced_residual": 4.6851411639181606e-14,
+      "accepted": true,
+      "iterations": 168,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 113,
+      "kind": "min",
+      "initial_residual": 7.479669268950557e-14,
+      "s": 12.375000000000682,
+      "reduced_residual": 1.6431300764452317e-14,
+      "accepted": true,
+      "iterations": 131,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 113,
+      "kind": "max",
+      "initial_residual": 7.479669268950557e-14,
+      "s": 13.926381918274014,
+      "reduced_residual": 9.281464485866309e-14,
+      "accepted": true,
+      "iterations": 88,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 114,
+      "kind": "min",
+      "initial_residual": 9.114245162209646e-14,
+      "s": 12.39655277479989,
+      "reduced_residual": 0.0001618599266544063,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 114,
+      "kind": "max",
+      "initial_residual": 9.114245162209646e-14,
+      "s": 13.926381918272796,
+      "reduced_residual": 4.463096558993129e-14,
+      "accepted": true,
+      "iterations": 32,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 115,
+      "kind": "min",
+      "initial_residual": 6.522300759035555e-14,
+      "s": 12.413536438705645,
+      "reduced_residual": 8.215650382226158e-14,
+      "accepted": true,
+      "iterations": 101,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 115,
+      "kind": "max",
+      "initial_residual": 6.522300759035555e-14,
+      "s": 13.926381918272579,
+      "reduced_residual": 3.5083047578154947e-14,
+      "accepted": true,
+      "iterations": 73,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 116,
+      "kind": "min",
+      "initial_residual": 1.0732840962363193e-13,
+      "s": 12.374999999999993,
+      "reduced_residual": 5.551115123125783e-17,
+      "accepted": true,
+      "iterations": 149,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 116,
+      "kind": "max",
+      "initial_residual": 1.0732840962363193e-13,
+      "s": 13.926381918273115,
+      "reduced_residual": 5.3512749786932545e-14,
+      "accepted": true,
+      "iterations": 38,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 117,
+      "kind": "min",
+      "initial_residual": 6.301800444322159e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 1.2333070519646053e-16,
+      "accepted": true,
+      "iterations": 113,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 117,
+      "kind": "max",
+      "initial_residual": 6.301800444322159e-14,
+      "s": 13.92638191827352,
+      "reduced_residual": 7.482903185973555e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 118,
+      "kind": "min",
+      "initial_residual": 1.6511686116547714e-14,
+      "s": 12.376944629867028,
+      "reduced_residual": 7.207062405178988e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 118,
+      "kind": "max",
+      "initial_residual": 1.6511686116547714e-14,
+      "s": 13.926381918272241,
+      "reduced_residual": 1.9539925233402755e-14,
+      "accepted": true,
+      "iterations": 88,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 119,
+      "kind": "min",
+      "initial_residual": 5.6643700724216836e-14,
+      "s": 12.37500000000001,
+      "reduced_residual": 8.326672684688674e-17,
+      "accepted": true,
+      "iterations": 182,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 119,
+      "kind": "max",
+      "initial_residual": 5.6643700724216836e-14,
+      "s": 13.92638191827341,
+      "reduced_residual": 7.149836278586008e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 120,
+      "kind": "min",
+      "initial_residual": 2.7286302406571198e-14,
+      "s": 12.375000000000082,
+      "reduced_residual": 1.9984014443252818e-15,
+      "accepted": true,
+      "iterations": 174,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 120,
+      "kind": "max",
+      "initial_residual": 2.7286302406571198e-14,
+      "s": 13.92638191827226,
+      "reduced_residual": 2.19824158875781e-14,
+      "accepted": true,
+      "iterations": 37,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 121,
+      "kind": "min",
+      "initial_residual": 6.872280522429719e-14,
+      "s": 12.413536438703852,
+      "reduced_residual": 5.551115123125783e-17,
+      "accepted": true,
+      "iterations": 213,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 121,
+      "kind": "max",
+      "initial_residual": 6.872280522429719e-14,
+      "s": 13.926381918273124,
+      "reduced_residual": 5.839773109528323e-14,
+      "accepted": true,
+      "iterations": 47,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 122,
+      "kind": "min",
+      "initial_residual": 9.863984340110914e-14,
+      "s": 12.375000000000004,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 85,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 122,
+      "kind": "max",
+      "initial_residual": 9.863984340110914e-14,
+      "s": 13.926381918272542,
+      "reduced_residual": 2.842170943040401e-14,
+      "accepted": true,
+      "iterations": 77,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 123,
+      "kind": "min",
+      "initial_residual": 5.756446349892905e-14,
+      "s": 12.374999999999998,
+      "reduced_residual": 3.422902063345772e-17,
+      "accepted": true,
+      "iterations": 95,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 123,
+      "kind": "max",
+      "initial_residual": 5.756446349892905e-14,
+      "s": 13.92638191827315,
+      "reduced_residual": 5.551115123125783e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 124,
+      "kind": "min",
+      "initial_residual": 7.442310656635698e-14,
+      "s": 12.412786126636254,
+      "reduced_residual": 0.00011097859220354778,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 124,
+      "kind": "max",
+      "initial_residual": 7.442310656635698e-14,
+      "s": 13.92638191827345,
+      "reduced_residual": 7.749356711883593e-14,
+      "accepted": true,
+      "iterations": 28,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 125,
+      "kind": "min",
+      "initial_residual": 9.127663372004876e-14,
+      "s": 12.375045678396251,
+      "reduced_residual": 7.873330587493399e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 125,
+      "kind": "max",
+      "initial_residual": 9.127663372004876e-14,
+      "s": 13.926381918273314,
+      "reduced_residual": 6.394884621840902e-14,
+      "accepted": true,
+      "iterations": 44,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 126,
+      "kind": "min",
+      "initial_residual": 1.841976490503002e-14,
+      "s": 12.375000000000092,
+      "reduced_residual": 2.220446049250313e-15,
+      "accepted": true,
+      "iterations": 67,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 126,
+      "kind": "max",
+      "initial_residual": 1.841976490503002e-14,
+      "s": 13.926381918273123,
+      "reduced_residual": 5.995204332975845e-14,
+      "accepted": true,
+      "iterations": 115,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 127,
+      "kind": "min",
+      "initial_residual": 4.686939842459787e-14,
+      "s": 12.413536438703863,
+      "reduced_residual": 4.440892098500626e-16,
+      "accepted": true,
+      "iterations": 88,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 127,
+      "kind": "max",
+      "initial_residual": 4.686939842459787e-14,
+      "s": 13.92638191827455,
+      "reduced_residual": 1.0835776720341528e-13,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 128,
+      "kind": "min",
+      "initial_residual": 6.8848085248027274e-15,
+      "s": 12.375000000002345,
+      "reduced_residual": 9.392486788328824e-14,
+      "accepted": true,
+      "iterations": 188,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 128,
+      "kind": "max",
+      "initial_residual": 6.8848085248027274e-15,
+      "s": 13.926381918272263,
+      "reduced_residual": 1.7763568394002505e-14,
+      "accepted": true,
+      "iterations": 63,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 129,
+      "kind": "min",
+      "initial_residual": 1.4016565685892601e-14,
+      "s": 12.413536438704162,
+      "reduced_residual": 2.4424906541753444e-15,
+      "accepted": true,
+      "iterations": 129,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 129,
+      "kind": "max",
+      "initial_residual": 1.4016565685892601e-14,
+      "s": 13.926381918273002,
+      "reduced_residual": 4.973799150320701e-14,
+      "accepted": true,
+      "iterations": 40,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 130,
+      "kind": "min",
+      "initial_residual": 2.070093803772373e-15,
+      "s": 12.375000000000213,
+      "reduced_residual": 4.440892098500626e-15,
+      "accepted": true,
+      "iterations": 78,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 130,
+      "kind": "max",
+      "initial_residual": 2.070093803772373e-15,
+      "s": 13.926381918272785,
+      "reduced_residual": 3.6415315207705135e-14,
+      "accepted": true,
+      "iterations": 21,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 131,
+      "kind": "min",
+      "initial_residual": 1.5012535820732636e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 262,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 131,
+      "kind": "max",
+      "initial_residual": 1.5012535820732636e-14,
+      "s": 13.926381918272453,
+      "reduced_residual": 2.842170943040401e-14,
+      "accepted": true,
+      "iterations": 55,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 132,
+      "kind": "min",
+      "initial_residual": 1.0169642905566434e-13,
+      "s": 12.375000000000002,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 198,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 132,
+      "kind": "max",
+      "initial_residual": 1.0169642905566434e-13,
+      "s": 13.92638191827264,
+      "reduced_residual": 3.68594044175552e-14,
+      "accepted": true,
+      "iterations": 93,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 133,
+      "kind": "min",
+      "initial_residual": 6.693604004404108e-14,
+      "s": 12.375,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 124,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 133,
+      "kind": "max",
+      "initial_residual": 6.693604004404108e-14,
+      "s": 13.926381918272837,
+      "reduced_residual": 4.75175454539567e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 134,
+      "kind": "min",
+      "initial_residual": 2.123214469686013e-13,
+      "s": 12.375000000522249,
+      "reduced_residual": 3.887112853817598e-12,
+      "accepted": true,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 134,
+      "kind": "max",
+      "initial_residual": 2.123214469686013e-13,
+      "s": 13.926381918273723,
+      "reduced_residual": 8.526512829121202e-14,
+      "accepted": true,
+      "iterations": 49,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 135,
+      "kind": "min",
+      "initial_residual": 1.550805428035125e-13,
+      "s": 12.375104793537023,
+      "reduced_residual": 4.5263671588635646e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 135,
+      "kind": "max",
+      "initial_residual": 1.550805428035125e-13,
+      "s": 13.926381918272513,
+      "reduced_residual": 3.5083047578154947e-14,
+      "accepted": true,
+      "iterations": 61,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 136,
+      "kind": "min",
+      "initial_residual": 5.422051696513108e-14,
+      "s": 12.375000000002045,
+      "reduced_residual": 5.617728504603292e-14,
+      "accepted": true,
+      "iterations": 146,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 136,
+      "kind": "max",
+      "initial_residual": 5.422051696513108e-14,
+      "s": 13.926381918273218,
+      "reduced_residual": 6.794564910705958e-14,
+      "accepted": true,
+      "iterations": 27,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 137,
+      "kind": "min",
+      "initial_residual": 1.6729673202320328e-13,
+      "s": 12.375000000001092,
+      "reduced_residual": 5.773159728050814e-15,
+      "accepted": true,
+      "iterations": 178,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 137,
+      "kind": "max",
+      "initial_residual": 1.6729673202320328e-13,
+      "s": 13.926381918272995,
+      "reduced_residual": 4.6629367034256575e-14,
+      "accepted": true,
+      "iterations": 21,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 138,
+      "kind": "min",
+      "initial_residual": 2.273283766576085e-14,
+      "s": 12.413536438714939,
+      "reduced_residual": 9.015010959956271e-14,
+      "accepted": true,
+      "iterations": 125,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 138,
+      "kind": "max",
+      "initial_residual": 2.273283766576085e-14,
+      "s": 13.926381918272213,
+      "reduced_residual": 1.9984014443252818e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 139,
+      "kind": "min",
+      "initial_residual": 3.2732594468125854e-14,
+      "s": 12.411970712261143,
+      "reduced_residual": 4.800708229213413e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 139,
+      "kind": "max",
+      "initial_residual": 3.2732594468125854e-14,
+      "s": 13.926381918272277,
+      "reduced_residual": 2.2426505097428162e-14,
+      "accepted": true,
+      "iterations": 29,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 140,
+      "kind": "min",
+      "initial_residual": 3.677613769070831e-14,
+      "s": 12.374999999999996,
+      "reduced_residual": 3.3306690738754696e-16,
+      "accepted": true,
+      "iterations": 108,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 140,
+      "kind": "max",
+      "initial_residual": 3.677613769070831e-14,
+      "s": 13.926381918274465,
+      "reduced_residual": 1.0347278589506459e-13,
+      "accepted": true,
+      "iterations": 94,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 141,
+      "kind": "min",
+      "initial_residual": 1.8312607196490864e-13,
+      "s": 12.374999999999996,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 41,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 141,
+      "kind": "max",
+      "initial_residual": 1.8312607196490864e-13,
+      "s": 13.92638191827244,
+      "reduced_residual": 3.1530333899354446e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 142,
+      "kind": "min",
+      "initial_residual": 2.8033131371785203e-15,
+      "s": 12.408778022423567,
+      "reduced_residual": 2.904003160830726e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 142,
+      "kind": "max",
+      "initial_residual": 2.8033131371785203e-15,
+      "s": 13.926381918272645,
+      "reduced_residual": 3.863576125695545e-14,
+      "accepted": true,
+      "iterations": 79,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 143,
+      "kind": "min",
+      "initial_residual": 7.642337926543952e-14,
+      "s": 12.375,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 113,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 143,
+      "kind": "max",
+      "initial_residual": 7.642337926543952e-14,
+      "s": 13.926381918272735,
+      "reduced_residual": 4.1300296516055823e-14,
+      "accepted": true,
+      "iterations": 32,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 144,
+      "kind": "min",
+      "initial_residual": 7.274428970203333e-15,
+      "s": 12.413536438711144,
+      "reduced_residual": 5.595524044110789e-14,
+      "accepted": true,
+      "iterations": 125,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 144,
+      "kind": "max",
+      "initial_residual": 7.274428970203333e-15,
+      "s": 13.92638191827276,
+      "reduced_residual": 4.707345624410664e-14,
+      "accepted": true,
+      "iterations": 33,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 145,
+      "kind": "min",
+      "initial_residual": 1.1467031603930405e-13,
+      "s": 12.374999999999995,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 86,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 145,
+      "kind": "max",
+      "initial_residual": 1.1467031603930405e-13,
+      "s": 13.926381918273565,
+      "reduced_residual": 7.149836278586008e-14,
+      "accepted": true,
+      "iterations": 111,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 146,
+      "kind": "min",
+      "initial_residual": 9.281464485866309e-14,
+      "s": 12.413536438703861,
+      "reduced_residual": 4.440892098500626e-16,
+      "accepted": true,
+      "iterations": 121,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 146,
+      "kind": "max",
+      "initial_residual": 9.281464485866309e-14,
+      "s": 13.92638191827343,
+      "reduced_residual": 7.349676423018536e-14,
+      "accepted": true,
+      "iterations": 40,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 147,
+      "kind": "min",
+      "initial_residual": 8.132376776080243e-14,
+      "s": 12.413536438703856,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 99,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 147,
+      "kind": "max",
+      "initial_residual": 8.132376776080243e-14,
+      "s": 13.926381918274323,
+      "reduced_residual": 1.0524914273446484e-13,
+      "accepted": true,
+      "iterations": 72,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 148,
+      "kind": "min",
+      "initial_residual": 6.036176783751403e-13,
+      "s": 12.375000000001771,
+      "reduced_residual": 6.639133687258436e-14,
+      "accepted": true,
+      "iterations": 134,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 148,
+      "kind": "max",
+      "initial_residual": 6.036176783751403e-13,
+      "s": 13.92638191827251,
+      "reduced_residual": 3.6415315207705135e-14,
+      "accepted": true,
+      "iterations": 24,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 149,
+      "kind": "min",
+      "initial_residual": 9.220875173012029e-14,
+      "s": 12.41353643870385,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 98,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 149,
+      "kind": "max",
+      "initial_residual": 9.220875173012029e-14,
+      "s": 13.926381918272684,
+      "reduced_residual": 3.952393967665557e-14,
+      "accepted": true,
+      "iterations": 37,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 150,
+      "kind": "min",
+      "initial_residual": 1.5726309143815342e-13,
+      "s": 12.374999999999995,
+      "reduced_residual": 2.220446049250313e-16,
+      "accepted": true,
+      "iterations": 112,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 150,
+      "kind": "max",
+      "initial_residual": 1.5726309143815342e-13,
+      "s": 13.926381918272366,
+      "reduced_residual": 2.886579864025407e-14,
+      "accepted": true,
+      "iterations": 28,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 151,
+      "kind": "min",
+      "initial_residual": 4.79558014907523e-13,
+      "s": 12.374999999999996,
+      "reduced_residual": 1.1102230246251565e-16,
+      "accepted": true,
+      "iterations": 82,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 151,
+      "kind": "max",
+      "initial_residual": 4.79558014907523e-13,
+      "s": 13.926381918273048,
+      "reduced_residual": 6.217248937900877e-14,
+      "accepted": true,
+      "iterations": 27,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 152,
+      "kind": "min",
+      "initial_residual": 1.2126410986468272e-13,
+      "s": 12.375000000000004,
+      "reduced_residual": 4.440892098500626e-16,
+      "accepted": true,
+      "iterations": 292,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 152,
+      "kind": "max",
+      "initial_residual": 1.2126410986468272e-13,
+      "s": 13.926381918272883,
+      "reduced_residual": 4.707345624410664e-14,
+      "accepted": true,
+      "iterations": 39,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 153,
+      "kind": "min",
+      "initial_residual": 4.581221762365179e-14,
+      "s": 12.38689574189743,
+      "reduced_residual": 0.00033091486320158126,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 153,
+      "kind": "max",
+      "initial_residual": 4.581221762365179e-14,
+      "s": 13.926381918272948,
+      "reduced_residual": 4.574118861455645e-14,
+      "accepted": true,
+      "iterations": 24,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 154,
+      "kind": "min",
+      "initial_residual": 1.8467866125249088e-14,
+      "s": 12.414043881421227,
+      "reduced_residual": 4.331962555736979e-05,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 154,
+      "kind": "max",
+      "initial_residual": 1.8467866125249088e-14,
+      "s": 13.926381918272945,
+      "reduced_residual": 5.1958437552457326e-14,
+      "accepted": true,
+      "iterations": 33,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 155,
+      "kind": "min",
+      "initial_residual": 1.2208263498541797e-13,
+      "s": 12.413536438703852,
+      "reduced_residual": 8.326672684688674e-17,
+      "accepted": true,
+      "iterations": 109,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 155,
+      "kind": "max",
+      "initial_residual": 1.2208263498541797e-13,
+      "s": 13.926381918272357,
+      "reduced_residual": 2.531308496145357e-14,
+      "accepted": true,
+      "iterations": 47,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 156,
+      "kind": "min",
+      "initial_residual": 3.1735137955302367e-13,
+      "s": 12.375000000001634,
+      "reduced_residual": 5.684341886080802e-14,
+      "accepted": true,
+      "iterations": 34,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 156,
+      "kind": "max",
+      "initial_residual": 3.1735137955302367e-13,
+      "s": 13.926381918272961,
+      "reduced_residual": 5.10702591327572e-14,
+      "accepted": true,
+      "iterations": 43,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 157,
+      "kind": "min",
+      "initial_residual": 2.3747400390259187e-13,
+      "s": 12.413536435120994,
+      "reduced_residual": 2.240474472614551e-11,
+      "accepted": true,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 157,
+      "kind": "max",
+      "initial_residual": 2.3747400390259187e-13,
+      "s": 13.926381918272766,
+      "reduced_residual": 3.597122599785507e-14,
+      "accepted": true,
+      "iterations": 28,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 158,
+      "kind": "min",
+      "initial_residual": 2.4430119831964834e-14,
+      "s": 12.41353643870385,
+      "reduced_residual": 8.030196822245556e-17,
+      "accepted": true,
+      "iterations": 134,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 158,
+      "kind": "max",
+      "initial_residual": 2.4430119831964834e-14,
+      "s": 13.926381918271844,
+      "reduced_residual": 1.3322676295501878e-15,
+      "accepted": true,
+      "iterations": 51,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 159,
+      "kind": "min",
+      "initial_residual": 1.3687425305951807e-15,
+      "s": 12.375000000001123,
+      "reduced_residual": 3.375077994860476e-14,
+      "accepted": true,
+      "iterations": 95,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 159,
+      "kind": "max",
+      "initial_residual": 1.3687425305951807e-15,
+      "s": 13.92638191827299,
+      "reduced_residual": 4.6851411639181606e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 160,
+      "kind": "min",
+      "initial_residual": 3.3964193460083405e-13,
+      "s": 12.37500000000444,
+      "reduced_residual": 8.193445921733655e-14,
+      "accepted": true,
+      "iterations": 91,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 160,
+      "kind": "max",
+      "initial_residual": 3.3964193460083405e-13,
+      "s": 13.92638191827241,
+      "reduced_residual": 3.1308289294429414e-14,
+      "accepted": true,
+      "iterations": 27,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 161,
+      "kind": "min",
+      "initial_residual": 3.792854986695286e-14,
+      "s": 12.386528784808267,
+      "reduced_residual": 0.00032416961164538627,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 161,
+      "kind": "max",
+      "initial_residual": 3.792854986695286e-14,
+      "s": 13.926381918272323,
+      "reduced_residual": 2.5757174171303632e-14,
+      "accepted": true,
+      "iterations": 30,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 162,
+      "kind": "min",
+      "initial_residual": 1.261490911730334e-13,
+      "s": 12.375000000000004,
+      "reduced_residual": 1.6653345369377348e-16,
+      "accepted": true,
+      "iterations": 52,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 162,
+      "kind": "max",
+      "initial_residual": 1.261490911730334e-13,
+      "s": 13.92638191827328,
+      "reduced_residual": 6.905587213168474e-14,
+      "accepted": true,
+      "iterations": 31,
+      "optimizer_status": "Optimization terminated successfully"
+    },
+    {
+      "start": 163,
+      "kind": "min",
+      "initial_residual": 4.9904524956900786e-14,
+      "s": 12.37500997360489,
+      "reduced_residual": 3.4324548492392637e-07,
+      "accepted": false,
+      "iterations": 300,
+      "optimizer_status": "Iteration limit reached"
+    },
+    {
+      "start": 163,
+      "kind": "max",
+      "initial_residual": 4.9904524956900786e-14,
+      "s": 13.926381918274346,
+      "reduced_residual": 1.1191048088221578e-13,
+      "accepted": true,
+      "iterations": 38,
+      "optimizer_status": "Optimization terminated successfully"
+    }
+  ]
+}

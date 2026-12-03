@@ -1,0 +1,5 @@
+Verified 190 rational cells, radius 1.0e-04.
+Maximum defect 2.942848808e-05, Lipschitz bound 0.2820233294, self-map radius 5.763082102e-05.
+Three-site logical cross entry has real part <= -0.1237273424.
+high code belongs to cell 0, distance from interpolant <= 5.432997981e-15.
+AAB code belongs to cell 189, distance from interpolant <= 2.891043431e-05.

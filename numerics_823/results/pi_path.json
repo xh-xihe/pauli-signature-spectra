@@ -1,0 +1,14 @@
+{
+  "frames": 87,
+  "targets": 33,
+  "min_score": 9.714285714285726,
+  "max_score": 9.863213184099283,
+  "full_max_residual": 2.88657986901548e-15,
+  "adjacent_min_overlap": 0.999940342872122,
+  "aab_aligned_overlap": [
+    0.9999999999999866,
+    0.9999999999999861
+  ],
+  "aab_aligned_frame_frobenius": 2.3425925843151288e-07,
+  "aab_limit_mean_spin_norm": 3.8762227807784744e-07
+}
