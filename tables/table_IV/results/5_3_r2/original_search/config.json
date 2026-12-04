@@ -1,0 +1,9 @@
+{
+  "kind": "fixed_target",
+  "table": "IV",
+  "row": "r2_n5_K3_dasym",
+  "mode": "unconstrained",
+  "target_s": 0.22,
+  "seed": 155907,
+  "restarts": 50
+}

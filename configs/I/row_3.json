@@ -1,0 +1,53 @@
+{
+  "protocol": "torch-polar-unrestricted",
+  "table": "I",
+  "row": 3,
+  "n": 3,
+  "k": 2,
+  "paulis": [
+    "ZXX",
+    "IXY",
+    "XIX",
+    "YIY",
+    "YIZ",
+    "ZIY",
+    "YZI",
+    "IIZ"
+  ],
+  "modes": [
+    "unconstrained"
+  ],
+  "seed": 155909,
+  "grid_points": 21,
+  "kl_tolerance": 1e-07,
+  "kl_weight": 800,
+  "optimizer": {
+    "lr": 0.8,
+    "history_size": 50,
+    "tolerance_grad": 1e-12,
+    "tolerance_change": 1e-12,
+    "gram_tolerance": 1e-08
+  },
+  "stages": {
+    "feasibility": [
+      8,
+      100
+    ],
+    "endpoint": [
+      8,
+      100
+    ],
+    "endpoint_retry": [
+      16,
+      140
+    ],
+    "target": [
+      5,
+      100
+    ],
+    "target_retry": [
+      12,
+      140
+    ]
+  }
+}

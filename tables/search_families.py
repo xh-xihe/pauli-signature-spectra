@@ -16,6 +16,8 @@ import torch
 import jhrv
 from search import Block, Branch, accepted, polish, run_trial, seed_for, symmetry_error, validate
 from extrema import coordinates, free_endpoint
+from symmetry import operator_word
+from search_config import load_rows, save_config
 
 
 def search_branch(model, name, n, k):
@@ -35,22 +37,23 @@ def search_branch(model, name, n, k):
 
 
 def experiment(job):
-    row, mode, repeats, folder = job
+    c, mode, folder = job
     torch.set_num_threads(1)
-    named = isinstance(row, jhrv.NamedErrorSpec)
-    row_name = row.name if named else row.tag
-    entries = jhrv.build_named_error_ops(row, "detect") if named else jhrv.build_table_error_ops(row, "detect")
-    # A physical Pauli contributes one coordinate, including in the mixed family.
-    ops = np.stack([a for i, (_, a) in enumerate(entries)
-                    if not any(np.array_equal(a, prev) for _, prev in entries[:i])])
-    plan = jhrv.build_mode_backend_plan(row, mode, list(ops), jhrv.SearchConfig())
+    row_name = c["row"]
+    row = jhrv.NamedErrorSpec(row_name, c["n"], c["k"])
+    repeats = c["endpoint_restarts"]
+    ops = np.stack([operator_word(tuple(w)) for w in c["paulis"]])
+    validation = c["validation"]
+    entry_tol = validation["max_matrix_entry"]
+    score_tol = validation["absolute_score_error"]
+    plan = jhrv.build_mode_backend_plan(row, mode, list(ops), jhrv.SearchConfig(penalty_kl=c["kl_weight"]))
     frames, records, sectors = {}, [], []
     usable = []
 
     def record(v, sector, operation, seed, target=None, **metadata):
         stats = validate(v, ops)
         se = symmetry_error(v, mode, row.n)
-        ok = bool(accepted(stats, target) and se <= 2e-8)
+        ok = bool(accepted(stats, target, entry_tol, score_tol) and se <= entry_tol)
         entry = dict(sector=sector, operation=operation, seed=seed, target_s=target,
                      **stats, symmetry_error=se, accepted=ok, **metadata)
         if ok:
@@ -65,13 +68,13 @@ def experiment(job):
         b = search_branch(model, spec.allocation, row.n, row.k)
         sectors.append(b.name)
         for direction, sign in (("min", 1), ("max", -1)):
-            base = seed_for("native", row_name, mode, b.name, direction)
+            base = (seed_for("native", row_name, mode, b.name, direction) + c["seed_offset"]) % 2**32
             model.set_lambda_target(direction)
             candidates = []
             if any(p.numel() for p in model.parameters()):
                 callback = jhrv.numqi.optimize.MinimizeCallback(print_freq=0)
                 jhrv.numqi.optimize.minimize(model, theta0="uniform", num_repeat=repeats,
-                    tol=1e-15, maxiter=125, callback=callback, seed=base, print_every_round=0)
+                    tol=c["optimizer_tolerance"], maxiter=c["endpoint_maxiter"], callback=callback, seed=base, print_every_round=0)
                 with torch.no_grad():
                     for state in callback.history_state:
                         jhrv.numqi.optimize.set_model_flat_parameter(model, state["optim_x"])
@@ -96,13 +99,14 @@ def experiment(job):
                     usable.append((b, v))
         # The historical scan of this row returned only zero. Start new random
         # searches on a geometric grid independent of either reported endpoint.
-        if not named and (row.r, row.n, row.k, mode) == (2, 5, 3, "unconstrained"):
-            for target in (1/16, 1/8, 1/4, 1/2, 1.):
-                base = 155907
+        extra = c.get("extra_search")
+        if extra and mode == extra["mode"]:
+            for target in extra["squared_targets"]:
+                base = extra["seed"]
                 model.set_lambda_target(np.sqrt(target))
                 callback = jhrv.numqi.optimize.MinimizeCallback(print_freq=0)
-                jhrv.numqi.optimize.minimize(model, theta0="uniform", num_repeat=16, tol=1e-15,
-                    maxiter=2200, callback=callback, seed=base, print_every_round=0)
+                jhrv.numqi.optimize.minimize(model, theta0="uniform", num_repeat=extra["restarts"], tol=c["optimizer_tolerance"],
+                    maxiter=extra["maxiter"], callback=callback, seed=base, print_every_round=0)
                 for index, state in enumerate(callback.history_state):
                     jhrv.numqi.optimize.set_model_flat_parameter(model, state["optim_x"])
                     raw = model.build_code().detach().numpy()
@@ -128,7 +132,7 @@ def experiment(job):
         # Use only endpoints found in this run for interior continuation.
         if hi - lo > 1e-5:
             anchors = [ranked[0], ranked[-1]]
-            for i, target in enumerate(np.linspace(lo, hi, 9)[1:-1]):
+            for i, target in enumerate(np.linspace(lo, hi, c["grid_points"])[1:-1]):
                 for b, start in sorted(anchors, key=lambda pair:abs(validate(pair[1],ops)["s"]-target)):
                     seed = seed_for(row_name, mode, b.name, "interior", i)
                     _, v, _ = run_trial(b, ops, target, seed, coordinates(b, start))
@@ -136,7 +140,7 @@ def experiment(job):
                         anchors.append((b, v))
                         break
     folder.mkdir(parents=True, exist_ok=True)
-    data = dict(row=row_name, n=row.n, k=row.k, mode=mode, pauli_count=len(ops),
+    data = dict(config="config.json", row=row_name, n=row.n, k=row.k, mode=mode, pauli_count=len(ops),
                 sectors=sectors, numqi=version("numqi"), torch=version("torch"),
                 numpy=version("numpy"), scipy=version("scipy"), restarts_per_direction=repeats,
                 trials=records)
@@ -156,22 +160,30 @@ def main():
     p.add_argument("table", choices=("III","IV"))
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=1)
-    p.add_argument("--restarts", type=int, default=2)
+    p.add_argument("--restarts", type=int)
+    p.add_argument("--config", type=Path)
     p.add_argument("--row", nargs="+")
     p.add_argument("--mode", choices=jhrv.ALL_MODES)
     args = p.parse_args()
-    if args.jobs < 1 or args.restarts < 1:
+    if args.jobs < 1 or (args.restarts is not None and args.restarts < 1):
         p.error("Jobs and restarts must be positive.")
-    named = args.table == "III"
-    rows = list(jhrv.NAMED_ARTICLE_ERRORS if named else jhrv.PAPER_TABLE_ROWS)
-    if not named:
-        rows.sort(key=lambda row: (row.d != "2", row.n, row.k, row.r or 0))
-    names = [r.name if named else r.tag for r in rows]
-    if args.row and set(args.row) - set(names):
+    rows = load_rows(args.table, args.config)
+    if args.row and set(args.row) - {c["row"] for c in rows}:
         p.error("Unknown row name")
-    tasks = [(row, mode, args.restarts, args.out / name) for name, row in zip(names, rows)
-             if not args.row or name in args.row for mode in jhrv.ALL_MODES[:3 if named else 5]
-             if not args.mode or mode == args.mode]
+    tasks = []
+    for c in rows:
+        if args.row and c["row"] not in args.row:
+            continue
+        if args.mode:
+            if args.mode not in c["modes"]:
+                continue
+            c["modes"] = [args.mode]
+        if args.restarts:
+            c["endpoint_restarts"] = args.restarts
+        folder = args.out/c["row"]
+        folder.mkdir(parents=True, exist_ok=True)
+        save_config(c, folder/"config.json")
+        tasks.extend((c, mode, folder) for mode in c["modes"])
     if not tasks:
         p.error("The selected mode is absent from this table.")
     if args.jobs == 1:

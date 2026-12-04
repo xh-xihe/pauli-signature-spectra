@@ -1,6 +1,6 @@
 # Reproducing the numerical tables
 
-From the repository root, run the following in an environment with Python 3.13. The reference run used 64-bit Windows, Python 3.13.5, NumPy 2.3.2, SciPy 1.16.0, CPU PyTorch 2.6.0 and numqi 0.5.0. Each worker uses one Torch and BLAS thread. The worker count controls elapsed time. Each optimization has its own seed.
+From the repository root, run the following in an environment with Python 3.13. The reference run used a fresh PyPI installation on 64-bit Windows with Python 3.13.5, NumPy 2.3.2, SciPy 1.16.0, CPU PyTorch 2.6.0, numqi 0.5.0 and SymPy 1.13.1. Each worker uses one Torch and BLAS thread. The worker count controls elapsed time. Each optimization has its own seed.
 
 ```bash
 python -m pip install -r tables/search-requirements.txt
@@ -8,6 +8,8 @@ python reproduce_tables.py --jobs 4 --out reproduced
 ```
 
 For a shorter test, use `python reproduce_tables.py --tables III --out example`. The destination starts empty. The command performs the searches, writes measured values and renders each table. The four [reference outputs](from_scratch) are supplied for comparison. The command runs with those outputs removed. It also runs without the earlier target archives, manuscript endpoint list and analytic constructions.
+
+For a single result, pass its JSON file to the same entry point. For example, `python reproduce_tables.py --config configs/IV/r2_n5_K3_dasym.json --out one_row` runs that row in all five symmetry modes. Every result's config is also accepted directly as input. [Configuration index and parameter definitions](../configs/README.md)
 
 To repeat the surrounding population experiment as well, use `python reproduce_tables.py --include-batches --jobs 4 --out full_run`. This also reruns the original random generators on 1,002 unrestricted tuples, 2,000 cyclic tuples, and the two small source batches. Each original batch is saved with a fresh count by outcome. These population runs take substantially longer than the eleven fixed I–II rows.
 
@@ -35,7 +37,7 @@ All calculations use complex double precision for the codewords. For each monito
 | Interior probes | 21 targets between the computed endpoints. Each target uses 5 starts of 100 iterations, then up to 12 starts of 140 iterations if needed. | 7 or 9 targets, as in the source batch. Each target uses 6 starts of 120 iterations, then up to 18 starts of 200 iterations if needed. |
 | Acceptance | Squared Frobenius KL residual at most 1e-7 and Gram Frobenius error at most 1e-8. Interior target tolerance in squared units is `max(0.002, 0.01 * max(1, width))`. | Same. |
 
-The I–II retry weight for interior targets is 1.5 times the base weight. Each row JSON records the seed. For II, the per-tuple seed is `batch_seed * 1000 + 100 * tuple_size + zero_based_index`. The tuples and seeds are available together in [search_examples.py](search_examples.py). For the broader random populations and the small batches from which representative rows were drawn, see the original batch data and commands for [Table I](table_I/README.md) and [Table II](table_II/README.md). Sampling those populations is a separate, longer calculation.
+The I–II retry weight for interior targets is 1.5 times the base weight. Each row JSON records the seed. For II, the per-tuple seed is `batch_seed * 1000 + 100 * tuple_size + zero_based_index`. The tuples and seeds are listed in the [configuration directory](../configs/README.md). For the broader random populations and the small batches from which representative rows were drawn, see the original batch data and commands for [Table I](table_I/README.md) and [Table II](table_II/README.md). Sampling those populations is a separate, longer calculation.
 
 For III–IV, the initial endpoint search uses the polar Stiefel map and the original numqi objectives `10 * KL + s` and `10 * KL - s`. The implementation imposes the selected symmetry through the basis or rank allocation. The soft-symmetry weight is zero. Each direction on each nonfixed branch uses two independent uniform starts, L-BFGS-B with line search, tolerance 1e-15 and a limit of 125 iterations per start. The fixed branches are evaluated directly. Seeds come from SHA-256 of the row, mode, allocation and direction. The restart index and base seed appear in the trial JSON.
 
@@ -44,6 +46,8 @@ The refinement follows an initial candidate with maximum KL entry at most 0.14. 
 The historical unrestricted five-qubit rank-three two-body ZZ run returned only values near zero. That row therefore also receives an independent search on the fixed geometric grid `1/16, 1/8, 1/4, 1/2, 1` in squared units. It uses 16 uniform starts per target, base seed 155907, the original target loss, tolerance 1e-15 and at most 2200 iterations. Feasible projections and free maximizations follow these starts. The final endpoint and the decimal 0.22 are both absent from this input grid. The separate [single-target experiment](table_IV/run_original_5_3_r2.py) uses 50 random starts to answer the narrower question of whether the original model can hit 0.22 when it is specified as a target. [Single-target results](table_IV/results/5_3_r2/original_search/run.json)
 
 For a nondegenerate interval, seven interior targets are interpolated between the measured endpoints. L-BFGS-B and Newton corrections use random starts or compatible candidates from the current run. A near miss can receive up to 200 trust-region least-squares evaluations, with gradient, step and cost tolerances of 1e-14. The maximum absolute squared-score error allowed is 2e-6. The final check applies Pauli operators through computational-basis permutations and phases, independently of the optimization matrices. It also checks the symmetry generators. A witness discovered with stronger symmetry can enter another column once it passes that column's checks. [Interior search and frame verification](render_search.py)
+
+If a target is missed after testing all eligible sectors, the search can try 16 additional initializations per sector, alternating fresh random frames with perturbations of nearby frames at scales 0.05 and 0.35. These retries matter for the five-qubit mixed-error family. The PyPI reference run hit all 35 interior targets for Table III and all 147 for Table IV. Separate runs with a Conda build agreed at manuscript precision. Small differences in unrounded extrema or individual successful starts are expected across numerical libraries.
 
 ## Reading the output
 

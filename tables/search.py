@@ -171,10 +171,10 @@ def run_trial(branch, ops, target, seed, warm=None):
     s = validate(v,ops)
     return s, v, x
 
-def accepted(metrics,target):
-    return (np.isfinite(list(metrics.values())).all() and metrics["orth"] <= KL_TOL
-            and metrics["kl"] <= KL_TOL
-            and (target is None or abs(metrics["s"]-target)<=SCORE_TOL))
+def accepted(metrics,target, matrix_tol=KL_TOL, score_tol=SCORE_TOL):
+    return (np.isfinite(list(metrics.values())).all() and metrics["orth"] <= matrix_tol
+            and metrics["kl"] <= matrix_tol
+            and (target is None or abs(metrics["s"]-target)<=score_tol))
 
 
 def restore_target(branch, ops, target, x):

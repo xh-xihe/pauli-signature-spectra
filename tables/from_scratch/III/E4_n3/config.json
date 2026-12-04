@@ -1,0 +1,43 @@
+{
+  "protocol": "numqi-polar-sector-search",
+  "table": "III",
+  "row": "E4_n3",
+  "n": 3,
+  "k": 2,
+  "paulis": [
+    "XII",
+    "ZII",
+    "IXI",
+    "IZI",
+    "IIX",
+    "IIZ",
+    "XXI",
+    "ZZI",
+    "XIX",
+    "ZIZ",
+    "IXX",
+    "IZZ",
+    "XZI",
+    "XIZ",
+    "ZXI",
+    "IXZ",
+    "ZIX",
+    "IZX"
+  ],
+  "modes": [
+    "unconstrained",
+    "cyclic_basis",
+    "cyclic_projector"
+  ],
+  "seed_offset": 0,
+  "grid_points": 9,
+  "kl_weight": 10,
+  "endpoint_restarts": 2,
+  "endpoint_maxiter": 125,
+  "optimizer_tolerance": 1e-15,
+  "validation": {
+    "max_matrix_entry": 2e-08,
+    "absolute_score_error": 2e-06
+  },
+  "interior_retry_starts": 16
+}

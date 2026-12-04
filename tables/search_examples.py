@@ -6,49 +6,37 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import torch
+from search_config import load_rows, save_config
 from table_I import random_n3_pauli_lambda_scan as unrestricted
 from table_II import random_n3_cyclic_plus1_scan as cyclic
 
 
-# Inputs identify the examples; no endpoint or expected category is supplied.
-TABLE_I = (
-    ("YXY ZXZ IZX ZYZ YIZ XXZ", 155907, 21),
-    ("ZZY IIZ IXZ IIX ZZX IYY XIX", 155908, 21),
-    ("ZXX IXY XIX YIY YIZ ZIY YZI IIZ", 155909, 21),
-)
-# Per-tuple seeds follow the source batch convention seed*1000 + 100*m + index.
-TABLE_II = (
-    ("XXX IZX IXI YYI YIZ", 20260420*1000 + 502, 9),
-    ("XXI YXZ ZZZ YIX IZI IYZ", 314159*1000 + 601, 7),
-    ("XIY ZXY YYZ XXY ZXI", 20260420*1000 + 500, 9),
-    ("IIX YIX IYX YYZ XIX XXY", 314159*1000 + 604, 7),
-    ("IZX XIY XIZ IXZ IYI", 314159*1000 + 500, 7),
-    ("XYI XZY YIZ IZZ XIX IXX", 20260419*1000 + 600 + 794, 9),
-    ("YXX XXI YXZ YIX IZI", 314159*1000 + 501, 7),
-    ("YXX YYI ZII IIZ IZY YIX", 314159*1000 + 602, 7),
-)
-
-
 def run_example(job):
-    table, row, (words, seed, points), outdir = job
+    c, outdir = job
+    table, row, seed, points = c["table"], c["row"], c["seed"], c["grid_points"]
+    words = " ".join(c["paulis"])
+    tol = c["kl_tolerance"]
     torch.set_num_threads(1)
     if table == "I":
-        labels, errors = unrestricted.hermitian_pauli_basis(3)
+        labels, errors = unrestricted.hermitian_pauli_basis(c["n"])
         ids = [labels.index(w) for w in words.split()]
-        result = unrestricted.scan_one_set(errors, ids, K=2, grid_points=points, seed=seed)
+        result = unrestricted.scan_one_set(errors, ids, K=c["k"], grid_points=points, seed=seed,
+                                           tol_kl=tol, mu=c["kl_weight"], protocol=c)
     else:
         labels, all_errors = cyclic.reduced_errors_full()
         errors = all_errors[[labels.index(w) for w in words.split()]]
-        feasibility = cyclic.feasibility_only(errors, 2, seed=seed, tol_kl=1e-7)
+        feasibility = cyclic.feasibility_only(errors, 2, seed=seed, tol_kl=tol, protocol=c)
         result = dict(feasible=feasibility["feasible"], feas_kl=feasibility["feas_kl"])
         if result["feasible"]:
-            result.update(cyclic.endpoint_and_scan(errors, 2, seed, feasibility["theta"], 1e-7, points))
-    record = dict(table=table, row=row, words=words, seed=seed, grid_points=points,
+            result.update(cyclic.endpoint_and_scan(errors, 2, seed, feasibility["theta"], tol, points, protocol=c))
+    config_file = f"row_{row}.config.json"
+    save_config(c, outdir / config_file)
+    record = dict(config=config_file, table=table, row=row, words=words, seed=seed, grid_points=points,
                   torch=str(torch.__version__), result=result)
     (outdir / f"row_{row}.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8")
     validated = [p["lam2"] for p in result.get("scans", []) if p["ok"]]
     for side in ("min", "max"):
-        if result.get(f"best{side}_kl", float("inf")) <= 1e-7:
+        if result.get(f"best{side}_kl", float("inf")) <= tol:
             validated.append(result[f"lam_{side}"])
     summary = dict(row=row, paulis=words, feasible=result["feasible"], seed=seed,
                    min_s=min(validated, default=None), max_s=max(validated, default=None),
@@ -62,11 +50,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", choices=("I", "II"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--config", type=Path)
     parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    rows = TABLE_I if args.table == "I" else TABLE_II
-    jobs = [(args.table, i, row, args.out) for i, row in enumerate(rows, 1)]
+    jobs = [(c, args.out) for c in load_rows(args.table, args.config)]
     if args.jobs == 1:
         results = list(map(run_example, jobs))
     else:

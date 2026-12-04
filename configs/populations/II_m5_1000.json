@@ -1,0 +1,12 @@
+{
+  "kind": "population",
+  "table": "II",
+  "n": 3,
+  "k": 2,
+  "sizes": [
+    5
+  ],
+  "sets_per_size": 1000,
+  "seed": 20260420,
+  "grid_points": 9
+}

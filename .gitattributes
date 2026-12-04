@@ -1,0 +1,2 @@
+reproduce_tables.py text eol=lf
+configs/**/*.json text eol=lf

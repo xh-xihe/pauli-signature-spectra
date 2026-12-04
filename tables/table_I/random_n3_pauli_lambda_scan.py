@@ -104,8 +104,10 @@ def optimize_lbfgs(
     mu: float = 800.0,
     seed: int = 0,
     init_thetas: list[torch.Tensor | None] | None = None,
+    optimizer: dict | None = None,
 ) -> dict[str, Any]:
     """LBFGS over full-rank complex matrices with polar projection inside the objective."""
+    optimizer = optimizer or {}
     torch.manual_seed(seed)
     D = errors.shape[-1]
     best: dict[str, Any] | None = None
@@ -119,11 +121,11 @@ def optimize_lbfgs(
 
         opt = torch.optim.LBFGS(
             [theta],
-            lr=0.8,
+            lr=optimizer.get("lr", 0.8),
             max_iter=iters,
-            tolerance_grad=1e-12,
-            tolerance_change=1e-12,
-            history_size=50,
+            tolerance_grad=optimizer.get("tolerance_grad", 1e-12),
+            tolerance_change=optimizer.get("tolerance_change", 1e-12),
+            history_size=optimizer.get("history_size", 50),
             line_search_fn="strong_wolfe",
         )
 
@@ -161,7 +163,7 @@ def optimize_lbfgs(
             gram_error = torch.linalg.matrix_norm(
                 frame.conj().T @ frame - torch.eye(K, dtype=frame.dtype, device=frame.device)
             )
-            if not torch.isfinite(gram_error) or gram_error > 1e-8:
+            if not torch.isfinite(gram_error) or gram_error > optimizer.get("gram_tolerance", 1e-8):
                 continue
             kl, lam2, alphas = kl_and_lambda2(theta, errors)
             if mode == "feas":
@@ -189,6 +191,11 @@ def optimize_lbfgs(
     return best
 
 
+def _stage(protocol, name, restarts, iterations):
+    restarts, iterations = protocol.get("stages", {}).get(name, (restarts, iterations))
+    return dict(restarts=restarts, iters=iterations, optimizer=protocol.get("optimizer"))
+
+
 def scan_one_set(
     all_paulis: torch.Tensor,
     pauli_indices: list[int],
@@ -197,6 +204,7 @@ def scan_one_set(
     tol_kl: float = 1e-7,
     mu: float = 800.0,
     seed: int = 0,
+    protocol: dict | None = None,
 ) -> dict[str, Any]:
     """
     Scan one random Pauli set:
@@ -204,30 +212,31 @@ def scan_one_set(
       - endpoint search,
       - target scan across [lambda_min^2, lambda_max^2].
     """
+    protocol = protocol or {}
     errors = all_paulis[pauli_indices]
 
-    feas = optimize_lbfgs(errors, K, mode="feas", restarts=8, iters=100, seed=seed)
+    feas = optimize_lbfgs(errors, K, mode="feas", **_stage(protocol, "feasibility", 8, 100), seed=seed)
     if feas["kl"] > tol_kl:
         return {"feasible": False, "feas_kl": float(feas["kl"])}
 
     bestmin = optimize_lbfgs(
-        errors, K, mode="min", restarts=8, iters=100, mu=mu, seed=seed + 100,
+        errors, K, mode="min", **_stage(protocol, "endpoint", 8, 100), mu=mu, seed=seed + 100,
         init_thetas=[feas["theta"]],
     )
     bestmax = optimize_lbfgs(
-        errors, K, mode="max", restarts=8, iters=100, mu=mu, seed=seed + 200,
+        errors, K, mode="max", **_stage(protocol, "endpoint", 8, 100), mu=mu, seed=seed + 200,
         init_thetas=[feas["theta"]],
     )
 
     # Harden endpoint search if needed.
     if bestmin["kl"] > tol_kl:
         bestmin = optimize_lbfgs(
-            errors, K, mode="min", restarts=16, iters=140, mu=2 * mu, seed=seed + 101,
+            errors, K, mode="min", **_stage(protocol, "endpoint_retry", 16, 140), mu=2 * mu, seed=seed + 101,
             init_thetas=[bestmin["theta"], feas["theta"]],
         )
     if bestmax["kl"] > tol_kl:
         bestmax = optimize_lbfgs(
-            errors, K, mode="max", restarts=16, iters=140, mu=2 * mu, seed=seed + 201,
+            errors, K, mode="max", **_stage(protocol, "endpoint_retry", 16, 140), mu=2 * mu, seed=seed + 201,
             init_thetas=[bestmax["theta"], feas["theta"]],
         )
 
@@ -261,13 +270,13 @@ def scan_one_set(
 
     for i, t in enumerate(targets):
         best = optimize_lbfgs(
-            errors, K, mode="target", target=float(t), restarts=5, iters=100, mu=mu,
+            errors, K, mode="target", target=float(t), **_stage(protocol, "target", 5, 100), mu=mu,
             seed=seed + 300 + i, init_thetas=[warm_low, warm_high, warm_mid],
         )
         ok = best["kl"] < tol_kl and abs(best["lam2"] - t) < target_tol
         if not ok:
             best = optimize_lbfgs(
-                errors, K, mode="target", target=float(t), restarts=12, iters=140, mu=1.5 * mu,
+                errors, K, mode="target", target=float(t), **_stage(protocol, "target_retry", 12, 140), mu=1.5 * mu,
                 seed=seed + 600 + i, init_thetas=[best["theta"], warm_low, warm_high, warm_mid],
             )
             ok = best["kl"] < tol_kl and abs(best["lam2"] - t) < target_tol

@@ -1,282 +1,282 @@
 [
  {
   "mode": "unconstrained",
-  "target_s": 0.12499999999999993,
+  "target_s": 0.12499999999999964,
   "trials": [],
-  "achieved_s": 0.12499999999999965,
+  "achieved_s": 0.12499999999999961,
   "frame": "unconstrained.npz/v0010",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.24999999999999986,
+  "target_s": 0.24999999999999928,
   "trials": [],
-  "achieved_s": 0.24999999999999942,
+  "achieved_s": 0.24999999999999933,
   "frame": "unconstrained.npz/v0011",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.3749999999999998,
+  "target_s": 0.3749999999999989,
   "trials": [],
-  "achieved_s": 0.3749999999999989,
+  "achieved_s": 0.37499999999999883,
   "frame": "unconstrained.npz/v0012",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.4999999999999997,
+  "target_s": 0.49999999999999856,
   "trials": [],
-  "achieved_s": 0.4999999999999984,
+  "achieved_s": 0.4999999999999985,
   "frame": "unconstrained.npz/v0013",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.6249999999999997,
+  "target_s": 0.6249999999999982,
   "trials": [],
-  "achieved_s": 0.6249999999999983,
+  "achieved_s": 0.6249999999999981,
   "frame": "unconstrained.npz/v0014",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.7499999999999996,
+  "target_s": 0.7499999999999978,
   "trials": [],
-  "achieved_s": 0.7499999999999979,
+  "achieved_s": 0.7499999999999976,
   "frame": "unconstrained.npz/v0015",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.8749999999999996,
+  "target_s": 0.8749999999999974,
   "trials": [],
-  "achieved_s": 0.8749999999999912,
+  "achieved_s": 0.8749999999999919,
   "frame": "unconstrained.npz/v0016",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.052525512860840715,
+  "target_s": 0.05252551286083511,
   "trials": [],
-  "achieved_s": 0.05252551286084074,
+  "achieved_s": 0.05252551285899554,
   "frame": "cyclic_basis.npz/v0008",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.10505102572168143,
+  "target_s": 0.10505102572167022,
   "trials": [],
-  "achieved_s": 0.1050510257216814,
+  "achieved_s": 0.10505102571799121,
   "frame": "cyclic_basis.npz/v0009",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.15757653858252213,
+  "target_s": 0.1575765385825053,
   "trials": [],
-  "achieved_s": 0.15757653858252202,
+  "achieved_s": 0.15757653857698656,
   "frame": "cyclic_basis.npz/v0010",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.21010205144336286,
+  "target_s": 0.21010205144334043,
   "trials": [],
-  "achieved_s": 0.21010205144336286,
+  "achieved_s": 0.2101020514359821,
   "frame": "cyclic_basis.npz/v0011",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.2626275643042036,
+  "target_s": 0.26262756430417555,
   "trials": [],
-  "achieved_s": 0.26262756430420353,
+  "achieved_s": 0.2626275642949777,
   "frame": "cyclic_basis.npz/v0012",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.31515307716504426,
+  "target_s": 0.3151530771650106,
   "trials": [],
-  "achieved_s": 0.31515307716504426,
+  "achieved_s": 0.3151530771539733,
   "frame": "cyclic_basis.npz/v0013",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.367678590025885,
+  "target_s": 0.36767859002584574,
   "trials": [],
-  "achieved_s": 0.36767859002588504,
+  "achieved_s": 0.36767859001296865,
   "frame": "cyclic_basis.npz/v0014",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.08138559245487749,
+  "target_s": 0.08138559245297454,
   "trials": [],
-  "achieved_s": 0.0813855924548775,
+  "achieved_s": 0.08138559245297453,
+  "frame": "cyclic_projector.npz/v0120",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.16277118490594908,
+  "trials": [],
+  "achieved_s": 0.16277118490594913,
   "frame": "cyclic_projector.npz/v0121",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.16277118490975498,
+  "target_s": 0.2441567773589236,
   "trials": [],
-  "achieved_s": 0.16277118490975495,
+  "achieved_s": 0.24415677735892355,
   "frame": "cyclic_projector.npz/v0122",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.24415677736463248,
+  "target_s": 0.32554236981189816,
   "trials": [],
-  "achieved_s": 0.24415677736463245,
+  "achieved_s": 0.3255423698118981,
   "frame": "cyclic_projector.npz/v0123",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.32554236981950996,
+  "target_s": 0.4069279622648727,
   "trials": [],
-  "achieved_s": 0.3255423698195099,
+  "achieved_s": 0.4069279622505314,
   "frame": "cyclic_projector.npz/v0124",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.40692796227438743,
+  "target_s": 0.4883135547178472,
   "trials": [],
-  "achieved_s": 0.40692796227438743,
+  "achieved_s": 0.48831355471784615,
   "frame": "cyclic_projector.npz/v0125",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.48831355472926496,
+  "target_s": 0.5696991471708218,
   "trials": [],
-  "achieved_s": 0.48831355472926496,
+  "achieved_s": 0.5696991471708218,
   "frame": "cyclic_projector.npz/v0126",
   "hit": true
  },
  {
-  "mode": "cyclic_projector",
-  "target_s": 0.5696991471841424,
+  "mode": "pi_basis",
+  "target_s": 0.042995721686373826,
   "trials": [],
-  "achieved_s": 0.5696991471841422,
-  "frame": "cyclic_projector.npz/v0127",
+  "achieved_s": 0.04299572168637386,
+  "frame": "pi_basis.npz/v0008",
   "hit": true
  },
  {
   "mode": "pi_basis",
-  "target_s": 0.04299572168637383,
+  "target_s": 0.08599144337274765,
   "trials": [],
-  "achieved_s": 0.042995721686373826,
-  "frame": "pi_projector.npz/v0008",
+  "achieved_s": 0.08599144337274764,
+  "frame": "pi_basis.npz/v0009",
   "hit": true
  },
  {
   "mode": "pi_basis",
-  "target_s": 0.08599144337274767,
-  "trials": [],
-  "achieved_s": 0.08599144337274767,
-  "frame": "pi_projector.npz/v0009",
-  "hit": true
- },
- {
-  "mode": "pi_basis",
-  "target_s": 0.1289871650591215,
+  "target_s": 0.12898716505912147,
   "trials": [],
   "achieved_s": 0.12898716505912144,
-  "frame": "pi_projector.npz/v0010",
+  "frame": "pi_basis.npz/v0010",
   "hit": true
  },
  {
   "mode": "pi_basis",
-  "target_s": 0.17198288674549533,
+  "target_s": 0.1719828867454953,
   "trials": [],
-  "achieved_s": 0.1719828867454954,
-  "frame": "pi_projector.npz/v0011",
+  "achieved_s": 0.17198288674549528,
+  "frame": "pi_basis.npz/v0011",
   "hit": true
  },
  {
   "mode": "pi_basis",
-  "target_s": 0.21497860843186917,
+  "target_s": 0.21497860843186914,
   "trials": [],
   "achieved_s": 0.2149786084318691,
-  "frame": "pi_projector.npz/v0012",
+  "frame": "pi_basis.npz/v0012",
   "hit": true
  },
  {
   "mode": "pi_basis",
-  "target_s": 0.257974330118243,
+  "target_s": 0.25797433011824294,
   "trials": [],
-  "achieved_s": 0.257974330118243,
-  "frame": "pi_projector.npz/v0013",
+  "achieved_s": 0.25797433011824306,
+  "frame": "pi_basis.npz/v0013",
   "hit": true
  },
  {
   "mode": "pi_basis",
-  "target_s": 0.30097005180461683,
+  "target_s": 0.3009700518046168,
   "trials": [],
-  "achieved_s": 0.3009700518046169,
-  "frame": "pi_projector.npz/v0014",
+  "achieved_s": 0.3009700518046167,
+  "frame": "pi_basis.npz/v0014",
   "hit": true
  },
  {
   "mode": "pi_projector",
-  "target_s": 0.04299572168637383,
+  "target_s": 0.042995721686373826,
   "trials": [],
-  "achieved_s": 0.042995721686373826,
-  "frame": "pi_projector.npz/v0008",
+  "achieved_s": 0.04299572168637386,
+  "frame": "pi_basis.npz/v0008",
   "hit": true
  },
  {
   "mode": "pi_projector",
-  "target_s": 0.08599144337274767,
+  "target_s": 0.08599144337274765,
   "trials": [],
-  "achieved_s": 0.08599144337274767,
-  "frame": "pi_projector.npz/v0009",
+  "achieved_s": 0.08599144337274764,
+  "frame": "pi_basis.npz/v0009",
   "hit": true
  },
  {
   "mode": "pi_projector",
-  "target_s": 0.1289871650591215,
+  "target_s": 0.12898716505912147,
   "trials": [],
   "achieved_s": 0.12898716505912144,
-  "frame": "pi_projector.npz/v0010",
+  "frame": "pi_basis.npz/v0010",
   "hit": true
  },
  {
   "mode": "pi_projector",
-  "target_s": 0.17198288674549533,
+  "target_s": 0.1719828867454953,
   "trials": [],
-  "achieved_s": 0.1719828867454954,
-  "frame": "pi_projector.npz/v0011",
+  "achieved_s": 0.17198288674549528,
+  "frame": "pi_basis.npz/v0011",
   "hit": true
  },
  {
   "mode": "pi_projector",
-  "target_s": 0.21497860843186917,
+  "target_s": 0.21497860843186914,
   "trials": [],
   "achieved_s": 0.2149786084318691,
-  "frame": "pi_projector.npz/v0012",
+  "frame": "pi_basis.npz/v0012",
   "hit": true
  },
  {
   "mode": "pi_projector",
-  "target_s": 0.257974330118243,
+  "target_s": 0.25797433011824294,
   "trials": [],
-  "achieved_s": 0.257974330118243,
-  "frame": "pi_projector.npz/v0013",
+  "achieved_s": 0.25797433011824306,
+  "frame": "pi_basis.npz/v0013",
   "hit": true
  },
  {
   "mode": "pi_projector",
-  "target_s": 0.30097005180461683,
+  "target_s": 0.3009700518046168,
   "trials": [],
-  "achieved_s": 0.3009700518046169,
-  "frame": "pi_projector.npz/v0014",
+  "achieved_s": 0.3009700518046167,
+  "frame": "pi_basis.npz/v0014",
   "hit": true
  }
 ]

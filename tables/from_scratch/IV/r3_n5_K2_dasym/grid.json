@@ -1,206 +1,209 @@
 [
  {
   "mode": "unconstrained",
-  "target_s": 0.12499999999999986,
+  "target_s": 0.12499999999999975,
   "trials": [
    {
     "sector": "full",
     "seed": 2794627497,
     "start": "unconstrained.npz/v0004",
-    "s": 0.1249999999999947,
-    "kl": 2.041392531206907e-14,
-    "orth": 4.3076653355456074e-14,
+    "restart": 0,
+    "s": 0.12500000000000386,
+    "kl": 2.886316991751268e-14,
+    "orth": 8.43769498715119e-14,
     "symmetry_error": 0.0,
     "accepted": true,
     "least_squares": false
    }
   ],
-  "achieved_s": 0.1249999999999947,
+  "achieved_s": 0.12500000000000386,
   "frame": "interior.npz/v0000",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.24999999999999972,
+  "target_s": 0.2499999999999995,
   "trials": [
    {
     "sector": "full",
     "seed": 2923821970,
     "start": "unconstrained.npz/v0005",
-    "s": 0.24999999999999778,
-    "kl": 5.449219015837261e-15,
-    "orth": 1.2212453270876722e-14,
+    "restart": 0,
+    "s": 0.2499999999999959,
+    "kl": 7.556038893225449e-15,
+    "orth": 1.9317880628477724e-14,
     "symmetry_error": 0.0,
     "accepted": true,
     "least_squares": false
    }
   ],
-  "achieved_s": 0.24999999999999778,
+  "achieved_s": 0.2499999999999959,
   "frame": "interior.npz/v0001",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.37499999999999956,
+  "target_s": 0.3749999999999992,
   "trials": [
    {
     "sector": "full",
     "seed": 201310459,
     "start": "unconstrained.npz/v0006",
-    "s": 0.37499999999999944,
-    "kl": 8.577553490578174e-15,
-    "orth": 1.8207657603852567e-14,
+    "restart": 0,
+    "s": 0.37499999999999184,
+    "kl": 7.882583582208985e-15,
+    "orth": 1.887379141862766e-14,
     "symmetry_error": 0.0,
     "accepted": true,
     "least_squares": false
    }
   ],
-  "achieved_s": 0.37499999999999944,
+  "achieved_s": 0.37499999999999184,
   "frame": "interior.npz/v0002",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.49999999999999944,
+  "target_s": 0.499999999999999,
   "trials": [],
-  "achieved_s": 0.5000019301888415,
+  "achieved_s": 0.5000018536225567,
   "frame": "unconstrained.npz/v0007",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.6249999999999993,
+  "target_s": 0.6249999999999988,
   "trials": [],
-  "achieved_s": 0.6250014476416037,
+  "achieved_s": 0.6250013902169085,
   "frame": "unconstrained.npz/v0008",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.7499999999999991,
+  "target_s": 0.7499999999999984,
   "trials": [],
-  "achieved_s": 0.7500009650944206,
+  "achieved_s": 0.7500009268110748,
   "frame": "unconstrained.npz/v0009",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.874999999999999,
+  "target_s": 0.8749999999999982,
   "trials": [],
-  "achieved_s": 0.8750004825466524,
+  "achieved_s": 0.8750004634056376,
   "frame": "unconstrained.npz/v0010",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.06286200319719168,
+  "target_s": 0.06286200320055017,
   "trials": [],
-  "achieved_s": 0.062862003197193,
+  "achieved_s": 0.06286200320055381,
+  "frame": "cyclic_basis.npz/v0007",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.12572400640110035,
+  "trials": [],
+  "achieved_s": 0.12572400640110043,
   "frame": "cyclic_basis.npz/v0008",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.12572400639438336,
+  "target_s": 0.1885860096016505,
   "trials": [],
-  "achieved_s": 0.12572400639438364,
+  "achieved_s": 0.18858600960165092,
   "frame": "cyclic_basis.npz/v0009",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.18858600959157504,
+  "target_s": 0.2514480128022007,
   "trials": [],
-  "achieved_s": 0.18858600959157512,
+  "achieved_s": 0.2514480128022008,
   "frame": "cyclic_basis.npz/v0010",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.2514480127887667,
+  "target_s": 0.3143100160027509,
   "trials": [],
-  "achieved_s": 0.2514480127887669,
+  "achieved_s": 0.3143100160027547,
   "frame": "cyclic_basis.npz/v0011",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.3143100159859584,
+  "target_s": 0.377172019203301,
   "trials": [],
-  "achieved_s": 0.31431001598595854,
+  "achieved_s": 0.3771720192033006,
   "frame": "cyclic_basis.npz/v0012",
   "hit": true
  },
  {
   "mode": "cyclic_basis",
-  "target_s": 0.3771720191831501,
+  "target_s": 0.4400340224038512,
   "trials": [],
-  "achieved_s": 0.3771720191831499,
+  "achieved_s": 0.4400340224038512,
   "frame": "cyclic_basis.npz/v0013",
   "hit": true
  },
  {
-  "mode": "cyclic_basis",
-  "target_s": 0.4400340223803417,
+  "mode": "cyclic_projector",
+  "target_s": 0.06286200320055017,
   "trials": [],
-  "achieved_s": 0.4400340223803416,
-  "frame": "cyclic_basis.npz/v0014",
+  "achieved_s": 0.06286200320055381,
+  "frame": "cyclic_basis.npz/v0007",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.06286200319719168,
+  "target_s": 0.12572400640110035,
   "trials": [],
-  "achieved_s": 0.062862003197193,
+  "achieved_s": 0.12572400640110043,
   "frame": "cyclic_basis.npz/v0008",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.12572400639438336,
+  "target_s": 0.1885860096016505,
   "trials": [],
-  "achieved_s": 0.12572400639438364,
+  "achieved_s": 0.18858600960165092,
   "frame": "cyclic_basis.npz/v0009",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.18858600959157504,
+  "target_s": 0.2514480128022007,
   "trials": [],
-  "achieved_s": 0.18858600959157512,
+  "achieved_s": 0.2514480128022008,
   "frame": "cyclic_basis.npz/v0010",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.2514480127887667,
+  "target_s": 0.3143100160027509,
   "trials": [],
-  "achieved_s": 0.2514480127887669,
+  "achieved_s": 0.3143100160027547,
   "frame": "cyclic_basis.npz/v0011",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.3143100159859584,
+  "target_s": 0.377172019203301,
   "trials": [],
-  "achieved_s": 0.31431001598595854,
+  "achieved_s": 0.3771720192033006,
   "frame": "cyclic_basis.npz/v0012",
   "hit": true
  },
  {
   "mode": "cyclic_projector",
-  "target_s": 0.3771720191831501,
+  "target_s": 0.4400340224038512,
   "trials": [],
-  "achieved_s": 0.3771720191831499,
+  "achieved_s": 0.4400340224038512,
   "frame": "cyclic_basis.npz/v0013",
-  "hit": true
- },
- {
-  "mode": "cyclic_projector",
-  "target_s": 0.4400340223803417,
-  "trials": [],
-  "achieved_s": 0.4400340223803416,
-  "frame": "cyclic_basis.npz/v0014",
   "hit": true
  }
 ]

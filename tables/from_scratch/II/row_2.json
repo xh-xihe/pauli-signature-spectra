@@ -1,10 +1,11 @@
 {
+  "config": "row_2.config.json",
   "table": "II",
   "row": 2,
   "words": "XXI YXZ ZZZ YIX IZI IYZ",
   "seed": 314159601,
   "grid_points": 7,
-  "torch": "2.6.0",
+  "torch": "2.6.0+cpu",
   "result": {
     "feasible": false,
     "feas_kl": 0.7762127165088175

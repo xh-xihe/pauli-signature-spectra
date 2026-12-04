@@ -81,7 +81,9 @@ def optimize_lbfgs(
     mu: float = 800.0,
     seed: int = 0,
     init_thetas: list[torch.Tensor | None] | None = None,
+    optimizer: dict | None = None,
 ) -> dict[str, Any]:
+    optimizer = optimizer or {}
     torch.manual_seed(seed)
     D = errors.shape[-1]
     best: dict[str, Any] | None = None
@@ -93,11 +95,11 @@ def optimize_lbfgs(
         theta.requires_grad_(True)
         opt = torch.optim.LBFGS(
             [theta],
-            lr=0.8,
+            lr=optimizer.get("lr", 0.8),
             max_iter=iters,
-            tolerance_grad=1e-12,
-            tolerance_change=1e-12,
-            history_size=50,
+            tolerance_grad=optimizer.get("tolerance_grad", 1e-12),
+            tolerance_change=optimizer.get("tolerance_change", 1e-12),
+            history_size=optimizer.get("history_size", 50),
             line_search_fn='strong_wolfe',
         )
         def closure() -> torch.Tensor:
@@ -131,7 +133,7 @@ def optimize_lbfgs(
             gram_error = torch.linalg.matrix_norm(
                 frame.conj().T @ frame - torch.eye(K, dtype=frame.dtype, device=frame.device)
             )
-            if not torch.isfinite(gram_error) or gram_error > 1e-8:
+            if not torch.isfinite(gram_error) or gram_error > optimizer.get("gram_tolerance", 1e-8):
                 continue
             kl, lam2, alphas = kl_and_lambda2(theta, errors)
             if mode == 'feas':
@@ -157,27 +159,34 @@ def optimize_lbfgs(
     return best
 
 
-def feasibility_only(errors: torch.Tensor, K: int, seed: int, tol_kl: float) -> dict[str, Any]:
-    feas = optimize_lbfgs(errors, K, mode='feas', restarts=12, iters=110, seed=seed)
+def _stage(protocol, name, restarts, iterations):
+    restarts, iterations = protocol.get("stages", {}).get(name, (restarts, iterations))
+    return dict(restarts=restarts, iters=iterations, optimizer=protocol.get("optimizer"))
+
+
+def feasibility_only(errors: torch.Tensor, K: int, seed: int, tol_kl: float, protocol: dict | None = None) -> dict[str, Any]:
+    protocol = protocol or {}
+    feas = optimize_lbfgs(errors, K, mode='feas', **_stage(protocol, "feasibility", 12, 110), seed=seed)
     if feas['kl'] <= tol_kl:
         return {'feasible': True, 'feas_kl': feas['kl'], 'theta': feas['theta']}
     # harden if near-feasible or to confirm infeasibility
     if feas['kl'] < 0.2:
-        feas2 = optimize_lbfgs(errors, K, mode='feas', restarts=36, iters=180, seed=seed+17, init_thetas=[feas['theta']])
+        feas2 = optimize_lbfgs(errors, K, mode='feas', **_stage(protocol, "feasibility_retry_near", 36, 180), seed=seed+17, init_thetas=[feas['theta']])
     else:
-        feas2 = optimize_lbfgs(errors, K, mode='feas', restarts=24, iters=150, seed=seed+17, init_thetas=[feas['theta']])
+        feas2 = optimize_lbfgs(errors, K, mode='feas', **_stage(protocol, "feasibility_retry_far", 24, 150), seed=seed+17, init_thetas=[feas['theta']])
     best = feas2 if feas2['kl'] < feas['kl'] else feas
     return {'feasible': best['kl'] <= tol_kl, 'feas_kl': best['kl'], 'theta': best['theta']}
 
 
-def endpoint_and_scan(errors: torch.Tensor, K: int, seed: int, theta0: torch.Tensor, tol_kl: float, grid_points: int, dense: bool = False) -> dict[str, Any]:
-    mu = 1000.0
-    bestmin = optimize_lbfgs(errors, K, mode='min', restarts=12, iters=140, mu=mu, seed=seed+101, init_thetas=[theta0])
-    bestmax = optimize_lbfgs(errors, K, mode='max', restarts=12, iters=140, mu=mu, seed=seed+201, init_thetas=[theta0])
+def endpoint_and_scan(errors: torch.Tensor, K: int, seed: int, theta0: torch.Tensor, tol_kl: float, grid_points: int, dense: bool = False, protocol: dict | None = None) -> dict[str, Any]:
+    protocol = protocol or {}
+    mu = protocol.get("kl_weight", 1000.0)
+    bestmin = optimize_lbfgs(errors, K, mode='min', **_stage(protocol, "endpoint", 12, 140), mu=mu, seed=seed+101, init_thetas=[theta0])
+    bestmax = optimize_lbfgs(errors, K, mode='max', **_stage(protocol, "endpoint", 12, 140), mu=mu, seed=seed+201, init_thetas=[theta0])
     if bestmin['kl'] > tol_kl:
-        bestmin = optimize_lbfgs(errors, K, mode='min', restarts=24, iters=200, mu=2*mu, seed=seed+111, init_thetas=[bestmin['theta'], theta0])
+        bestmin = optimize_lbfgs(errors, K, mode='min', **_stage(protocol, "endpoint_retry", 24, 200), mu=2*mu, seed=seed+111, init_thetas=[bestmin['theta'], theta0])
     if bestmax['kl'] > tol_kl:
-        bestmax = optimize_lbfgs(errors, K, mode='max', restarts=24, iters=200, mu=2*mu, seed=seed+211, init_thetas=[bestmax['theta'], theta0])
+        bestmax = optimize_lbfgs(errors, K, mode='max', **_stage(protocol, "endpoint_retry", 24, 200), mu=2*mu, seed=seed+211, init_thetas=[bestmax['theta'], theta0])
     lam_min = float(bestmin['lam2']); lam_max = float(bestmax['lam2'])
     if lam_min > lam_max:
         lam_min, lam_max = lam_max, lam_min
@@ -198,10 +207,10 @@ def endpoint_and_scan(errors: torch.Tensor, K: int, seed: int, theta0: torch.Ten
     target_tol = max(2e-3, 0.01 * max(1.0, width))
     warm = [bestmin['theta'], bestmax['theta'], theta0]
     for i, t in enumerate(targets):
-        best = optimize_lbfgs(errors, K, mode='target', target=float(t), restarts=6 if not dense else 10, iters=120 if not dense else 160, mu=mu, seed=seed+300+i, init_thetas=warm)
+        best = optimize_lbfgs(errors, K, mode='target', target=float(t), **_stage(protocol, "target", 6 if not dense else 10, 120 if not dense else 160), mu=mu, seed=seed+300+i, init_thetas=warm)
         ok = best['kl'] < tol_kl and abs(best['lam2'] - t) < target_tol
         if not ok:
-            best = optimize_lbfgs(errors, K, mode='target', target=float(t), restarts=18 if not dense else 24, iters=200 if not dense else 240, mu=1.5*mu, seed=seed+600+i, init_thetas=[best['theta']] + warm)
+            best = optimize_lbfgs(errors, K, mode='target', target=float(t), **_stage(protocol, "target_retry", 18 if not dense else 24, 200 if not dense else 240), mu=1.5*mu, seed=seed+600+i, init_thetas=[best['theta']] + warm)
             ok = best['kl'] < tol_kl and abs(best['lam2'] - t) < target_tol
         scans.append({'target': float(t), 'lam2': float(best['lam2']), 'kl': float(best['kl']), 'ok': bool(ok)})
         if ok:

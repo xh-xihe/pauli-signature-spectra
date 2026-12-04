@@ -29,18 +29,25 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("table", choices=("I","II"))
     p.add_argument("out", type=Path)
+    p.add_argument("--config", type=Path)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.table == "I":
-        scanner = "random_n3_pauli_lambda_scan.py"
-        batches = [([6,7,8], 334, 20260420, 21)]
-    else:
-        scanner = "random_n3_cyclic_plus1_scan.py"
-        batches = [([5],1000,20260420,9), ([6],1000,20260419,9),
-                   ([5],3,314159,7), ([6],10,314159,7)]
-    script = Path(__file__).resolve().parents[1]/"codes"/scanner
+    root = Path(__file__).resolve().parents[1]
+    scanner = "random_n3_pauli_lambda_scan.py" if args.table == "I" else "random_n3_cyclic_plus1_scan.py"
+    script = root/"codes"/scanner
+    paths = [args.config] if args.config else sorted((root/"configs"/"populations").glob(args.table+"_*.json"))
+    if not paths:
+        p.error("No population configurations found.")
+    config_dir = args.out/"configs"
+    config_dir.mkdir(exist_ok=True)
     summaries = []
-    for sizes, count, seed, points in batches:
+    for input_path in paths:
+        c = json.loads(input_path.read_text(encoding="utf8"))
+        if c["kind"] != "population" or c["table"] != args.table or (c["n"],c["k"]) != (3,2):
+            p.error("Unsupported population configuration.")
+        sizes, count, seed, points = c["sizes"], c["sets_per_size"], c["seed"], c["grid_points"]
+        config_path = config_dir/input_path.name
+        config_path.write_text(json.dumps(c, indent=2)+"\n", encoding="utf8")
         path = args.out / f"m{'-'.join(map(str,sizes))}_seed{seed}.json"
         subprocess.run([sys.executable, str(script), "--sizes", *map(str,sizes),
                         "--sets-per-size", str(count), "--seed", str(seed), "--grid-points",
@@ -48,7 +55,7 @@ def main():
         data = json.loads(path.read_text(encoding="utf8"))
         for m in sizes:
             rows = [r for r in data["records"] if r["m"] == m]
-            summaries.append(dict(file=path.name, size=m, seed=seed, tuples=len(rows),
+            summaries.append(dict(file=path.name, config="configs/"+config_path.name, size=m, seed=seed, tuples=len(rows),
                                   counts=count_records(rows, args.table)))
     (args.out/"counts.json").write_text(json.dumps(summaries, indent=2)+"\n", encoding="utf8")
 

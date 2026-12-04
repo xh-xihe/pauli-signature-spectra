@@ -1,57 +1,57 @@
 [
  {
   "mode": "unconstrained",
-  "target_s": 0.37500000000462497,
+  "target_s": 0.37500000000000083,
   "trials": [],
-  "achieved_s": 0.37499999999999883,
+  "achieved_s": 0.3749999999999996,
   "frame": "unconstrained.npz/v0010",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 0.7500000000092499,
+  "target_s": 0.7500000000000017,
   "trials": [],
-  "achieved_s": 0.7499999999999981,
+  "achieved_s": 0.7500000000000839,
   "frame": "unconstrained.npz/v0011",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 1.125000000013875,
+  "target_s": 1.1250000000000024,
   "trials": [],
-  "achieved_s": 1.1249999999999973,
+  "achieved_s": 1.1249999999999982,
   "frame": "unconstrained.npz/v0012",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 1.5000000000184999,
+  "target_s": 1.5000000000000033,
   "trials": [],
-  "achieved_s": 1.4999999999999967,
+  "achieved_s": 1.5000000000146412,
   "frame": "unconstrained.npz/v0013",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 1.8750000000231248,
+  "target_s": 1.8750000000000042,
   "trials": [],
-  "achieved_s": 1.874999999999996,
+  "achieved_s": 1.8749999999967133,
   "frame": "unconstrained.npz/v0014",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 2.25000000002775,
+  "target_s": 2.250000000000005,
   "trials": [],
-  "achieved_s": 2.249999999999996,
+  "achieved_s": 2.2499999999999574,
   "frame": "unconstrained.npz/v0015",
   "hit": true
  },
  {
   "mode": "unconstrained",
-  "target_s": 2.625000000032375,
+  "target_s": 2.6250000000000058,
   "trials": [],
-  "achieved_s": 2.6249999999779283,
+  "achieved_s": 2.6249999999999956,
   "frame": "unconstrained.npz/v0016",
   "hit": true
  }
