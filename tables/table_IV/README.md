@@ -16,7 +16,7 @@ Taking equal angles gives every squared score from 0 to 2/9. At zero angles the 
 
 ### Five qubits and rank two with one-body errors
 
-For the cyclic-projector column of `5_2_d2`, the validated frame in cyclic allocation (0,0,1,1,0) has $s=0.6510847396255$ and $\lambda^*=0.806898221355$. Its largest single-entry errors in normalization, scalar compression and cyclic projector symmetry are each below 2e-16. The extension scan accepted all 36 squared-score targets from zero through this witness. The full-sector extrema search and the extension scan provide attainable values, with global optimality open.
+For the cyclic-projector column of `5_2_d2`, an independently validated frame in cyclic allocation (0,0,1,1,0) attains $s=0.6510847396255$ and $\lambda^*=0.806898221355$. Its largest single-entry errors in normalization, scalar compression and cyclic projector symmetry are each below 2e-16. The extension scan accepted all 36 squared-score targets from zero through this witness. The full-sector extrema search and the extension scan provide attainable values, with global optimality open.
 
 [Extension scan and witness key](results/5_2_d2/revised_grid.json) · [Frames for all 36 targets](results/5_2_d2/revised_grid_frames.npz)
 
