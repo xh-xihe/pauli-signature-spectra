@@ -84,13 +84,12 @@ for it in range(args.starts):
             best = score
     if it % 20 == 0:
         print("status", it, vals, time.monotonic() - T, flush=True)
-print(
-    "final",
-    dict(
-        starts=it + 1,
-        corrected_starts=it + 1 - bad_start,
-        accepted=sum(vals.values()),
-        by_value=vals,
-    ),
-    flush=True,
+summary = dict(
+    seed=seed,
+    starts=args.starts,
+    corrected_starts=args.starts - bad_start,
+    accepted=sum(vals.values()),
+    by_value=vals,
 )
+(root / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf8")
+print("final", summary, flush=True)

@@ -11,6 +11,6 @@ Each of the four three-qubit families was searched without symmetry, in the cycl
 | E3 | [0, sqrt(2)] | No feasible frame found | No feasible frame found |
 | E4 | 0 | 0 | 0 |
 
-These are the manuscript values to the precision of the numerical replay. For E1, the nontrivial mixed allocations (1,0,1), (1,1,0) and (0,1,1) also yielded zero. For E2 through E4, the searches found no additional projector-level scalar values. The finite searches support a numerical comparison of the two symmetry conditions.
+For E1, the nontrivial mixed allocations (1,0,1), (1,1,0) and (0,1,1) also yielded zero. For E2 through E4, the searches found no additional projector-level scalar values. The finite searches support a numerical comparison of the two symmetry conditions.
 
 [All cells in squared units](results/cells.csv) · [Results by cyclic allocation](results/sectors.csv) · [Reproduction and verification commands](../README.md)

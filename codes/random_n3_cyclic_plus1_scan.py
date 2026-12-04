@@ -244,7 +244,7 @@ def main() -> None:
     parser.add_argument('--seed', type=int, default=314159)
     parser.add_argument('--grid-points', type=int, default=9)
     parser.add_argument('--tol-kl', type=float, default=1e-7)
-    parser.add_argument('--output', type=str, default='/mnt/data/random_n3_cyclic_plus1_scan_results.json')
+    parser.add_argument('--output', type=str, default='random_n3_cyclic_plus1_scan_results.json')
     parser.add_argument('--dense-rechecks', action='store_true')
     args = parser.parse_args()
 

@@ -28,31 +28,32 @@ The high anchor also has a separate rational certificate for its squared signatu
 
 - **Unrestricted optimization.** All 54 maximization trials reached `s = 9.863213` to six decimal places. The three groups of 18 began from independent complex Haar frames, perturbations of the permutation-invariant candidate, and perturbations of the analytic families. In a separate two-start search at each of 25 prescribed targets, both starts hit all 19 tested positive values from 0.25 through 9.86. Both missed zero, which the analytic construction attains, and all five tested targets from 9.865 through 10.32. Acceptance required the largest compression residual, frame orthogonality error, and any prescribed target error each to be below `1e−8`. [Trial records](results/unrestricted.json) · [Frames in trial order](results/unrestricted_frames.npz)
 - **Unrestricted continuation.** Starting from the best frame, a predictor–corrector sweep saved 170 neighboring frames down to `s = 0.0098201706563`. The largest compression residual was `6.56e−13` and the smallest adjacent principal overlap was `0.96256`. The next requested value, `s ≈ 0.00629207`, failed the continuation tolerance. The zero endpoint comes from the analytic construction. [Continuation records, including the failed step](results/continuation.json) · [Frames](results/continuation_frames.npz)
-- **Permutation-invariant search and continuation.** Of 300 starts in the nine-dimensional Dicke basis, 282 passed the constrained optimizer's acceptance threshold and 279 reached the same six-decimal best value. An independent continuation within this sector saved 87 frames between the best candidate and the Dicke code at `68/7`, including 33 prescribed intermediate targets. The maximum full-space residual was `2.89e−15` and the minimum adjacent principal overlap was `0.99994034`. These are finite samples of the upper branch. [Search log](results/pi_search.log) · [Continuation statistics](results/pi_path.json) · [Frames, labels and residuals](results/pi_path.npz)
+- **Permutation-invariant search and continuation.** Of 300 starts in the nine-dimensional Dicke basis, 282 passed the constrained optimizer's acceptance threshold and 279 reached the same six-decimal best value. An independent continuation within this sector saved 87 frames between the best candidate and the Dicke code at `68/7`, including 33 prescribed intermediate targets. The maximum full-space residual was `2.89e−15` and the minimum adjacent principal overlap was `0.99994034`. These are finite samples of the upper branch. [Seeded rerun counts](results/pi_search_summary.json) · [Continuation statistics](results/pi_path.json) · [Frames, labels and residuals](results/pi_path.npz)
 - **Full-space check at the best frame.** A second implementation ran 70 unrestricted complex starts. Of the 42 passing its `1e−8` real-coordinate residual threshold, 14 reached `s > 9.86320`, including independent complex Haar starts. At the best frame, the Hessian of the constrained objective on the 521-dimensional real linearized constraint kernel has 493 negative directions. Its 28 numerical zero modes coincide with local physical rotations and logical basis changes. The strictly negative eigenvalue closest to zero is `−3.01865527`. This is numerical evidence for a local maximum modulo these symmetries. [Hessian report](results/endpoint_hessian.json) · [Independent implementation, witnesses and records](results/independent_audit.zip)
 
 The summary and plot show the two parts of the proven interval alongside the numerical samples. The saved endpoint frames give the two codewords in the computational basis. The high frame has `A1 ≈ 0.2630111198366` and `A2 ≈ 9.6002020642627`. [Results summary](results/summary.json) · [Range plot](results/range.png) · [Zero endpoint](results/lower_endpoint.npz) · [High endpoint](results/upper_endpoint.npz)
 
 ## Reproduction
 
-Run the commands below from this directory using Python 3.10 or later with NumPy, SciPy, Numba and SymPy. The archived run used Python 3.12.7, NumPy 1.26.4, SciPy 1.13.1 and Numba 0.60.0. The independent audit also uses threadpoolctl. The first command verifies the saved unrestricted frames. The second uses exact arithmetic to verify the entire upper family and its two anchors.
+Run the commands below from this directory in a Python 3.12 environment. They install the Appendix F dependencies, check every saved unrestricted trial, verify the rational enclosure of the upper witness and certify the entire upper family and its two anchors.
 
 ```sh
+python -m pip install -r ../appendix-f-requirements.txt
 python run_search.py --check --out results
+python permutation_invariant/pi_certificate.py
 python permutation_invariant/pi_family.py --verify
 ```
 
-These commands reproduce the searches and continuations in fresh directories on macOS or Linux.
+These commands reproduce the searches and continuations in fresh directories. Run them from this directory with a new destination name.
 
 ```sh
-out=$(mktemp -d)
-python run_search.py --out "$out/unrestricted" --jobs 4
-python trace_unrestricted.py --out "$out/continuation"
-python permutation_invariant/pi_search.py "$out/pi_search" --seed 7819 --starts 300
-python permutation_invariant/pi_trace.py results/upper_endpoint.npz "$out/pi_path"
+python run_search.py --out rerun/unrestricted --jobs 4
+python trace_unrestricted.py --out rerun/continuation
+python permutation_invariant/pi_search.py rerun/pi_search --seed 7819 --starts 300
+python permutation_invariant/pi_trace.py results/upper_endpoint.npz rerun/pi_path
 ```
 
-The unrestricted search uses seed `8232026 + trial_index`. Its continuation uses seed `823888`. The permutation-invariant trace starts from the archived Dicke frame and follows a direction fixed by the constraint Jacobian. In the trial and continuation archives, `frames[i]` is the physical frame for JSON row `i`. In `pi_path.npz`, `frame[i]` and `dicke[i]` are the same code in the computational and normalized Dicke bases. Numerical solver paths and iteration counts can vary with SciPy and BLAS versions.
+The unrestricted search uses seed `8232026 + trial_index`. Both continuations start from the archived high-scoring frame. The unrestricted continuation uses seed `823888`. The permutation-invariant trace follows a direction fixed by the constraint Jacobian. In the trial and continuation archives, `frames[i]` is the physical frame for JSON row `i`. In `pi_path.npz`, `frame[i]` and `dicke[i]` are the same code in the computational and normalized Dicke bases.
 
 Run `python summarize.py` to verify the two saved numerical continuations and regenerate the summary and range plot. Plotting uses Matplotlib.
 

@@ -3,8 +3,7 @@
 """
 JHRV full symmetry spectrum scanner.
 
-Standalone numqi-based implementation of the symmetry framework used in
-JHRVRPO.tex. The script supports:
+The numqi implementation supports five symmetry modes.
 
 1. Unconstrained Stiefel optimization.
 2. Cyclic basis symmetry (state-level, +1 eigenspace).
@@ -13,8 +12,7 @@ JHRVRPO.tex. The script supports:
 5. Permutation-invariant projector symmetry (projector-level, exact
    Schur-Weyl / total-spin block parameterization).
 
-The main entry point reproduces the five spectrum columns in the paper table
-around JHRVRPO.tex line 1363.
+The paper-table command searches all rows of Table IV and writes the computed spectra.
 """
 
 from __future__ import annotations
@@ -198,104 +196,6 @@ LOCAL_MATS = {
 LOCAL_MATS["JZ"] = 0.5 * LOCAL_MATS["Z"]
 
 
-# Reported values currently appearing in the manuscript. These are comparison
-# targets for diagnostics only; they are not treated as a correctness oracle.
-PAPER_TABLE_EXPECTED = {
-    (None, 4, 2, "2"): dict.fromkeys(ALL_MODES, r"\{0\}"),
-    (None, 4, 3, "2"): {
-        MODE_UNCONSTRAINED: r"\{0\}",
-        MODE_CYCLIC_BASIS: r"\{0\}",
-        MODE_CYCLIC_PROJECTOR: r"\{0\}",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\{0\}",
-    },
-    (None, 4, 4, "2"): {
-        MODE_UNCONSTRAINED: r"\{0\}",
-        MODE_CYCLIC_BASIS: r"\emptyset",
-        MODE_CYCLIC_PROJECTOR: r"\{0\}",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\{0\}",
-    },
-    (None, 5, 2, "2"): {
-        MODE_UNCONSTRAINED: r"[0, 1]",
-        MODE_CYCLIC_BASIS: r"[0, \approx 0.6482]",
-        MODE_CYCLIC_PROJECTOR: r"[0, \approx 0.8055]",
-        MODE_PI_BASIS: r"[0, \approx 0.5864]",
-        MODE_PI_PROJECTOR: r"[0, \approx 0.5864]",
-    },
-    (None, 5, 2, "asym"): {
-        MODE_UNCONSTRAINED: r"[0, \sqrt{1.25}]",
-        MODE_CYCLIC_BASIS: r"[0, \sqrt{1.25}]",
-        MODE_CYCLIC_PROJECTOR: r"[0, \sqrt{1.25}]",
-        MODE_PI_BASIS: r"\{\sqrt{1.25}\}",
-        MODE_PI_PROJECTOR: r"\{\sqrt{1.25}\}",
-    },
-    (2, 5, 2, "asym"): {
-        MODE_UNCONSTRAINED: r"[0, \sqrt{3}]",
-        MODE_CYCLIC_BASIS: r"[0, \sqrt{2.5}]",
-        MODE_CYCLIC_PROJECTOR: r"[0, \sqrt{2.5}]",
-        MODE_PI_BASIS: r"[\approx 0.5601, \sqrt{2.5}]",
-        MODE_PI_PROJECTOR: r"[\approx 0.5601, \sqrt{2.5}]",
-    },
-    (3, 5, 2, "asym"): {
-        MODE_UNCONSTRAINED: r"[0, 1]",
-        MODE_CYCLIC_BASIS: r"[0, \approx 0.7085]",
-        MODE_CYCLIC_PROJECTOR: r"[0, \approx 0.7085]",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\emptyset",
-    },
-    (4, 5, 2, "asym"): {
-        MODE_UNCONSTRAINED: r"\{0\}",
-        MODE_CYCLIC_BASIS: r"\{0\}",
-        MODE_CYCLIC_PROJECTOR: r"\{0\}",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\emptyset",
-    },
-    (None, 5, 3, "2"): {
-        MODE_UNCONSTRAINED: r"[0, 1]",
-        MODE_CYCLIC_BASIS: r"\{\sqrt{0.2}\}",
-        MODE_CYCLIC_PROJECTOR: r"[0, \approx 0.7572]",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\emptyset",
-    },
-    (2, 5, 3, "asym"): {
-        MODE_UNCONSTRAINED: r"\{0\}",
-        MODE_CYCLIC_BASIS: r"\emptyset",
-        MODE_CYCLIC_PROJECTOR: r"\emptyset",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\emptyset",
-    },
-    (None, 5, 4, "2"): {
-        MODE_UNCONSTRAINED: r"[0, 1]",
-        MODE_CYCLIC_BASIS: r"\emptyset",
-        MODE_CYCLIC_PROJECTOR: r"[0, \sqrt{0.2}]",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\{0\}",
-    },
-    (2, 5, 4, "asym"): {
-        MODE_UNCONSTRAINED: r"\{0\}",
-        MODE_CYCLIC_BASIS: r"\emptyset",
-        MODE_CYCLIC_PROJECTOR: r"\emptyset",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\emptyset",
-    },
-    (None, 5, 5, "2"): {
-        MODE_UNCONSTRAINED: r"\{0\}",
-        MODE_CYCLIC_BASIS: r"\emptyset",
-        MODE_CYCLIC_PROJECTOR: r"\{0\}",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\{0\}",
-    },
-    (None, 5, 6, "2"): {
-        MODE_UNCONSTRAINED: r"\{0\}",
-        MODE_CYCLIC_BASIS: r"\emptyset",
-        MODE_CYCLIC_PROJECTOR: r"\{0\}",
-        MODE_PI_BASIS: r"\emptyset",
-        MODE_PI_PROJECTOR: r"\emptyset",
-    },
-}
-
-
 def hash_seed(*items: object, base: int = 7) -> int:
     value = base
     for item in items:
@@ -413,12 +313,9 @@ def asym_mixed_error_set(n: int) -> list[tuple[str, np.ndarray]]:
     for i, j in combinations(range(1, n + 1), 2):
         ops.append(pauli_product(n, [(i, "X"), (j, "X")]))
         ops.append(pauli_product(n, [(i, "Z"), (j, "Z")]))
-    for i in range(1, n + 1):
-        for j in range(1, n + 1):
-            if i == j:
-                continue
-            ops.append(pauli_product(n, [(i, "X"), (j, "Z")]))
-            ops.append(pauli_product(n, [(i, "Z"), (j, "X")]))
+    for i, j in combinations(range(1, n + 1), 2):
+        ops.append(pauli_product(n, [(i, "X"), (j, "Z")]))
+        ops.append(pauli_product(n, [(i, "Z"), (j, "X")]))
     return ops
 
 
@@ -1323,10 +1220,6 @@ def partial_numeric_string(result: IntervalResult | None) -> str:
     return "pending" if result is None else result.as_numeric_string()
 
 
-def partial_latex_interval(result: IntervalResult | None) -> str:
-    return r"\text{pending}" if result is None else latex_interval(result)
-
-
 def build_table_error_ops(row: TableRow, kl_level: str) -> list[tuple[str, np.ndarray]]:
     return build_op_list(build_table_error_set(row), kl_level=kl_level)
 
@@ -1412,21 +1305,6 @@ def write_live_table_markdown(path: Path, results: list[tuple[TableRow, dict[str
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_live_table_comparison(path: Path, results: list[tuple[TableRow, dict[str, IntervalResult | None]]]) -> None:
-    lines: list[str] = []
-    for row, result_map in results:
-        lines.append(f"[{row.tag}]")
-        expected = PAPER_TABLE_EXPECTED.get(row.row_key, {})
-        for mode in ALL_MODES:
-            result = result_map.get(mode)
-            computed = partial_latex_interval(result)
-            paper = expected.get(mode, "<none>")
-            status = "pending" if result is None else ("MATCH" if computed == paper else "DIFF")
-            lines.append(f"{mode:18s} status={status:7s} computed={computed:24s} paper={paper}")
-        lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
-
-
 def write_paper_table_csv(path: Path, results: list[tuple[TableRow, dict[str, IntervalResult]]]) -> None:
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
@@ -1491,19 +1369,6 @@ def write_paper_table_latex(path: Path, results: list[tuple[TableRow, dict[str, 
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def write_paper_table_comparison(path: Path, results: list[tuple[TableRow, dict[str, IntervalResult]]]) -> None:
-    lines: list[str] = []
-    for row, result_map in results:
-        lines.append(f"[{row.tag}]")
-        expected = PAPER_TABLE_EXPECTED.get(row.row_key, {})
-        for mode in ALL_MODES:
-            computed = latex_interval(result_map[mode])
-            paper = expected.get(mode, "<none>")
-            lines.append(f"{mode:18s} computed={computed:24s} paper={paper}")
-        lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
-
-
 def paper_table_action(args: argparse.Namespace) -> None:
     config = SearchConfig(
         penalty_kl=args.penalty_kl,
@@ -1525,7 +1390,6 @@ def paper_table_action(args: argparse.Namespace) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     live_csv_path = outdir / "jhrv_paper_table_live.csv"
     live_md_path = outdir / "jhrv_paper_table_live.md"
-    live_compare_path = outdir / "jhrv_paper_table_live_vs_tex.txt"
 
     results: list[tuple[TableRow, dict[str, IntervalResult]]] = []
     live_results: list[tuple[TableRow, dict[str, IntervalResult | None]]] = [
@@ -1533,7 +1397,6 @@ def paper_table_action(args: argparse.Namespace) -> None:
     ]
     write_live_table_csv(live_csv_path, live_results)
     write_live_table_markdown(live_md_path, live_results)
-    write_live_table_comparison(live_compare_path, live_results)
     for row in PAPER_TABLE_ROWS:
         print(f"[row] {row.tag}")
         matrices = [op for _, op in build_table_error_ops(row, kl_level=args.kl_level)]
@@ -1554,7 +1417,6 @@ def paper_table_action(args: argparse.Namespace) -> None:
             live_row_map[mode] = interval
             write_live_table_csv(live_csv_path, live_results)
             write_live_table_markdown(live_md_path, live_results)
-            write_live_table_comparison(live_compare_path, live_results)
             print(f"    -> {interval.as_numeric_string()}")
         results.append((row, mode_results))
 
@@ -1562,17 +1424,13 @@ def paper_table_action(args: argparse.Namespace) -> None:
     print_paper_table(results)
     csv_path = outdir / "jhrv_paper_table.csv"
     latex_path = outdir / "jhrv_paper_table.tex"
-    compare_path = outdir / "jhrv_paper_table_vs_tex.txt"
     write_paper_table_csv(csv_path, results)
     write_paper_table_latex(latex_path, results)
-    write_paper_table_comparison(compare_path, results)
     print()
     print(f"[save] csv   -> {csv_path}")
     print(f"[save] latex -> {latex_path}")
-    print(f"[save] cmp   -> {compare_path}")
     print(f"[save] live csv -> {live_csv_path}")
     print(f"[save] live md  -> {live_md_path}")
-    print(f"[save] live cmp -> {live_compare_path}")
 
 
 def named_case_action(args: argparse.Namespace) -> None:

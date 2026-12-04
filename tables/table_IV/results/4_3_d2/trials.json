@@ -20,10 +20,6 @@
  "units": "s = (lambda*)^2",
  "modes": {
   "unconstrained": {
-   "printed_s": [
-    0.0,
-    0.0
-   ],
    "targets_s": [
     0.0
    ],
@@ -35,10 +31,6 @@
    ]
   },
   "cyclic_basis": {
-   "printed_s": [
-    0.0,
-    0.0
-   ],
    "targets_s": [
     0.0
    ],
@@ -50,10 +42,6 @@
    ]
   },
   "cyclic_projector": {
-   "printed_s": [
-    0.0,
-    0.0
-   ],
    "targets_s": [
     0.0
    ],
@@ -84,7 +72,6 @@
    ]
   },
   "pi_basis": {
-   "printed_s": null,
    "targets_s": [
     null
    ],
@@ -96,10 +83,6 @@
    ]
   },
   "pi_projector": {
-   "printed_s": [
-    0.0,
-    0.0
-   ],
    "targets_s": [
     0.0
    ],

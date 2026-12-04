@@ -1,4 +1,4 @@
-"""Search for extrema without using published endpoint values in the objective."""
+"""Search for extrema using free minimization and maximization of the score."""
 import argparse
 import json
 from pathlib import Path
@@ -58,7 +58,7 @@ def explore(case, folder, repeats):
     ops=operators(case.n,case.family)
     with np.load(folder/"frames.npz",allow_pickle=False) as archive:
         inputs={k:archive[k] for k in archive}
-    for mode in list(MODES)[:len(case.published)]:
+    for mode in list(MODES)[:len(case.probe_ranges_s)]:
         for b in branches(case,mode):
             previous=[item["frame"] for item in existing["trials"]
                       if item["accepted"] and item["mode"]==mode and item["allocation"]==b.name]

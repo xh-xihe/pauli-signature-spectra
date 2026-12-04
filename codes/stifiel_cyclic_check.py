@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-CWS Quantum Codes on Asymmetric Channels
+Stiefel search for Pauli-detecting code subspaces
 - Switchable error sets: 'orig' / 'E1' / 'E2' / 'E3'
-- Switchable KL levels:  'detect' (检测级) / 'correct' (纠错级)
+- Switchable KL levels:  'detect' / 'correct'
 - Unified selector from (r, n, K, d) table spec
 - General K-dimensional code subspace (CODE_K = TABLE_K)
 - NEW: Optional cyclic-symmetry (k=0) constraint via subspace embedding
 
-依赖: numpy, torch, scipy.sparse, matplotlib, numqi
+Dependencies: numpy, torch, scipy.sparse, matplotlib, numqi
 """
 
 import os
@@ -27,22 +27,22 @@ if torch.get_num_threads() != 12:
 import numqi
 
 # ============ Config ============
-# —— 新风格（按表格）——
+# Parameters for a manuscript table row
 USE_TABLE_SPEC = True
-TABLE_N = 5          # n（比特数） -> L
-TABLE_K = 2          # K（码空间维）
-TABLE_D = '2'     # '2'（对称）或 'asym'（非对称）
-TABLE_R = None          # r；表中“–”用 None
+TABLE_N = 5          # Number of qubits (L)
+TABLE_K = 2          # Code dimension (K)
+TABLE_D = '2'     # '2' for symmetric errors or 'asym' for asymmetric errors
+TABLE_R = None          # Use None when the table gives a dash for r
 
-# —— 旧风格（手选误差集，可不用）——
+# Optional manual error-set selection
 ERROR_SET_MODE = 'orig'   # 'orig'|'E1'|'E2'|'E3'
 
-# —— 统一尺寸与K ——
+# System size and code dimension
 L = TABLE_N if USE_TABLE_SPEC else 6
-CODE_K = TABLE_K         # 码空间维度
+CODE_K = TABLE_K         # Code dimension
 
-# —— KL级别/绘图/优化 ——
-KL_LEVEL = 'detect'      # 'detect' 或 'correct'
+# Detection or correction constraints, plotting and optimization
+KL_LEVEL = 'detect'      # 'detect' or 'correct'
 DROP_IDENTITY_IN_DETECT = True
 PRINT_SIZES = True
 
@@ -57,9 +57,9 @@ optim_kwargs = dict(theta0='uniform', num_repeat=50, tol=1e-15,
 constraint_threshold = 1e-12
 
 # ============ Symmetry options (NEW) ============
-# 是否把码空间限制在循环对称(k=0)子空间；False=不限制（原始行为）
+# Set True to restrict the codewords to the cyclic k=0 sector
 USE_CYCLIC_SYM = True
-# 预留接口：当前仅支持 k=0
+# The cyclic basis supports k=0
 CYCLIC_SECTOR = 'k0'
 
 # ============ Pauli & Embedding ============
@@ -199,7 +199,7 @@ def _rotate_tuple(t: tuple, r: int = 1) -> tuple:
     return t[-r:] + t[:-r] if r else t
 
 def _orbit_indices(i0: int, L: int) -> list:
-    """返回整数索引组成的循环轨道（去重、有序）"""
+    """Return distinct cyclic orbit indices in order."""
     x = _int_to_bits(i0, L)
     seen = {}
     cur = x; r = 0
@@ -207,14 +207,14 @@ def _orbit_indices(i0: int, L: int) -> list:
         seen[cur] = r
         r += 1
         cur = _rotate_tuple(cur, 1)
-    # 按首次出现次序还原
+    # Preserve the order of first appearance
     orb = [w for w,_ in sorted(seen.items(), key=lambda kv: kv[1])]
     return [_bits_to_int(w) for w in orb]
 
 def build_cyclic_k0_embedding(L: int) -> np.ndarray:
     """
-    返回 S ∈ C^{2^L × N_c}，其列为各循环轨道的等幅叠加 |Φ_orbit>
-    列与列正交归一，张成 T 的本征值=1 的循环不变(k=0)子空间。
+    Return the matrix of normalized, equal-weight cyclic orbit sums, |Φ_orbit>
+    Its orthonormal columns span the +1 eigenspace of the cyclic shift T.
     """
     N = 2**L
     used_reps = set()
@@ -232,7 +232,7 @@ def build_cyclic_k0_embedding(L: int) -> np.ndarray:
             col[idx] = amp
         columns.append(col)
     S = np.stack(columns, axis=1)  # [N, N_c]
-    # 数值稳健：再做一次 QR 正交化（理论上已经互正交）
+    # Reorthogonalize the orbit sums with QR for numerical stability
     Q, _ = np.linalg.qr(S)
     return Q.astype(np.complex128)
 
@@ -243,18 +243,18 @@ def describe_cyclic_embedding(L: int) -> str:
 # ============ Model (General K) with optional embedding (NEW) ============
 class DummyModel(torch.nn.Module):
     """
-    U_eff ∈ St(N_eff, CODE_K). 若给定嵌入 S (N×N_eff)，则 U_full = S @ U_eff。
-    对每个 O_k：
-      若使用嵌入：O_eff = S^† O_k S；A_k = U_eff^† O_eff U_eff
-      否则：       A_k = U_full^† O_k U_full
+    U_eff is a Stiefel frame. For an embedding S of shape (N, N_eff), U_full = S @ U_eff.
+    For each operator O_k,
+      with an embedding, O_eff = S^† O_k S and A_k = U_eff^† O_eff U_eff.
+      In the full space, A_k = U_full^† O_k U_full.
     Loss:
-      - offdiag: 所有非对角元的 |·|^2 总和
-      - diag   : 对角实部按“每个算符的对角均值”一致化（零均差平方和）
-      - lambda : 以每个算符对角均值 λ_k 进行目标塑形
+      - offdiag: sum of squared magnitudes of all off-diagonal entries
+      - diag   : sum of squared deviations of real diagonal entries from each operator's diagonal mean
+      - lambda : target loss from the mean diagonal entry of each operator
     """
     def __init__(self, op_list, penalty=1.0, embedding: np.ndarray = None):
         super().__init__()
-        # 稀疏 -> 稠密张量
+        # Convert sparse matrices to dense tensors
         op_dense = torch.stack([torch.tensor(op.toarray(), dtype=torch.complex128) for op in op_list])  # [M,N,N]
         self.embedding = None
         if embedding is not None:
@@ -262,10 +262,10 @@ class DummyModel(torch.nn.Module):
             S_np = embedding
             S = torch.tensor(S_np, dtype=torch.complex128)
             Sdag = S.T.conj()
-            # 降维：O_eff = S^† O S -> [M, N_c, N_c]
+            # Restrict to the cyclic basis: O_eff = S^† O S, shape [M, N_c, N_c]
             op_eff = torch.einsum('ab,mbc,cd->mad', Sdag, op_dense, S)
             self.op_list = op_eff
-            self.embedding = S                      # 保存以便导出全空间码基
+            self.embedding = S                      # Save the embedding for exporting full-space codewords
             N_eff = S.shape[1]
         else:
             self.op_list = op_dense
@@ -273,9 +273,9 @@ class DummyModel(torch.nn.Module):
 
         self.code_k = int(CODE_K)
         if self.code_k > N_eff:
-            raise ValueError(f"CODE_K={self.code_k} 大于有效子空间维度 N_eff={N_eff}。请降低 K 或关闭对称性限制。")
+            raise ValueError(f"CODE_K={self.code_k} exceeds the effective dimension N_eff={N_eff}. Reduce K or disable the symmetry constraint.")
 
-        # 在有效维度上做 Stiefel 优化
+        # Optimize the Stiefel frame in the effective space
         self.manifold = numqi.manifold.Stiefel(N_eff, self.code_k, dtype=torch.complex128)
         self.lambda_target = None
         self.penalty = penalty
@@ -318,16 +318,16 @@ class DummyModel(torch.nn.Module):
         total = self.penalty*(loss_offdiag + loss_diag) + loss_lambda
 
         if return_info:
-            # 导出“全空间”的码基列向量（便于后验检查/可视化）
+            # Export full-space codewords as columns for verification and plotting
             if self.embedding is not None:
                 U_full = self.embedding @ U_eff
             else:
                 U_full = U_eff
             total = total, dict(
                 loss=(total, loss_offdiag, loss_diag, loss_lambda),
-                lambda_ab_ij=A,       # A 在有效空间内
-                code=U_full,          # 全空间码基
-                code_eff=U_eff        # 有效空间码基
+                lambda_ab_ij=A,       # A is expressed in the effective space
+                code=U_full,          # Full-space code basis
+                code_eff=U_eff        # Effective-space code basis
             )
         return total
 
@@ -352,13 +352,13 @@ def main():
 
     embedding = None
     if USE_CYCLIC_SYM:
-        assert CYCLIC_SECTOR.lower() == 'k0', "当前仅支持 cyclic k=0 扇区。"
+        assert CYCLIC_SECTOR.lower() == 'k0', "Only the cyclic k=0 sector is supported."
         S = build_cyclic_k0_embedding(L)    # np.ndarray [2^L, N_c]
         embedding = S
         if PRINT_SIZES:
             print(f"[Info] cyclic embedding: N={2**L} -> N_eff={S.shape[1]}  ({describe_cyclic_embedding(L)})")
         if CODE_K > S.shape[1]:
-            raise ValueError(f"CODE_K={CODE_K} 大于循环不变子空间维度 {S.shape[1]}。请降低 K 或关闭 USE_CYCLIC_SYM。")
+            raise ValueError(f"CODE_K={CODE_K} exceeds the cyclic-invariant dimension {S.shape[1]}. Reduce K or disable USE_CYCLIC_SYM.")
 
     model = DummyModel(op_list_sparse, embedding=embedding)
     model.penalty = 10
@@ -405,11 +405,11 @@ def main():
 
 # ============ Optional QC ============
 def qc_sample(model: DummyModel, idx_list=None, max_print=3):
-    """随机抽样若干 O_k，打印 U^H O_k U 的数值（适配任意 K；兼容嵌入）。"""
+    """Print the compression of sampled operators for any code rank, including embedded frames."""
     with torch.no_grad():
         loss, info = model(return_info=True)
-        A = info['lambda_ab_ij']    # [M,K,K]（有效空间内）
-        U = info['code']            # [N,K]   （全空间）
+        A = info['lambda_ab_ij']    # [M,K,K] in the effective space
+        U = info['code']            # [N,K]    in the full space
         M, K = A.shape[0], A.shape[-1]
         if idx_list is None:
             idx_list = np.random.choice(M, size=min(max_print, M), replace=False)

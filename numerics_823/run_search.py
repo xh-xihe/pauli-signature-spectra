@@ -115,7 +115,7 @@ def main():
         check_archive(args.out)
         return
     args.out.mkdir(parents=True, exist_ok=True)
-    # Compile once before forking worker processes. No on-disk JIT cache.
+    # Workers on fork-based platforms inherit the compiled kernel.
     rng = np.random.default_rng(SEED)
     residual_loss(
         np.ascontiguousarray(random_frame(rng).T), *pauli_actions(), 3.0, 0.05
@@ -155,9 +155,9 @@ def main():
         for family in ("haar", "pi_perturbed"):
             for target in targets:
                 jobs.append((len(jobs), "target", family, target, work))
-        # All threading runtimes are single-threaded. Fork shares Numba's read-only JIT.
         with ProcessPoolExecutor(
-            max_workers=args.jobs, mp_context=multiprocessing.get_context("fork")
+            max_workers=args.jobs,
+            mp_context=multiprocessing.get_context("spawn" if os.name == "nt" else "fork"),
         ) as pool:
             records = []
             for record in pool.map(run_trial, jobs, chunksize=1):

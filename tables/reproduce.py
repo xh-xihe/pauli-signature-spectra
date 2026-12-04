@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from cases import TABLE_III, TABLE_IV, MODES, pauli_words, search_limits
+from cases import TABLE_III, TABLE_IV, MODES, pauli_words
 from search import operators, validate, symmetry_error, branches, seed_for, run_trial, accepted, KL_TOL
 from table_IV.constructions import analytical_frame
 
@@ -33,8 +33,7 @@ def solve(case, table, out, restarts):
         key = f"v{len(frames):04d}"
         frames[key] = v.copy()
         return key
-    for mode,printed in zip(MODES,case.published):
-        limits = search_limits(case,mode,printed)
+    for mode,limits in zip(MODES,case.probe_ranges_s):
         required = targets(limits)
         sector_list = sorted(branches(case,mode),key=lambda b:ordering(b,case,mode))
         sector_names = [b.name for b in sector_list]
@@ -90,7 +89,7 @@ def solve(case, table, out, restarts):
                     records.append(item)
                     if ok:
                         break
-        sections[mode]=dict(printed_s=printed,targets_s=required,allocations=sector_names,
+        sections[mode]=dict(targets_s=required,allocations=sector_names,
                              target_frames=[matched.get(t) for t in required])
     header=dict(case=case.name,n=case.n,K=case.k,paulis=pauli_words(case.n,case.family),
                 restarts=restarts,units="s = (lambda*)^2",modes=sections, trials=records)

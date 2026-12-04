@@ -1,4 +1,4 @@
-"""Table configurations and the published endpoints in squared units, s = lambda*^2."""
+"""Table configurations and the fixed-target probe ranges in squared units, s = lambda*^2."""
 from dataclasses import dataclass
 import math
 
@@ -10,12 +10,13 @@ class Case:
     n: int
     k: int
     family: str
-    published: tuple
+    probe_ranges_s: tuple
 
 
 Z = (0., 0.)
 U = (0., 1.)
 E = None
+PI_TWO_BODY = (40 - 15 * math.sqrt(7), 2.5)
 TABLE_III = [
     Case("E1",3,2,"E1",(U,(0.,1/3),(0.,1/3))),
     Case("E2",3,2,"E2",((0.,3.),(3.,3.),(3.,3.))),
@@ -32,16 +33,9 @@ TABLE_IV = [
     Case("5_5_d2",5,5,"d2",(Z,E,Z,E,Z)),
     Case("5_6_d2",5,6,"d2",(Z,E,Z,E,E)),
     Case("5_2_mixed",5,2,"mixed",((0.,1.25),(0.,1.25),(0.,1.25),(1.25,1.25),(1.25,1.25))),
-    Case("5_2_r2",5,2,"r2",((0.,3.),(0.,2.5),(0.,2.5),(.31,2.5),(.31,2.5))),
+    Case("5_2_r2",5,2,"r2",((0.,3.),(0.,2.5),(0.,2.5),PI_TWO_BODY,PI_TWO_BODY)),
     Case("5_2_r3",5,2,"r3",(U,(0.,.5),(0.,.5),E,E)),
     Case("5_2_r4",5,2,"r4",(Z,Z,Z,E,E)),
-    Case("5_3_r2",5,3,"r2",((0.,.22),E,E,E,E)),
+    Case("5_3_r2",5,3,"r2",((0.,2/9),E,E,E,E)),
     Case("5_4_r2",5,4,"r2",(Z,E,E,E,E)),
 ]
-
-def search_limits(case, mode, printed):
-    if case.name == "5_2_r2" and mode.startswith("pi_"):
-        return (40 - 15 * math.sqrt(7), 2.5)
-    if case.name == "5_3_r2" and mode == "unconstrained":
-        return (0., 2/9)
-    return printed

@@ -97,8 +97,7 @@ def experiment(job):
                         usable.append((b, zero))
                 if record(v, b.name, "refined_" + direction, base, restart=index):
                     usable.append((b, v))
-        # The historical scan of this row returned only zero. Start new random
-        # searches on a geometric grid independent of either reported endpoint.
+        # Add independent random starts at the configured geometric grid points.
         extra = c.get("extra_search")
         if extra and mode == extra["mode"]:
             for target in extra["squared_targets"]:

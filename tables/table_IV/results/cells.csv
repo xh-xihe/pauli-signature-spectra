@@ -1,71 +1,71 @@
-case,mode,printed_s_lower,printed_s_upper,targets_hit,targets_tested,observed_s_lower,observed_s_upper,lower_witness,upper_witness,status
-4_2_d2,unconstrained,0.0,0.0,1,1,4.556051774847381e-33,2.466632044778916e-32,extrema_frames/v0004,extrema_frames/v0009,printed targets attained
-4_2_d2,cyclic_basis,0.0,0.0,1,1,2.4840327857288422e-31,6.651102827964092e-31,extrema_frames/v0013,extrema_frames/v0021,printed targets attained
-4_2_d2,cyclic_projector,0.0,0.0,1,1,5.401599844298729e-32,8.401610030439212e-23,extrema_frames/v0091,extrema_frames/v0070,printed targets attained
-4_2_d2,pi_basis,0.0,0.0,1,1,4.199272053825587e-32,1.3152017346882429e-31,extrema_frames/v0112,extrema_frames/v0120,printed targets attained
-4_2_d2,pi_projector,0.0,0.0,1,1,6.041614221420101e-32,4.45040272772778e-31,extrema_frames/v0137,extrema_frames/v0133,printed targets attained
-4_3_d2,unconstrained,0.0,0.0,1,1,2.6968626957555965e-33,6.85423772441113e-33,extrema_frames/v0004,extrema_frames/v0009,printed targets attained
-4_3_d2,cyclic_basis,0.0,0.0,1,1,1.9022495672828808e-31,2.2086135067911113e-31,extrema_frames/v0014,extrema_frames/v0021,printed targets attained
-4_3_d2,cyclic_projector,0.0,0.0,1,1,3.838022367519674e-32,2.7310110943276823e-31,extrema_frames/v0101,extrema_frames/v0033,printed targets attained
-4_3_d2,pi_basis,,,,,,,,,no feasible frame found
-4_3_d2,pi_projector,0.0,0.0,1,1,1.341023353623865e-31,4.269693705684114e-22,extrema_frames/v0132,extrema_frames/v0131,printed targets attained
-4_4_d2,unconstrained,0.0,0.0,1,1,2.5428345229281376e-33,4.6425700662638574e-33,extrema_frames/v0003,frames/v0000,printed targets attained
-4_4_d2,cyclic_basis,,,,,,,,,no feasible frame found
-4_4_d2,cyclic_projector,0.0,0.0,1,1,2.6883962396898134e-32,2.0754798669974825e-31,extrema_frames/v0015,extrema_frames/v0031,printed targets attained
-4_4_d2,pi_basis,,,,,,,,,no feasible frame found
-4_4_d2,pi_projector,0.0,0.0,1,1,6.602746395602711e-32,6.56341029985171e-31,frames/v0001,extrema_frames/v0063,printed targets attained
-5_2_d2,unconstrained,0.0,1.0,9,9,1.501404140299574e-33,1.000000000005556,extrema_frames/v0016,extrema_frames/v0023,printed targets attained
-5_2_d2,cyclic_basis,0.0,0.42,9,9,5.596245538394456e-32,0.4202041028866311,frames/v0009,extrema_frames/v0051,printed targets attained
-5_2_d2,cyclic_projector,0.0,0.64,9,9,5.596245538394456e-32,0.6510847396255007,frames/v0009,extrema_frames/v0259,witness outside printed rounding
-5_2_d2,pi_basis,0.0,0.34,9,9,2.794461477907009e-31,0.34396577349098856,frames/v0026,extrema_frames/v0465,printed targets attained
-5_2_d2,pi_projector,0.0,0.34,9,9,2.794461477907009e-31,0.34396577349098884,frames/v0026,extrema_frames/v0491,printed targets attained
-5_3_d2,unconstrained,0.0,1.0,9,9,1.1677587757885573e-33,0.9999999999999993,extrema_frames/v0004,frames/v0001,printed targets attained
-5_3_d2,cyclic_basis,0.2,0.2,1,1,0.199999999931319,0.20000000000000195,extrema_frames/v0019,extrema_frames/v0023,printed targets attained
-5_3_d2,cyclic_projector,0.0,0.57,9,9,5.358460311272212e-30,0.5737417008221396,extrema_frames/v0223,extrema_frames/v0229,printed targets attained
-5_3_d2,pi_basis,,,,,,,,,no feasible frame found
-5_3_d2,pi_projector,,,,,,,,,no feasible frame found
-5_4_d2,unconstrained,0.0,1.0,9,9,1.0009360935330492e-33,0.9999999999999996,extrema_frames/v0000,frames/v0001,printed targets attained
-5_4_d2,cyclic_basis,,,,,,,,,no feasible frame found
-5_4_d2,cyclic_projector,0.0,0.2,9,9,2.8002235176773486e-32,0.2000000000000002,frames/v0009,extrema_frames/v0039,printed targets attained
-5_4_d2,pi_basis,,,,,,,,,no feasible frame found
-5_4_d2,pi_projector,0.0,0.0,1,1,1.1326500633703817e-31,1.184020637865267e-21,extrema_frames/v0064,frames/v0018,printed targets attained
-5_5_d2,unconstrained,0.0,0.0,1,1,3.660310194987598e-33,2.510534590091754e-27,extrema_frames/v0001,extrema_frames/v0008,printed targets attained
-5_5_d2,cyclic_basis,,,,,,,,,no feasible frame found
-5_5_d2,cyclic_projector,0.0,0.0,1,1,6.195899919702893e-33,6.66850281883809e-32,extrema_frames/v0024,extrema_frames/v0058,printed targets attained
-5_5_d2,pi_basis,,,,,,,,,no feasible frame found
-5_5_d2,pi_projector,0.0,0.0,1,1,1.7486325693072477e-31,6.2323579817662505e-31,extrema_frames/v0064,extrema_frames/v0069,printed targets attained
-5_6_d2,unconstrained,0.0,0.0,1,1,1.94275924648951e-33,6.841154856250524e-33,extrema_frames/v0000,frames/v0000,printed targets attained
-5_6_d2,cyclic_basis,,,,,,,,,no feasible frame found
-5_6_d2,cyclic_projector,0.0,0.0,1,1,1.7246673739870717e-32,2.976796249957794e-32,extrema_frames/v0015,extrema_frames/v0019,printed targets attained
-5_6_d2,pi_basis,,,,,,,,,no feasible frame found
-5_6_d2,pi_projector,,,,,,,,,no feasible frame found
-5_2_mixed,unconstrained,0.0,1.25,9,9,2.934587864621184e-32,1.25,extrema_frames/v0004,extrema_frames/v0009,printed targets attained
-5_2_mixed,cyclic_basis,0.0,1.25,9,9,2.0515262184215524e-31,1.25,extrema_frames/v0014,extrema_frames/v0022,printed targets attained
-5_2_mixed,cyclic_projector,0.0,1.25,9,9,1.806919214905109e-31,1.25,extrema_frames/v0029,extrema_frames/v0035,printed targets attained
-5_2_mixed,pi_basis,1.25,1.25,1,1,1.2499999999528535,1.2500000000060676,extrema_frames/v0045,extrema_frames/v0052,printed targets attained
-5_2_mixed,pi_projector,1.25,1.25,1,1,1.2499999999252493,1.2500000000265312,extrema_frames/v0059,extrema_frames/v0064,printed targets attained
-5_2_r2,unconstrained,0.0,3.0,9,9,9.391497990181261e-23,3.0000000000000004,frames/v0003,extrema_frames/v0010,printed targets attained
-5_2_r2,cyclic_basis,0.0,2.5,9,9,7.62671527401232e-30,2.5000000030188585,frames/v0009,frames/v0010,printed targets attained
-5_2_r2,cyclic_projector,0.0,2.5,9,9,7.62671527401232e-30,2.5000000030188585,frames/v0009,frames/v0010,printed targets attained
-5_2_r2,pi_basis,0.31,2.5,9,9,0.3137303340332561,2.5000000005279492,extrema_frames/v0216,frames/v0019,printed targets attained
-5_2_r2,pi_projector,0.31,2.5,9,9,0.31373033403404815,2.5000000005279492,extrema_frames/v0231,frames/v0019,printed targets attained
-5_2_r3,unconstrained,0.0,1.0,9,9,1.8406363174696517e-32,1.0,extrema_frames/v0004,frames/v0000,printed targets attained
-5_2_r3,cyclic_basis,0.0,0.5,9,9,3.8826907871219e-22,0.5028960255974311,frames/v0009,extrema_frames/v0021,printed targets attained
-5_2_r3,cyclic_projector,0.0,0.5,9,9,3.8826907871219e-22,0.5028960255974311,frames/v0009,extrema_frames/v0032,printed targets attained
-5_2_r3,pi_basis,,,,,,,,,no feasible frame found
-5_2_r3,pi_projector,,,,,,,,,no feasible frame found
-5_2_r4,unconstrained,0.0,0.0,1,1,2.068645677432481e-32,8.635507800438499e-27,extrema_frames/v0004,extrema_frames/v0009,printed targets attained
-5_2_r4,cyclic_basis,0.0,0.0,1,1,2.700435722172134e-31,4.191855470413565e-21,frames/v0001,extrema_frames/v0014,printed targets attained
-5_2_r4,cyclic_projector,0.0,0.0,1,1,2.38918268659775e-31,8.865631339412087e-21,extrema_frames/v0027,extrema_frames/v0025,printed targets attained
-5_2_r4,pi_basis,,,,,,,,,no feasible frame found
-5_2_r4,pi_projector,,,,,,,,,no feasible frame found
-5_3_r2,unconstrained,0.0,0.22,9,9,3.3989284840271935e-33,0.22222222222222213,extrema_frames/v0003,frames/v0001,printed targets attained
-5_3_r2,cyclic_basis,,,,,,,,,no feasible frame found
-5_3_r2,cyclic_projector,,,,,,,,,no feasible frame found
-5_3_r2,pi_basis,,,,,,,,,no feasible frame found
-5_3_r2,pi_projector,,,,,,,,,no feasible frame found
-5_4_r2,unconstrained,0.0,0.0,1,1,6.264501874652604e-33,7.672886192460106e-26,extrema_frames/v0004,extrema_frames/v0009,printed targets attained
-5_4_r2,cyclic_basis,,,,,,,,,no feasible frame found
-5_4_r2,cyclic_projector,,,,,,,,,no feasible frame found
-5_4_r2,pi_basis,,,,,,,,,no feasible frame found
-5_4_r2,pi_projector,,,,,,,,,no feasible frame found
+case,mode,targets_hit,targets_tested,observed_s_lower,observed_s_upper,lower_witness,upper_witness,status
+4_2_d2,unconstrained,1,1,4.556051774847381e-33,2.466632044778916e-32,extrema_frames/v0004,extrema_frames/v0009,feasible frame found
+4_2_d2,cyclic_basis,1,1,2.4840327857288422e-31,6.651102827964092e-31,extrema_frames/v0013,extrema_frames/v0021,feasible frame found
+4_2_d2,cyclic_projector,1,1,5.401599844298729e-32,8.401610030439212e-23,extrema_frames/v0091,extrema_frames/v0070,feasible frame found
+4_2_d2,pi_basis,1,1,4.199272053825587e-32,1.3152017346882429e-31,extrema_frames/v0112,extrema_frames/v0120,feasible frame found
+4_2_d2,pi_projector,1,1,6.041614221420101e-32,4.45040272772778e-31,extrema_frames/v0137,extrema_frames/v0133,feasible frame found
+4_3_d2,unconstrained,1,1,2.6968626957555965e-33,6.85423772441113e-33,extrema_frames/v0004,extrema_frames/v0009,feasible frame found
+4_3_d2,cyclic_basis,1,1,1.9022495672828808e-31,2.2086135067911113e-31,extrema_frames/v0014,extrema_frames/v0021,feasible frame found
+4_3_d2,cyclic_projector,1,1,3.838022367519674e-32,2.7310110943276823e-31,extrema_frames/v0101,extrema_frames/v0033,feasible frame found
+4_3_d2,pi_basis,,,,,,,no feasible frame found
+4_3_d2,pi_projector,1,1,1.341023353623865e-31,4.269693705684114e-22,extrema_frames/v0132,extrema_frames/v0131,feasible frame found
+4_4_d2,unconstrained,1,1,2.5428345229281376e-33,4.6425700662638574e-33,extrema_frames/v0003,frames/v0000,feasible frame found
+4_4_d2,cyclic_basis,,,,,,,no feasible frame found
+4_4_d2,cyclic_projector,1,1,2.6883962396898134e-32,2.0754798669974825e-31,extrema_frames/v0015,extrema_frames/v0031,feasible frame found
+4_4_d2,pi_basis,,,,,,,no feasible frame found
+4_4_d2,pi_projector,1,1,6.602746395602711e-32,6.56341029985171e-31,frames/v0001,extrema_frames/v0063,feasible frame found
+5_2_d2,unconstrained,9,9,1.501404140299574e-33,1.000000000005556,extrema_frames/v0016,extrema_frames/v0023,feasible frame found
+5_2_d2,cyclic_basis,9,9,5.596245538394456e-32,0.4202041028866311,frames/v0009,extrema_frames/v0051,feasible frame found
+5_2_d2,cyclic_projector,9,9,5.596245538394456e-32,0.6510847396255007,frames/v0009,extrema_frames/v0259,feasible frame found
+5_2_d2,pi_basis,9,9,2.794461477907009e-31,0.34396577349098856,frames/v0026,extrema_frames/v0465,feasible frame found
+5_2_d2,pi_projector,9,9,2.794461477907009e-31,0.34396577349098884,frames/v0026,extrema_frames/v0491,feasible frame found
+5_3_d2,unconstrained,9,9,1.1677587757885573e-33,0.9999999999999993,extrema_frames/v0004,frames/v0001,feasible frame found
+5_3_d2,cyclic_basis,1,1,0.199999999931319,0.20000000000000195,extrema_frames/v0019,extrema_frames/v0023,feasible frame found
+5_3_d2,cyclic_projector,9,9,5.358460311272212e-30,0.5737417008221396,extrema_frames/v0223,extrema_frames/v0229,feasible frame found
+5_3_d2,pi_basis,,,,,,,no feasible frame found
+5_3_d2,pi_projector,,,,,,,no feasible frame found
+5_4_d2,unconstrained,9,9,1.0009360935330492e-33,0.9999999999999996,extrema_frames/v0000,frames/v0001,feasible frame found
+5_4_d2,cyclic_basis,,,,,,,no feasible frame found
+5_4_d2,cyclic_projector,9,9,2.8002235176773486e-32,0.2000000000000002,frames/v0009,extrema_frames/v0039,feasible frame found
+5_4_d2,pi_basis,,,,,,,no feasible frame found
+5_4_d2,pi_projector,1,1,1.1326500633703817e-31,1.184020637865267e-21,extrema_frames/v0064,frames/v0018,feasible frame found
+5_5_d2,unconstrained,1,1,3.660310194987598e-33,2.510534590091754e-27,extrema_frames/v0001,extrema_frames/v0008,feasible frame found
+5_5_d2,cyclic_basis,,,,,,,no feasible frame found
+5_5_d2,cyclic_projector,1,1,6.195899919702893e-33,6.66850281883809e-32,extrema_frames/v0024,extrema_frames/v0058,feasible frame found
+5_5_d2,pi_basis,,,,,,,no feasible frame found
+5_5_d2,pi_projector,1,1,1.7486325693072477e-31,6.2323579817662505e-31,extrema_frames/v0064,extrema_frames/v0069,feasible frame found
+5_6_d2,unconstrained,1,1,1.94275924648951e-33,6.841154856250524e-33,extrema_frames/v0000,frames/v0000,feasible frame found
+5_6_d2,cyclic_basis,,,,,,,no feasible frame found
+5_6_d2,cyclic_projector,1,1,1.7246673739870717e-32,2.976796249957794e-32,extrema_frames/v0015,extrema_frames/v0019,feasible frame found
+5_6_d2,pi_basis,,,,,,,no feasible frame found
+5_6_d2,pi_projector,,,,,,,no feasible frame found
+5_2_mixed,unconstrained,9,9,2.934587864621184e-32,1.25,extrema_frames/v0004,extrema_frames/v0009,feasible frame found
+5_2_mixed,cyclic_basis,9,9,2.0515262184215524e-31,1.25,extrema_frames/v0014,extrema_frames/v0022,feasible frame found
+5_2_mixed,cyclic_projector,9,9,1.806919214905109e-31,1.25,extrema_frames/v0029,extrema_frames/v0035,feasible frame found
+5_2_mixed,pi_basis,1,1,1.2499999999528535,1.2500000000060676,extrema_frames/v0045,extrema_frames/v0052,feasible frame found
+5_2_mixed,pi_projector,1,1,1.2499999999252493,1.2500000000265312,extrema_frames/v0059,extrema_frames/v0064,feasible frame found
+5_2_r2,unconstrained,9,9,9.391497990181261e-23,3.0000000000000004,frames/v0003,extrema_frames/v0010,feasible frame found
+5_2_r2,cyclic_basis,9,9,7.62671527401232e-30,2.5000000030188585,frames/v0009,frames/v0010,feasible frame found
+5_2_r2,cyclic_projector,9,9,7.62671527401232e-30,2.5000000030188585,frames/v0009,frames/v0010,feasible frame found
+5_2_r2,pi_basis,9,9,0.3137303340332561,2.5000000005279492,extrema_frames/v0216,frames/v0019,feasible frame found
+5_2_r2,pi_projector,9,9,0.31373033403404815,2.5000000005279492,extrema_frames/v0231,frames/v0019,feasible frame found
+5_2_r3,unconstrained,9,9,1.8406363174696517e-32,1.0,extrema_frames/v0004,frames/v0000,feasible frame found
+5_2_r3,cyclic_basis,9,9,3.8826907871219e-22,0.5028960255974311,frames/v0009,extrema_frames/v0021,feasible frame found
+5_2_r3,cyclic_projector,9,9,3.8826907871219e-22,0.5028960255974311,frames/v0009,extrema_frames/v0032,feasible frame found
+5_2_r3,pi_basis,,,,,,,no feasible frame found
+5_2_r3,pi_projector,,,,,,,no feasible frame found
+5_2_r4,unconstrained,1,1,2.068645677432481e-32,8.635507800438499e-27,extrema_frames/v0004,extrema_frames/v0009,feasible frame found
+5_2_r4,cyclic_basis,1,1,2.700435722172134e-31,4.191855470413565e-21,frames/v0001,extrema_frames/v0014,feasible frame found
+5_2_r4,cyclic_projector,1,1,2.38918268659775e-31,8.865631339412087e-21,extrema_frames/v0027,extrema_frames/v0025,feasible frame found
+5_2_r4,pi_basis,,,,,,,no feasible frame found
+5_2_r4,pi_projector,,,,,,,no feasible frame found
+5_3_r2,unconstrained,9,9,3.3989284840271935e-33,0.22222222222222213,extrema_frames/v0003,frames/v0001,feasible frame found
+5_3_r2,cyclic_basis,,,,,,,no feasible frame found
+5_3_r2,cyclic_projector,,,,,,,no feasible frame found
+5_3_r2,pi_basis,,,,,,,no feasible frame found
+5_3_r2,pi_projector,,,,,,,no feasible frame found
+5_4_r2,unconstrained,1,1,6.264501874652604e-33,7.672886192460106e-26,extrema_frames/v0004,extrema_frames/v0009,feasible frame found
+5_4_r2,cyclic_basis,,,,,,,no feasible frame found
+5_4_r2,cyclic_projector,,,,,,,no feasible frame found
+5_4_r2,pi_basis,,,,,,,no feasible frame found
+5_4_r2,pi_projector,,,,,,,no feasible frame found

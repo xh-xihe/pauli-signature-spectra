@@ -9,7 +9,11 @@ The three Pauli tuples are in manuscript order. Each has 21 target values in the
 - [Counts by tuple size and squared upper endpoint](results/sample_counts.csv)
 - [Original 1,002-tuple batch](results/random_n3_unrestricted_tableI_m678_1002samples_grid21_seed20260420.json)
 
-The 1,002-tuple batch supplies the surrounding paragraph's counts of 138, 755 and 109. The three table rows have a separate fixed-tuple replay with fresh seeds. Run the following from the repository root. The first command replays the table and the second reconstructs the aggregate batch.
+The 1,002-tuple batch supplies the surrounding paragraph's counts of 138, 755 and 109. The three table rows have a separate fixed-tuple replay with fresh seeds.
+
+In the original batch, 1,001 tuples passed every interior and endpoint grid target. The tuple `IIY ZIY IXX YYX YXY IXZ YIX YIZ` passed 12 of 21. Its two estimated endpoints passed the KL test and contribute to the endpoint counts above.
+
+Run the following from the repository root. The first command replays the table and the second reconstructs the aggregate batch.
 
 ```bash
 python tables/table_I/rescan.py --output table_I_replay.json

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-CWS Quantum Codes on Asymmetric Channels
+Stiefel search for Pauli-detecting code subspaces
 - Switchable error sets: 'orig' / 'E1' / 'E2' / 'E3'
-- Switchable KL levels:  'detect' (检测级) / 'correct' (纠错级)
+- Switchable KL levels:  'detect' / 'correct'
 - Unified selector from (r, n, K, d) table spec
 - General K-dimensional code subspace (CODE_K = TABLE_K)
 
-依赖: numpy, torch, scipy.sparse, matplotlib, numqi
+Dependencies: numpy, torch, scipy.sparse, matplotlib, numqi
 """
 
 import os
@@ -26,22 +26,22 @@ if torch.get_num_threads() != 12:
 import numqi
 
 # ============ Config ============
-# —— 新风格（按表格）——
+# Parameters for a manuscript table row
 USE_TABLE_SPEC = True
-TABLE_N = 5          # n（比特数） -> L
-TABLE_K =  3         # K（码空间维）← 你要用的维度
-TABLE_D = 'asym'     # '2'（对称）或 'asym'（非对称）
-TABLE_R = 2        # r；表中“–”用 None
+TABLE_N = 5          # Number of qubits (L)
+TABLE_K =  3         # Code dimension (K)
+TABLE_D = 'asym'     # '2' for symmetric errors or 'asym' for asymmetric errors
+TABLE_R = 2        # Use None when the table gives a dash for r
 
-# —— 旧风格（手选误差集，可不用）——
+# Optional manual error-set selection
 ERROR_SET_MODE = 'orig'   # 'orig'|'E1'|'E2'|'E3'
 
-# —— 统一尺寸与K —— 
+# System size and code dimension
 L = TABLE_N if USE_TABLE_SPEC else 6
-CODE_K = TABLE_K         # <== 码空间维度，等于你表里的 K
+CODE_K = TABLE_K         # Code dimension in the selected table row
 
-# —— KL级别/绘图/优化 —— 
-KL_LEVEL = 'detect'      # 'detect' 或 'correct'
+# Detection or correction constraints, plotting and optimization
+KL_LEVEL = 'detect'      # 'detect' or 'correct'
 DROP_IDENTITY_IN_DETECT = True
 PRINT_SIZES = True
 
@@ -183,9 +183,9 @@ class DummyModel(torch.nn.Module):
     U ∈ St(2^L, CODE_K). For each O_k:
       A_k = U^H O_k U ∈ C^{CODE_K×CODE_K}
     Loss:
-      - offdiag: 所有非对角元的 |·|^2 总和
-      - diag   : 对角实部按“每个算符的对角均值”一致化（零均差平方和）
-      - lambda : 以每个算符对角均值 λ_k 进行目标塑形
+      - offdiag: sum of squared magnitudes of all off-diagonal entries
+      - diag   : sum of squared deviations of real diagonal entries from each operator's diagonal mean
+      - lambda : target loss from the mean diagonal entry of each operator
     """
     def __init__(self, op_list, penalty=1.0):
         super().__init__()
@@ -298,7 +298,7 @@ def main():
 
 # ============ Optional QC ============
 def qc_sample(model: DummyModel, idx_list=None, max_print=3):
-    """随机抽样若干 O_k，打印 U^H O_k U 的数值（适配任意 K）。"""
+    """Print the compression of sampled operators for any code rank."""
     with torch.no_grad():
         U = model(return_info=True)[1]['code']
         A = U.T.conj() @ model.op_list @ U
@@ -308,7 +308,7 @@ def qc_sample(model: DummyModel, idx_list=None, max_print=3):
         for k in idx_list:
             Mk = A[k].cpu().numpy()
             print(f"[QC] k={k}, shape={Mk.shape}, K={K}")
-            # 打印一个小片段
+            # Print a small matrix block
             sl = slice(0, min(K, 4))
             print(np.round(Mk[sl, sl], 6))
             off = Mk - np.diag(np.diag(Mk))

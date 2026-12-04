@@ -1,9 +1,9 @@
-row,paulis,printed_lambda,source,record_index_zero_based,seed,scan_outcome,s_min,s_max,endpoint_min_kl,endpoint_max_kl,targets,accepted
-1,XXX IZX IXI YYI YIZ,empty,random_n3_cyclic_plus1_m5_1000samples_seed20260420.json,2,20260420,no feasible frame found,,,,,0,0
-2,XXI YXZ ZZZ YIX IZI IYZ,empty,random_n3_cyclic_plus1_m6_results.json,1,314159,no feasible frame found,,,,,0,0
-3,XIY ZXY YYZ XXY ZXI,{0},random_n3_cyclic_plus1_m5_1000samples_seed20260420.json,0,20260420,narrow,5.917899165564531e-18,1.2680273203723481e-17,3.60141960387755e-17,5.5227301161246004e-17,0,0
-4,IIX YIX IYX YYZ XIX XXY,{0},random_n3_cyclic_plus1_m6_results.json,4,314159,narrow,2.3443663172794398e-18,4.796355205824537e-18,3.8909186998836216e-17,6.405612367239219e-17,0,0
-5,IZX XIY XIZ IXZ IYI,"[0,sqrt(0.75)]",random_n3_cyclic_plus1_m5_results_3.json,0,314159,"wide, all targets passed",1.2756818012226973e-17,0.750281012955339,6.802124704446738e-17,7.023350623734622e-08,7,7
-6,XYI XZY YIZ IZZ XIX IXX,"[0,sqrt(2)]",random_n3_cyclic_plus1_m6_1000samples_seed20260419.json,794,20260419,"wide, all targets passed",2.0138363634182576e-15,2.0000000000000004,2.226128207722102e-17,3.0797536646795645e-17,9,9
-7,YXX XXI YXZ YIX IZI,"{0,1}",random_n3_cyclic_plus1_m5_results_3.json,1,314159,"wide, some targets missed",1.946521334324939e-17,0.9999999999999571,5.864305203775955e-17,3.1478026359406595e-17,7,2
-8,YXX YYI ZII IIZ IZY YIX,"{0,1}",random_n3_cyclic_plus1_m6_results.json,2,314159,"wide, some targets missed",7.843965060606306e-18,1.0,5.983259514469949e-17,3.9030612278171405e-17,7,2
+row,paulis,source,record_index_zero_based,seed,scan_outcome,s_min,s_max,endpoint_min_kl,endpoint_max_kl,targets,accepted
+1,XXX IZX IXI YYI YIZ,random_n3_cyclic_plus1_m5_1000samples_seed20260420.json,2,20260420,no feasible frame found,,,,,0,0
+2,XXI YXZ ZZZ YIX IZI IYZ,random_n3_cyclic_plus1_m6_results.json,1,314159,no feasible frame found,,,,,0,0
+3,XIY ZXY YYZ XXY ZXI,random_n3_cyclic_plus1_m5_1000samples_seed20260420.json,0,20260420,narrow,5.917899165564531e-18,1.2680273203723481e-17,3.60141960387755e-17,5.5227301161246004e-17,0,0
+4,IIX YIX IYX YYZ XIX XXY,random_n3_cyclic_plus1_m6_results.json,4,314159,narrow,2.3443663172794398e-18,4.796355205824537e-18,3.8909186998836216e-17,6.405612367239219e-17,0,0
+5,IZX XIY XIZ IXZ IYI,random_n3_cyclic_plus1_m5_results_3.json,0,314159,"wide, all targets passed",1.2756818012226973e-17,0.750281012955339,6.802124704446738e-17,7.023350623734622e-08,7,7
+6,XYI XZY YIZ IZZ XIX IXX,random_n3_cyclic_plus1_m6_1000samples_seed20260419.json,794,20260419,"wide, all targets passed",2.0138363634182576e-15,2.0000000000000004,2.226128207722102e-17,3.0797536646795645e-17,9,9
+7,YXX XXI YXZ YIX IZI,random_n3_cyclic_plus1_m5_results_3.json,1,314159,"wide, some targets missed",1.946521334324939e-17,0.9999999999999571,5.864305203775955e-17,3.1478026359406595e-17,7,2
+8,YXX YYI ZII IIZ IZY YIX,random_n3_cyclic_plus1_m6_results.json,2,314159,"wide, some targets missed",7.843965060606306e-18,1.0,5.983259514469949e-17,3.9030612278171405e-17,7,2

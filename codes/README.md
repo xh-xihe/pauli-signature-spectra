@@ -1,6 +1,6 @@
 # Original search scripts
 
-These seven Python files are preserved as they appear in the authors' working `codes/` directory. Run the commands below from the repository root. The three-qubit random scans require NumPy and PyTorch. The Stiefel scans use numqi, PyTorch, NumPy and SciPy. The four `stifiel_*.py` scripts also import Matplotlib.
+These seven Python files come from the authors' working `codes/` directory. The four `stifiel_*.py` scripts include English translations of comments, docstrings and diagnostic messages. The cyclic random scan saves to the current directory by default. Run the commands below from the repository root. The three-qubit random scans require NumPy and PyTorch. The Stiefel scans use numqi, PyTorch, NumPy and SciPy. The four `stifiel_*.py` scripts also import Matplotlib.
 
 | Table | Original entry point | What it searches |
 | --- | --- | --- |
@@ -19,6 +19,6 @@ python codes/stifiel_check_pc.py
 
 The last command scans squared target scores with uniform random initializations. Its default grid brackets 0.22 with 0.212121 and 0.227273. An attained target requires both a small compression residual and agreement of the measured score with the target.
 
-The original scripts retain historical settings. In the five-qubit mixed-error row, `jhrv.py` lists each mixed XZ placement twice (75 entries after dropping identity, 55 distinct operators). This changes the weighting in the squared score. The `stifiel_*.py` scripts and the [revised Table IV results](../tables/table_IV/README.md) count each of the 55 distinct Paulis once. The rank-three two-body ZZ row uses 25 distinct operators in both implementations.
+The five-qubit mixed-error search uses 55 distinct nonidentity operators. Each ordered XZ placement appears once. The rank-three two-body ZZ search uses 25 distinct operators.
 
-The [table directory](../tables/README.md) holds the archived data, later searches and frame checks. The revised rank-three interval also has a [separate analytic construction](../tables/table_IV/verify_asym52_K3_family.py).
+The [table directory](../tables/README.md) holds the archived data, later searches and frame checks. The rank-three interval also has a [separate analytic construction](../tables/table_IV/verify_asym52_K3_family.py).

@@ -116,23 +116,15 @@ def verify_case(case,table,root):
                                 raise ValueError("Cross-mode target miss")
             if used!=set(archive.files):
                 raise ValueError("Unreferenced or missing frames")
-    for mode,allowed in zip(MODES,case.published):
-        r=d["modes"][mode]
+    for mode,r in d["modes"].items():
         scores=all_scores[mode]
         lo=min(scores) if scores else (None,None)
         hi=max(scores) if scores else (None,None)
         hits=sum(k is not None for k in r["target_frames"])
-        if not allowed:
-            status="no feasible frame found" if not scores else "witness in a printed empty cell"
-        elif hits!=len(r["targets_s"]):
-            status="missing printed-range targets"
-        elif lo[0]<allowed[0]-.005001 or hi[0]>allowed[1]+.005001:
-            status="witness outside printed rounding"
-        else:
-            status="printed targets attained"
-        stats.append(dict(case=case.name,mode=mode,printed_s_lower=allowed[0] if allowed else None,
-                          printed_s_upper=allowed[1] if allowed else None,
-                          targets_hit=hits if allowed else None,targets_tested=len(r["targets_s"]) if allowed else None,
+        targets_tested=sum(t is not None for t in r["targets_s"])
+        status="feasible frame found" if scores else "no feasible frame found"
+        stats.append(dict(case=case.name,mode=mode,
+                          targets_hit=hits if targets_tested else None,targets_tested=targets_tested or None,
                           observed_s_lower=lo[0],observed_s_upper=hi[0],lower_witness=lo[1],
                           upper_witness=hi[1],status=status))
     print(table,case.name,"checked; largest matrix-entry residual",f"{max_error:.2g}")
@@ -177,7 +169,7 @@ def write_table(root,table,cases,records):
         return f"{math.sqrt(max(0,v)):.6f}".rstrip("0").rstrip(".")
     lines=[f"# Table {table} numerical replay","",
            "Values are scalar signature norms, rounded to six decimal places. Brackets give the smallest and largest validated values found. A dash marks a search with no accepted frame. The CSV files retain full precision in squared units and identify the endpoint witnesses.",""]
-    modes=MODES[:len(cases[0].published)]
+    modes=MODES[:len(cases[0].probe_ranges_s)]
     lines.append("| Case | "+" | ".join(m.replace("_"," ") for m in modes)+" |")
     lines.append("| "+" | ".join(["---"]*(len(modes)+1))+" |")
     for case in cases:

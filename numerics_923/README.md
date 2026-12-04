@@ -65,15 +65,19 @@ The unrestricted solver operates on complex $512\times2$ frames. Twenty independ
 
 ## Reproduce
 
-Run the following commands from the numerics_923 directory. Each frame has two computational-basis codewords as columns. The requested score is in squared units.
+Run the following commands from the numerics_923 directory in a Python 3.12 environment. Each frame has two computational-basis codewords as columns. The requested score is in squared units. The three archive checks recompute the physical metrics and the acceptance decision for every saved trial, including missed targets.
 
 ~~~sh
+python -m pip install -r ../appendix-f-requirements.txt
 python interval.py --verify
 python interval.py --s 13.5 --out example.npz
 python bounds.py --verify
+python search.py --check --out results/blind
+python search.py --check --out results/perturbed
+python search.py --check --out results/targets
 python search.py --out rerun/blind --starts 20 --jobs 5
 python search.py --out rerun/perturbed --seed 9237400 --starts 12 --jobs 4 --anchor results/high_endpoint.npz
 python search.py --out rerun/targets --seed 9236400 --jobs 4 --targets 0 0.5 1 3 6 9 11 12.375 13 13.8 13.9 13.925 13.93 14 15 15.7
 ~~~
 
-The unrestricted runs use Python, NumPy, SciPy and Numba and the shared Pauli routines in the neighboring numerics_823 directory. The multicore search uses fork on macOS or Linux. The symbolic checks use SymPy. [Zero code](results/low_endpoint.npz) · [Example at 13.5](results/code_s_13_5.npz) · [Machine-readable results](results/summary.json)
+The unrestricted runs use the shared Pauli routines in the neighboring numerics_823 directory. The search uses spawned workers on Windows and forked workers on Linux and macOS. [Zero code](results/low_endpoint.npz) · [Example at 13.5](results/code_s_13_5.npz) · [Machine-readable results](results/summary.json)

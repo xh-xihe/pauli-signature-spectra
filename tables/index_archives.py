@@ -35,10 +35,15 @@ def table_i():
 def table_ii():
     folder=ROOT/"table_II"/"results"
     desired=[
-        ("XXX IZX IXI YYI YIZ","empty"),("XXI YXZ ZZZ YIX IZI IYZ","empty"),
-        ("XIY ZXY YYZ XXY ZXI","{0}"),("IIX YIX IYX YYZ XIX XXY","{0}"),
-        ("IZX XIY XIZ IXZ IYI","[0,sqrt(0.75)]"),("XYI XZY YIZ IZZ XIX IXX","[0,sqrt(2)]"),
-        ("YXX XXI YXZ YIX IZI","{0,1}"),("YXX YYI ZII IIZ IZY YIX","{0,1}")]
+        "XXX IZX IXI YYI YIZ",
+        "XXI YXZ ZZZ YIX IZI IYZ",
+        "XIY ZXY YYZ XXY ZXI",
+        "IIX YIX IYX YYZ XIX XXY",
+        "IZX XIY XIZ IXZ IYI",
+        "XYI XZY YIZ IZZ XIX IXX",
+        "YXX XXI YXZ YIX IZI",
+        "YXX YYI ZII IIZ IZY YIX",
+    ]
     index={}
     batches=[]
     for p in sorted(folder.glob("*.json")):
@@ -66,9 +71,9 @@ def table_ii():
                 raise ValueError("Endpoint-qualified count mismatch")
             batches.append(row)
     rows=[]
-    for i,(words,printed) in enumerate(desired,1):
+    for i,words in enumerate(desired,1):
         [(file,pos,d,v,status)]=index[tuple(words.split())]
-        rows.append(dict(row=i,paulis=words,printed_lambda=printed,source=file,record_index_zero_based=pos,
+        rows.append(dict(row=i,paulis=words,source=file,record_index_zero_based=pos,
                          seed=d["metadata"]["seed"],scan_outcome=status,s_min=v.get("lam_min"),s_max=v.get("lam_max"),
                          endpoint_min_kl=v.get("bestmin_kl"),endpoint_max_kl=v.get("bestmax_kl"),
                          targets=len(v.get("scans",[])),accepted=sum(p["ok"] for p in v.get("scans",[]))))

@@ -1,0 +1,7 @@
+# Reference environment for the eight- and nine-qubit calculations, Python 3.12.
+numpy==1.26.4
+scipy==1.13.1
+numba==0.60.0
+sympy==1.14.0
+matplotlib==3.9.2
+threadpoolctl==3.5.0

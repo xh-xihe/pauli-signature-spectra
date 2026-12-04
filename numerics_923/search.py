@@ -35,6 +35,9 @@ BASE_SEED = 9234400
 
 
 def trial(job):
+    global ACTIONS
+    if ACTIONS is None:
+        ACTIONS = pauli_actions(9)
     index, seed, target, anchor_path, mode = job
     rng = np.random.default_rng(seed)
     noise = rng.normal(size=(512, 2)) + 1j * rng.normal(size=(512, 2))
@@ -75,10 +78,29 @@ def trial(job):
     return record, frame
 
 
+def check_archive(directory):
+    records = json.loads((directory / "runs.json").read_text(encoding="utf8"))
+    with np.load(directory / "frames.npz") as saved:
+        for index, (record, frame) in enumerate(zip(records, saved["frames"], strict=True)):
+            stats = verify(frame)
+            if record["index"] != index or not all(
+                np.isclose(value, record[key], atol=1e-10, rtol=0)
+                for key, value in stats.items()
+            ):
+                raise ValueError(f"Frame {index} disagrees with the recorded metrics")
+            accepted = max(stats["max_kl"], stats["orthogonality"]) < 1e-8
+            if record["mode"] == "target":
+                accepted = accepted and abs(stats["s"] - record["target"]) < 1e-8
+            if accepted != record["accepted"]:
+                raise ValueError(f"Frame {index} disagrees with the recorded acceptance decision")
+    print(f"Verified {len(records)} frames in {directory}: {sum(r['accepted'] for r in records)} accepted.")
+
+
 def main():
     global ACTIONS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--check", action="store_true", help="Verify an existing run from its saved frames.")
     parser.add_argument("--starts", type=int, default=18)
     parser.add_argument("--seed", type=int, default=BASE_SEED)
     parser.add_argument("--jobs", type=int, default=5)
@@ -91,6 +113,9 @@ def main():
     )
     parser.add_argument("--max-target", type=float, default=25)
     args = parser.parse_args()
+    if args.check:
+        check_archive(args.out)
+        return
     args.out.mkdir(parents=True, exist_ok=True)
     ACTIONS = pauli_actions(9)
     residual_loss(np.zeros((2, 512), dtype=complex), *ACTIONS, 1.0, 0.01)
@@ -101,7 +126,7 @@ def main():
     ]
     records, frames = [], []
     with ProcessPoolExecutor(
-        max_workers=args.jobs, mp_context=get_context("fork")
+        max_workers=args.jobs, mp_context=get_context("spawn" if os.name == "nt" else "fork")
     ) as pool:
         for record, frame in pool.map(trial, jobs):
             records.append(record)
@@ -118,10 +143,7 @@ def main():
             )
     np.savez_compressed(args.out / "frames.npz", frames=frames)
     (args.out / "runs.json").write_text(json.dumps(records, indent=2) + "\n")
-    with np.load(args.out / "frames.npz") as saved:
-        for record, frame in zip(records, saved["frames"], strict=True):
-            if max(abs(v - record[k]) for k, v in verify(frame).items()) > 1e-10:
-                raise ArithmeticError("Saved frame did not reproduce its metrics")
+    check_archive(args.out)
 
 
 if __name__ == "__main__":
