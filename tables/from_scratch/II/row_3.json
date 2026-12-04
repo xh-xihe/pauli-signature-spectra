@@ -1,0 +1,18 @@
+{
+  "table": "II",
+  "row": 3,
+  "words": "XIY ZXY YYZ XXY ZXI",
+  "seed": 20260420500,
+  "grid_points": 9,
+  "torch": "2.6.0",
+  "result": {
+    "feasible": true,
+    "feas_kl": 2.8764250683385495e-14,
+    "lam_min": 5.917899165564531e-18,
+    "lam_max": 1.2680273203723481e-17,
+    "bestmin_kl": 3.60141960387755e-17,
+    "bestmax_kl": 5.5227301161246004e-17,
+    "all_ok": true,
+    "scans": []
+  }
+}

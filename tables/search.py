@@ -4,9 +4,9 @@ from functools import lru_cache
 import hashlib
 import numpy as np
 from scipy.linalg import lstsq
-from scipy.optimize import minimize
+from scipy.optimize import least_squares, minimize
 import symmetry as sym
-from cases import pauli_words
+from pauli_families import pauli_words
 
 KL_TOL = 2e-8
 SCORE_TOL = 2e-6
@@ -175,3 +175,28 @@ def accepted(metrics,target):
     return (np.isfinite(list(metrics.values())).all() and metrics["orth"] <= KL_TOL
             and metrics["kl"] <= KL_TOL
             and (target is None or abs(metrics["s"]-target)<=SCORE_TOL))
+
+
+def restore_target(branch, ops, target, x):
+    """Damped least squares for a near-feasible candidate at a nonzero squared target."""
+    directions = branch.directions(len(x))
+    eye = np.eye(branch.k)
+
+    def equations(z):
+        _, _, matrices, delta = residual(branch.expand(z), ops, target)
+        return np.append(np.ascontiguousarray(matrices).view(float).ravel(), delta)
+
+    def jacobian(z):
+        v = branch.expand(z)
+        ev, alpha, _, _ = residual(v, ops, target)
+        q = np.einsum("pik,eil->pekl", directions.conj(), np.concatenate([v[None],ev]), optimize=True)
+        h = q.swapaxes(-1,-2).conj()
+        derivative = np.stack([q+h, 1j*(h-q)],axis=1).reshape(len(z),*q.shape[1:])
+        da = derivative[:,1:].trace(axis1=2,axis2=3).real / branch.k
+        derivative[:,1:] -= da[:,:,None,None]*eye
+        matrix = np.ascontiguousarray(derivative).view(float).reshape(len(z),-1).T
+        return np.vstack([matrix, 2*(da@alpha)])
+
+    fit = least_squares(equations, x, jac=jacobian, method="trf", max_nfev=200,
+                        ftol=1e-14, xtol=1e-14, gtol=1e-14)
+    return branch.expand(fit.x)

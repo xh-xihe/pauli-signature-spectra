@@ -1,9 +1,8 @@
 """Table configurations and the published endpoints in squared units, s = lambda*^2."""
-import itertools
 from dataclasses import dataclass
 import math
 
-MODES = ("unconstrained", "cyclic_basis", "cyclic_projector", "pi_basis", "pi_projector")
+from pauli_families import MODES, pauli_words
 
 @dataclass(frozen=True)
 class Case:
@@ -13,31 +12,6 @@ class Case:
     family: str
     published: tuple
 
-def pauli_words(n, family):
-    singles = {"E1":"XZ", "E2":"XY", "E3":"XY", "E4":"XZ"}.get(family, "XYZ")
-    words = []
-    def add(positions, letters):
-        word = ["I"] * n
-        for site, letter in zip(positions, letters, strict=True):
-            word[site] = letter
-        words.append("".join(word))
-    for site in range(n):
-        for letter in singles:
-            add([site], letter)
-    pairs = {"E2": ("ZZ",), "E3": ("ZZ",), "E4": ("XX","ZZ","XZ","ZX"),
-             "mixed": ("XX","ZZ","XZ","ZX")}.get(family, ())
-    for sites in itertools.combinations(range(n), 2):
-        for pair in pairs:
-            add(sites, pair)
-    if family == "E3":
-        add(range(3), "ZZZ")
-    if family.startswith("r"):
-        for weight in range(2, int(family[1:]) + 1):
-            for sites in itertools.combinations(range(n), weight):
-                add(sites, "Z" * weight)
-    if len(set(words)) != len(words):
-        raise ValueError("Repeated Pauli coordinate")
-    return tuple(words)
 
 Z = (0., 0.)
 U = (0., 1.)

@@ -1,0 +1,113 @@
+{
+ "row": "r2_n5_K3_dasym",
+ "n": 5,
+ "k": 3,
+ "mode": "cyclic_basis",
+ "pauli_count": 25,
+ "sectors": [
+  "k0"
+ ],
+ "numqi": "0.5.0",
+ "torch": "2.6.0",
+ "numpy": "2.3.2",
+ "scipy": "1.16.0",
+ "restarts_per_direction": 2,
+ "trials": [
+  {
+   "sector": "k0",
+   "operation": "numqi_min",
+   "seed": 2244678142,
+   "target_s": null,
+   "s": 0.15314261987070393,
+   "orth": 1.7763568394002505e-15,
+   "kl": 0.07230132194844448,
+   "symmetry_error": 2.7336071744532853e-16,
+   "accepted": false,
+   "restart": 0
+  },
+  {
+   "sector": "k0",
+   "operation": "refined_min",
+   "seed": 2244678142,
+   "target_s": null,
+   "s": 0.12446718262111198,
+   "orth": 0.10029658958061782,
+   "kl": 0.06775403917089362,
+   "symmetry_error": 2.482534153247273e-16,
+   "accepted": false,
+   "restart": 0
+  },
+  {
+   "sector": "k0",
+   "operation": "numqi_min",
+   "seed": 2244678142,
+   "target_s": null,
+   "s": 0.15314262038514254,
+   "orth": 3.1086244689504383e-15,
+   "kl": 0.07061368408417631,
+   "symmetry_error": 3.048378582405475e-16,
+   "accepted": false,
+   "restart": 1
+  },
+  {
+   "sector": "k0",
+   "operation": "refined_min",
+   "seed": 2244678142,
+   "target_s": null,
+   "s": 0.12446718250458047,
+   "orth": 0.10719904773358135,
+   "kl": 0.06617254399390797,
+   "symmetry_error": 2.9804952387960834e-16,
+   "accepted": false,
+   "restart": 1
+  },
+  {
+   "sector": "k0",
+   "operation": "numqi_max",
+   "seed": 3821481562,
+   "target_s": null,
+   "s": 0.1673720160763331,
+   "orth": 1.1102230246251565e-15,
+   "kl": 0.056257779345750054,
+   "symmetry_error": 2.847483988694276e-16,
+   "accepted": false,
+   "restart": 0
+  },
+  {
+   "sector": "k0",
+   "operation": "refined_max",
+   "seed": 3821481562,
+   "target_s": null,
+   "s": 0.12446718245936463,
+   "orth": 0.07356558753168385,
+   "kl": 0.04799325143985387,
+   "symmetry_error": 2.859348446845474e-16,
+   "accepted": false,
+   "restart": 0
+  },
+  {
+   "sector": "k0",
+   "operation": "numqi_max",
+   "seed": 3821481562,
+   "target_s": null,
+   "s": 0.1673720176107406,
+   "orth": 2.7755575615628914e-15,
+   "kl": 0.06748959508429163,
+   "symmetry_error": 2.297444613877834e-16,
+   "accepted": false,
+   "restart": 1
+  },
+  {
+   "sector": "k0",
+   "operation": "refined_max",
+   "seed": 3821481562,
+   "target_s": null,
+   "s": 0.12446718230411369,
+   "orth": 0.06615464052396502,
+   "kl": 0.057575061220770524,
+   "symmetry_error": 2.297444613877834e-16,
+   "accepted": false,
+   "restart": 1
+  }
+ ]
+}

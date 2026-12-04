@@ -1,5 +1,7 @@
 # Table IV
 
+Run `python reproduce_tables.py --tables IV --out reproduced` from the repository root to search all fourteen rows from random numqi Stiefel starts. The output identifies the endpoint witnesses and the outcomes of the interior probes. [Fresh reference run](../from_scratch/IV/table.md) · [Parameters](../FROM_SCRATCH.md)
+
 The [fourteen-row table](results/table.md) reports the scalar norm for all five symmetry conditions. Each of the 70 entries has a [comparison with the manuscript](results/cells.csv) in squared units, including the NPZ keys of its lowest and highest accepted frames. Forty-six cells yielded witnesses and 24 searches found no feasible frame. All 214 scheduled target checks in the nonempty cells passed. The numerical maxima and unsuccessful searches are finite-search findings.
 
 ### Five qubits and rank three with the two-body Z family

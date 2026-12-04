@@ -1,0 +1,65 @@
+{
+ "row": "r2_n5_K3_dasym",
+ "n": 5,
+ "k": 3,
+ "mode": "pi_basis",
+ "pauli_count": 25,
+ "sectors": [
+  "sym"
+ ],
+ "numqi": "0.5.0",
+ "torch": "2.6.0",
+ "numpy": "2.3.2",
+ "scipy": "1.16.0",
+ "restarts_per_direction": 2,
+ "trials": [
+  {
+   "sector": "sym",
+   "operation": "numqi_min",
+   "seed": 292528809,
+   "target_s": null,
+   "s": 0.8867135453340556,
+   "orth": 1.7763568394002505e-15,
+   "kl": 0.3344776696600183,
+   "symmetry_error": 3.1186449331649705e-16,
+   "accepted": false,
+   "restart": 0
+  },
+  {
+   "sector": "sym",
+   "operation": "numqi_min",
+   "seed": 292528809,
+   "target_s": null,
+   "s": 0.8867135549738131,
+   "orth": 1.3322676295501878e-15,
+   "kl": 0.3267888363770294,
+   "symmetry_error": 3.814271936052955e-16,
+   "accepted": false,
+   "restart": 1
+  },
+  {
+   "sector": "sym",
+   "operation": "numqi_max",
+   "seed": 2662809017,
+   "target_s": null,
+   "s": 0.943263808191412,
+   "orth": 1.7763568394002505e-15,
+   "kl": 0.3180802179391184,
+   "symmetry_error": 3.1031676915590914e-16,
+   "accepted": false,
+   "restart": 0
+  },
+  {
+   "sector": "sym",
+   "operation": "numqi_max",
+   "seed": 2662809017,
+   "target_s": null,
+   "s": 0.943263805573592,
+   "orth": 1.7763568394002505e-15,
+   "kl": 0.24780169885962125,
+   "symmetry_error": 3.2592495070968173e-16,
+   "accepted": false,
+   "restart": 1
+  }
+ ]
+}

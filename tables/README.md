@@ -2,6 +2,10 @@
 
 Tables I–III contain three-qubit examples from Appendix D. Table IV contains four- and five-qubit examples from Appendix E. The manuscript reports the scalar norm $\lambda^*$. Stored search targets and most numerical outputs use its square $s=(\lambda^*)^2$.
 
+For the complete random-start workflow, use `python reproduce_tables.py --jobs 4 --out reproduced` from the repository root. [Parameters and commands](FROM_SCRATCH.md) · [Reference runs](from_scratch)
+
+The authors' [original search scripts](../codes/README.md) are under `codes/`. For Tables III and IV, `reproduce.py` and `extrema.py` in this directory are later, independent SciPy implementations. Their result files record the starts and methods used in those runs. In particular, the nine target witnesses in the unrestricted `5_3_r2` grid come from the analytic family.
+
 | Table | Data and code |
 | --- | --- |
 | I | [Unrestricted random tuples, fixed examples and 1,002-tuple counts](table_I/README.md) |

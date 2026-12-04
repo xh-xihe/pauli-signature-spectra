@@ -1,0 +1,282 @@
+[
+ {
+  "mode": "unconstrained",
+  "target_s": 0.12499999999999993,
+  "trials": [],
+  "achieved_s": 0.12499999999999965,
+  "frame": "unconstrained.npz/v0010",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.24999999999999986,
+  "trials": [],
+  "achieved_s": 0.24999999999999942,
+  "frame": "unconstrained.npz/v0011",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.3749999999999998,
+  "trials": [],
+  "achieved_s": 0.3749999999999989,
+  "frame": "unconstrained.npz/v0012",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.4999999999999997,
+  "trials": [],
+  "achieved_s": 0.4999999999999984,
+  "frame": "unconstrained.npz/v0013",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.6249999999999997,
+  "trials": [],
+  "achieved_s": 0.6249999999999983,
+  "frame": "unconstrained.npz/v0014",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.7499999999999996,
+  "trials": [],
+  "achieved_s": 0.7499999999999979,
+  "frame": "unconstrained.npz/v0015",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.8749999999999996,
+  "trials": [],
+  "achieved_s": 0.8749999999999912,
+  "frame": "unconstrained.npz/v0016",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.052525512860840715,
+  "trials": [],
+  "achieved_s": 0.05252551286084074,
+  "frame": "cyclic_basis.npz/v0008",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.10505102572168143,
+  "trials": [],
+  "achieved_s": 0.1050510257216814,
+  "frame": "cyclic_basis.npz/v0009",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.15757653858252213,
+  "trials": [],
+  "achieved_s": 0.15757653858252202,
+  "frame": "cyclic_basis.npz/v0010",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.21010205144336286,
+  "trials": [],
+  "achieved_s": 0.21010205144336286,
+  "frame": "cyclic_basis.npz/v0011",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.2626275643042036,
+  "trials": [],
+  "achieved_s": 0.26262756430420353,
+  "frame": "cyclic_basis.npz/v0012",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.31515307716504426,
+  "trials": [],
+  "achieved_s": 0.31515307716504426,
+  "frame": "cyclic_basis.npz/v0013",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.367678590025885,
+  "trials": [],
+  "achieved_s": 0.36767859002588504,
+  "frame": "cyclic_basis.npz/v0014",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.08138559245487749,
+  "trials": [],
+  "achieved_s": 0.0813855924548775,
+  "frame": "cyclic_projector.npz/v0121",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.16277118490975498,
+  "trials": [],
+  "achieved_s": 0.16277118490975495,
+  "frame": "cyclic_projector.npz/v0122",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.24415677736463248,
+  "trials": [],
+  "achieved_s": 0.24415677736463245,
+  "frame": "cyclic_projector.npz/v0123",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.32554236981950996,
+  "trials": [],
+  "achieved_s": 0.3255423698195099,
+  "frame": "cyclic_projector.npz/v0124",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.40692796227438743,
+  "trials": [],
+  "achieved_s": 0.40692796227438743,
+  "frame": "cyclic_projector.npz/v0125",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.48831355472926496,
+  "trials": [],
+  "achieved_s": 0.48831355472926496,
+  "frame": "cyclic_projector.npz/v0126",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.5696991471841424,
+  "trials": [],
+  "achieved_s": 0.5696991471841422,
+  "frame": "cyclic_projector.npz/v0127",
+  "hit": true
+ },
+ {
+  "mode": "pi_basis",
+  "target_s": 0.04299572168637383,
+  "trials": [],
+  "achieved_s": 0.042995721686373826,
+  "frame": "pi_projector.npz/v0008",
+  "hit": true
+ },
+ {
+  "mode": "pi_basis",
+  "target_s": 0.08599144337274767,
+  "trials": [],
+  "achieved_s": 0.08599144337274767,
+  "frame": "pi_projector.npz/v0009",
+  "hit": true
+ },
+ {
+  "mode": "pi_basis",
+  "target_s": 0.1289871650591215,
+  "trials": [],
+  "achieved_s": 0.12898716505912144,
+  "frame": "pi_projector.npz/v0010",
+  "hit": true
+ },
+ {
+  "mode": "pi_basis",
+  "target_s": 0.17198288674549533,
+  "trials": [],
+  "achieved_s": 0.1719828867454954,
+  "frame": "pi_projector.npz/v0011",
+  "hit": true
+ },
+ {
+  "mode": "pi_basis",
+  "target_s": 0.21497860843186917,
+  "trials": [],
+  "achieved_s": 0.2149786084318691,
+  "frame": "pi_projector.npz/v0012",
+  "hit": true
+ },
+ {
+  "mode": "pi_basis",
+  "target_s": 0.257974330118243,
+  "trials": [],
+  "achieved_s": 0.257974330118243,
+  "frame": "pi_projector.npz/v0013",
+  "hit": true
+ },
+ {
+  "mode": "pi_basis",
+  "target_s": 0.30097005180461683,
+  "trials": [],
+  "achieved_s": 0.3009700518046169,
+  "frame": "pi_projector.npz/v0014",
+  "hit": true
+ },
+ {
+  "mode": "pi_projector",
+  "target_s": 0.04299572168637383,
+  "trials": [],
+  "achieved_s": 0.042995721686373826,
+  "frame": "pi_projector.npz/v0008",
+  "hit": true
+ },
+ {
+  "mode": "pi_projector",
+  "target_s": 0.08599144337274767,
+  "trials": [],
+  "achieved_s": 0.08599144337274767,
+  "frame": "pi_projector.npz/v0009",
+  "hit": true
+ },
+ {
+  "mode": "pi_projector",
+  "target_s": 0.1289871650591215,
+  "trials": [],
+  "achieved_s": 0.12898716505912144,
+  "frame": "pi_projector.npz/v0010",
+  "hit": true
+ },
+ {
+  "mode": "pi_projector",
+  "target_s": 0.17198288674549533,
+  "trials": [],
+  "achieved_s": 0.1719828867454954,
+  "frame": "pi_projector.npz/v0011",
+  "hit": true
+ },
+ {
+  "mode": "pi_projector",
+  "target_s": 0.21497860843186917,
+  "trials": [],
+  "achieved_s": 0.2149786084318691,
+  "frame": "pi_projector.npz/v0012",
+  "hit": true
+ },
+ {
+  "mode": "pi_projector",
+  "target_s": 0.257974330118243,
+  "trials": [],
+  "achieved_s": 0.257974330118243,
+  "frame": "pi_projector.npz/v0013",
+  "hit": true
+ },
+ {
+  "mode": "pi_projector",
+  "target_s": 0.30097005180461683,
+  "trials": [],
+  "achieved_s": 0.3009700518046169,
+  "frame": "pi_projector.npz/v0014",
+  "hit": true
+ }
+]

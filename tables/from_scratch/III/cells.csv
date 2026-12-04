@@ -1,0 +1,13 @@
+row,mode,min_s,max_s,min_frame,max_frame,grid_hits,grid_targets
+E1_n3,unconstrained,4.2851941262616e-33,1.0000000000000002,unconstrained.npz/v0003,unconstrained.npz/v0005,7,7
+E1_n3,cyclic_basis,7.040448143215351e-32,0.33333333333216975,cyclic_projector.npz/v0001,cyclic_basis.npz/v0006,7,7
+E1_n3,cyclic_projector,2.840746667971173e-32,0.33333333333216975,cyclic_projector.npz/v0036,cyclic_basis.npz/v0006,7,7
+E2_n3,unconstrained,7.6592716508019e-34,3.0000000000369997,unconstrained.npz/v0004,cyclic_projector.npz/v0001,7,7
+E2_n3,cyclic_basis,2.9999999999999987,3.0000000000369997,cyclic_basis.npz/v0002,cyclic_projector.npz/v0001,0,0
+E2_n3,cyclic_projector,2.9999999999999987,3.0000000000369997,cyclic_basis.npz/v0002,cyclic_projector.npz/v0001,0,0
+E3_n3,unconstrained,3.055682638255444e-33,1.999999999999999,unconstrained.npz/v0001,unconstrained.npz/v0007,7,7
+E3_n3,cyclic_basis,,,,,0,0
+E3_n3,cyclic_projector,,,,,0,0
+E4_n3,unconstrained,5.566910901811147e-33,1.1516813528881278e-17,unconstrained.npz/v0001,unconstrained.npz/v0008,0,0
+E4_n3,cyclic_basis,7.323034067650396e-33,2.10286442945574e-18,unconstrained.npz/v0004,unconstrained.npz/v0003,0,0
+E4_n3,cyclic_projector,7.323034067650396e-33,2.10286442945574e-18,unconstrained.npz/v0004,unconstrained.npz/v0003,0,0

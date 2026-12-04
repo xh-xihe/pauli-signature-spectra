@@ -1,5 +1,7 @@
 # Table III
 
+Run `python reproduce_tables.py --tables III --out reproduced` from the repository root to estimate endpoints from random numqi Stiefel starts for all twelve cells, then probe intermediate values. [Fresh reference run](../from_scratch/III/table.md)
+
 Each of the four three-qubit families was searched without symmetry, in the cyclic +1 sector, and over all six rank allocations of a cyclic-invariant rank-two projector. The files distinguish a successful target, an unsuccessful search and the observed extrema. The two cyclic columns are recorded separately to allow direct comparison.
 
 | Family | Unrestricted scalar norm | Cyclic +1 scalar norm | Cyclic projector scalar norm |

@@ -4,9 +4,8 @@ import json
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
-from threadpoolctl import threadpool_limits
 
-from cases import TABLE_III, TABLE_IV, MODES
+from pauli_families import MODES
 from search import KL_TOL, branches, seed_for, run_trial, accepted, operators, validate, symmetry_error, polish
 
 def coordinates(branch, v):
@@ -104,6 +103,8 @@ def explore(case, folder, repeats):
     print(case.name,len(trials),"free search trials",flush=True)
 
 if __name__=="__main__":
+    from cases import TABLE_III, TABLE_IV
+    from threadpoolctl import threadpool_limits
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table",choices=["III","IV"])
     parser.add_argument("--row",nargs="+")

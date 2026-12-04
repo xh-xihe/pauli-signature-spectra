@@ -1,0 +1,18 @@
+{
+  "table": "II",
+  "row": 4,
+  "words": "IIX YIX IYX YYZ XIX XXY",
+  "seed": 314159604,
+  "grid_points": 7,
+  "torch": "2.6.0",
+  "result": {
+    "feasible": true,
+    "feas_kl": 4.062313391372275e-14,
+    "lam_min": 2.3443662546764533e-18,
+    "lam_max": 4.796355188018079e-18,
+    "bestmin_kl": 3.8909185782668654e-17,
+    "bestmax_kl": 6.405612389821996e-17,
+    "all_ok": true,
+    "scans": []
+  }
+}

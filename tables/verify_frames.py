@@ -5,8 +5,7 @@ import json
 import math
 from pathlib import Path
 import numpy as np
-from threadpoolctl import threadpool_limits
-from cases import MODES, TABLE_III, TABLE_IV, pauli_words
+from pauli_families import MODES, pauli_words
 
 ROOT=Path(__file__).resolve().parent
 
@@ -195,6 +194,8 @@ def write_table(root,table,cases,records):
     (root/"table.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 if __name__=="__main__":
+    from cases import TABLE_III, TABLE_IV
+    from threadpoolctl import threadpool_limits
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table",choices=["III","IV"])
     parser.add_argument("--out",type=Path)

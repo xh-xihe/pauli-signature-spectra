@@ -1,5 +1,7 @@
 # Table I
 
+Run `python reproduce_tables.py --tables I --out reproduced` from the repository root to generate the three printed examples from their Pauli tuples. [Fresh reference run](../from_scratch/I/table.md)
+
 The three Pauli tuples are in manuscript order. Each has 21 target values in the squared signature `s = (lambda*)^2`. The fixed-tuple replay attained all 63 targets. The largest squared scores for the three rows were 1.000000, 2.000000 and 2.999436. The smallest were below 3e-14. These are numerical endpoint estimates.
 
 - [Representative rows and seeds](results/representatives.csv)

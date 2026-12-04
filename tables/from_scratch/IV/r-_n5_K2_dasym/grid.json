@@ -1,0 +1,170 @@
+[
+ {
+  "mode": "unconstrained",
+  "target_s": 0.1562500000007478,
+  "trials": [],
+  "achieved_s": 0.1562500000007478,
+  "frame": "cyclic_projector.npz/v0009",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.3125000000014956,
+  "trials": [],
+  "achieved_s": 0.31250000000149547,
+  "frame": "cyclic_projector.npz/v0010",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.46875000000224337,
+  "trials": [],
+  "achieved_s": 0.4687500000022433,
+  "frame": "cyclic_projector.npz/v0011",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.6250000000029912,
+  "trials": [],
+  "achieved_s": 0.6250000000029909,
+  "frame": "cyclic_projector.npz/v0012",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.781250000003739,
+  "trials": [],
+  "achieved_s": 0.7812500000037388,
+  "frame": "cyclic_projector.npz/v0013",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 0.9375000000044867,
+  "trials": [],
+  "achieved_s": 0.9374999998149944,
+  "frame": "cyclic_projector.npz/v0014",
+  "hit": true
+ },
+ {
+  "mode": "unconstrained",
+  "target_s": 1.0937500000052345,
+  "trials": [],
+  "achieved_s": 1.0937500000052345,
+  "frame": "cyclic_projector.npz/v0015",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.1562500000007478,
+  "trials": [],
+  "achieved_s": 0.1562500000007478,
+  "frame": "cyclic_projector.npz/v0009",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.3125000000014956,
+  "trials": [],
+  "achieved_s": 0.31250000000149547,
+  "frame": "cyclic_projector.npz/v0010",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.46875000000224337,
+  "trials": [],
+  "achieved_s": 0.4687500000022433,
+  "frame": "cyclic_projector.npz/v0011",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.6250000000029912,
+  "trials": [],
+  "achieved_s": 0.6250000000029909,
+  "frame": "cyclic_projector.npz/v0012",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.781250000003739,
+  "trials": [],
+  "achieved_s": 0.7812500000037388,
+  "frame": "cyclic_projector.npz/v0013",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 0.9375000000044867,
+  "trials": [],
+  "achieved_s": 0.9374999998149944,
+  "frame": "cyclic_projector.npz/v0014",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_basis",
+  "target_s": 1.0937500000052345,
+  "trials": [],
+  "achieved_s": 1.0937500000052345,
+  "frame": "cyclic_projector.npz/v0015",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.1562500000007478,
+  "trials": [],
+  "achieved_s": 0.1562500000007478,
+  "frame": "cyclic_projector.npz/v0009",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.3125000000014956,
+  "trials": [],
+  "achieved_s": 0.31250000000149547,
+  "frame": "cyclic_projector.npz/v0010",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.46875000000224337,
+  "trials": [],
+  "achieved_s": 0.4687500000022433,
+  "frame": "cyclic_projector.npz/v0011",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.6250000000029912,
+  "trials": [],
+  "achieved_s": 0.6250000000029909,
+  "frame": "cyclic_projector.npz/v0012",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.781250000003739,
+  "trials": [],
+  "achieved_s": 0.7812500000037388,
+  "frame": "cyclic_projector.npz/v0013",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 0.9375000000044867,
+  "trials": [],
+  "achieved_s": 0.9374999998149944,
+  "frame": "cyclic_projector.npz/v0014",
+  "hit": true
+ },
+ {
+  "mode": "cyclic_projector",
+  "target_s": 1.0937500000052345,
+  "trials": [],
+  "achieved_s": 1.0937500000052345,
+  "frame": "cyclic_projector.npz/v0015",
+  "hit": true
+ }
+]
