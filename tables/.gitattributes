@@ -1,0 +1,9 @@
+*.py text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.npz binary
+table_I/results/random_*.json -text whitespace=cr-at-eol
+table_II/results/random_*.json -text whitespace=cr-at-eol

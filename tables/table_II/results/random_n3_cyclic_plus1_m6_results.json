@@ -1,0 +1,436 @@
+{
+  "metadata": {
+    "n": 3,
+    "K": 2,
+    "symmetry": "cyclic +1 eigenspace (state-level cyclic invariance, dimension 4)",
+    "sampling": "uniform random subsets of the 63 non-identity Hermitian 3-qubit Paulis, ignoring global sign",
+    "elapsed_seconds": 31.28197431564331,
+    "sizes": [
+      6
+    ],
+    "sets_per_size": 10,
+    "grid_points": 7,
+    "tol_kl": 1e-07,
+    "seed": 314159
+  },
+  "summary": {
+    "total_sets": 10,
+    "by_size": {
+      "6": {
+        "total_sets": 10,
+        "feasible_sets": 5,
+        "infeasible_sets": 5,
+        "interval_consistent_sets": 3,
+        "positive_width_sets": 3,
+        "lam_min_categories": {
+          "0": 5
+        },
+        "lam_max_categories": {
+          "0": 3,
+          "1": 2
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "m": 6,
+      "set_id": 0,
+      "indices": [
+        12,
+        17,
+        18,
+        6,
+        7,
+        36
+      ],
+      "labels": [
+        "IZX",
+        "XIY",
+        "XIZ",
+        "IXZ",
+        "IYI",
+        "YXX"
+      ],
+      "result": {
+        "feasible": true,
+        "feas_kl": 5.0382973640422675e-14,
+        "lam_min": 3.3449546769843386e-14,
+        "lam_max": 0.0022461955133796785,
+        "bestmin_kl": 1.6235064139581164e-16,
+        "bestmax_kl": 5.61229858101037e-07,
+        "all_ok": true,
+        "scans": [
+          {
+            "target": 3.3449546769843386e-14,
+            "lam2": 3.414591773581907e-14,
+            "kl": 5.596649463497864e-17,
+            "ok": true
+          },
+          {
+            "target": 0.0003743659189244877,
+            "lam2": 3.38911605264571e-06,
+            "kl": 1.276241077188987e-12,
+            "ok": true
+          },
+          {
+            "target": 0.0007487318378155259,
+            "lam2": 6.71806723487809e-06,
+            "kl": 5.014763119801433e-12,
+            "ok": true
+          },
+          {
+            "target": 0.0011230977567065641,
+            "lam2": 1.0045711758272064e-05,
+            "kl": 1.1213181057347949e-11,
+            "ok": true
+          },
+          {
+            "target": 0.0014974636755976023,
+            "lam2": 1.0045736154218204e-05,
+            "kl": 1.1213091740481404e-11,
+            "ok": true
+          },
+          {
+            "target": 0.0018718295944886404,
+            "lam2": 1.6734555414174162e-05,
+            "kl": 3.1116450147706034e-11,
+            "ok": true
+          },
+          {
+            "target": 0.0022461955133796785,
+            "lam2": 2.004920009795427e-05,
+            "kl": 4.4663862148874407e-11,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 1,
+      "indices": [
+        19,
+        38,
+        62,
+        32,
+        11,
+        10
+      ],
+      "labels": [
+        "XXI",
+        "YXZ",
+        "ZZZ",
+        "YIX",
+        "IZI",
+        "IYZ"
+      ],
+      "result": {
+        "feasible": false,
+        "feas_kl": 0.7762127165088175
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 2,
+      "indices": [
+        36,
+        39,
+        47,
+        2,
+        13,
+        32
+      ],
+      "labels": [
+        "YXX",
+        "YYI",
+        "ZII",
+        "IIZ",
+        "IZY",
+        "YIX"
+      ],
+      "result": {
+        "feasible": true,
+        "feas_kl": 1.1507481020462165e-13,
+        "lam_min": 7.843965060606306e-18,
+        "lam_max": 1.0,
+        "bestmin_kl": 5.983259514469949e-17,
+        "bestmax_kl": 3.9030612278171405e-17,
+        "all_ok": false,
+        "scans": [
+          {
+            "target": 7.843965060606306e-18,
+            "lam2": 3.518926884071176e-18,
+            "kl": 1.4820454137940202e-17,
+            "ok": true
+          },
+          {
+            "target": 0.16666666666666666,
+            "lam2": 2.9677245049534625e-19,
+            "kl": 1.3166171745929088e-18,
+            "ok": false
+          },
+          {
+            "target": 0.3333333333333333,
+            "lam2": 2.9679754424126066e-19,
+            "kl": 1.3167099395466412e-18,
+            "ok": false
+          },
+          {
+            "target": 0.5,
+            "lam2": 2.9682243798186156e-19,
+            "kl": 1.3168022691039842e-18,
+            "ok": false
+          },
+          {
+            "target": 0.6666666666666666,
+            "lam2": 0.9999999999999991,
+            "kl": 1.0870826354601995e-17,
+            "ok": false
+          },
+          {
+            "target": 0.8333333333333333,
+            "lam2": 1.0,
+            "kl": 1.087010973966139e-17,
+            "ok": false
+          },
+          {
+            "target": 1.0,
+            "lam2": 1.0000000000000009,
+            "kl": 1.747984293707635e-17,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 3,
+      "indices": [
+        32,
+        37,
+        9,
+        11,
+        51,
+        20
+      ],
+      "labels": [
+        "YIX",
+        "YXY",
+        "IYY",
+        "IZI",
+        "ZXI",
+        "XXX"
+      ],
+      "result": {
+        "feasible": false,
+        "feas_kl": 0.8081842903136778
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 4,
+      "indices": [
+        0,
+        32,
+        8,
+        42,
+        16,
+        21
+      ],
+      "labels": [
+        "IIX",
+        "YIX",
+        "IYX",
+        "YYZ",
+        "XIX",
+        "XXY"
+      ],
+      "result": {
+        "feasible": true,
+        "feas_kl": 4.0623133912104094e-14,
+        "lam_min": 2.3443663172794398e-18,
+        "lam_max": 4.796355205824537e-18,
+        "bestmin_kl": 3.8909186998836216e-17,
+        "bestmax_kl": 6.405612367239219e-17,
+        "all_ok": true,
+        "scans": []
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 5,
+      "indices": [
+        19,
+        30,
+        21,
+        57,
+        44,
+        35
+      ],
+      "labels": [
+        "XXI",
+        "XZZ",
+        "XXY",
+        "ZYY",
+        "YZX",
+        "YXI"
+      ],
+      "result": {
+        "feasible": false,
+        "feas_kl": 0.6666666666666983
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 6,
+      "indices": [
+        21,
+        13,
+        5,
+        57,
+        7,
+        18
+      ],
+      "labels": [
+        "XXY",
+        "IZY",
+        "IXY",
+        "ZYY",
+        "IYI",
+        "XIZ"
+      ],
+      "result": {
+        "feasible": false,
+        "feas_kl": 0.6666666666667098
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 7,
+      "indices": [
+        53,
+        16,
+        35,
+        32,
+        60,
+        39
+      ],
+      "labels": [
+        "ZXY",
+        "XIX",
+        "YXI",
+        "YIX",
+        "ZZX",
+        "YYI"
+      ],
+      "result": {
+        "feasible": true,
+        "feas_kl": 2.740735704615157e-14,
+        "lam_min": 6.6536186736718544e-18,
+        "lam_max": 1.0,
+        "bestmin_kl": 3.06951351364175e-17,
+        "bestmax_kl": 2.5299874981372914e-17,
+        "all_ok": false,
+        "scans": [
+          {
+            "target": 6.6536186736718544e-18,
+            "lam2": 1.1578205645855007e-18,
+            "kl": 1.0740324963871277e-17,
+            "ok": true
+          },
+          {
+            "target": 0.16666666666666666,
+            "lam2": 1.7770661937548907e-19,
+            "kl": 2.0560460931857143e-18,
+            "ok": false
+          },
+          {
+            "target": 0.3333333333333333,
+            "lam2": 1.7771753503789428e-19,
+            "kl": 2.0560147789099123e-18,
+            "ok": false
+          },
+          {
+            "target": 0.5,
+            "lam2": 1.7772845335157649e-19,
+            "kl": 2.0559834837133122e-18,
+            "ok": false
+          },
+          {
+            "target": 0.6666666666666666,
+            "lam2": 0.9999999999999996,
+            "kl": 2.17931750370209e-18,
+            "ok": false
+          },
+          {
+            "target": 0.8333333333333333,
+            "lam2": 1.0000000000000009,
+            "kl": 2.178970949284853e-18,
+            "ok": false
+          },
+          {
+            "target": 1.0,
+            "lam2": 1.0000000000000009,
+            "kl": 6.5931878318217046e-18,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 8,
+      "indices": [
+        15,
+        47,
+        62,
+        19,
+        1,
+        36
+      ],
+      "labels": [
+        "XII",
+        "ZII",
+        "ZZZ",
+        "XXI",
+        "IIY",
+        "YXX"
+      ],
+      "result": {
+        "feasible": false,
+        "feas_kl": 0.8170979980641787
+      }
+    },
+    {
+      "m": 6,
+      "set_id": 9,
+      "indices": [
+        7,
+        43,
+        42,
+        60,
+        6,
+        18
+      ],
+      "labels": [
+        "IYI",
+        "YZI",
+        "YYZ",
+        "ZZX",
+        "IXZ",
+        "XIZ"
+      ],
+      "result": {
+        "feasible": true,
+        "feas_kl": 5.938170445147149e-14,
+        "lam_min": 5.581080010036407e-18,
+        "lam_max": 5.643264960653924e-18,
+        "bestmin_kl": 3.8326496398232616e-17,
+        "bestmax_kl": 2.4580299984942918e-17,
+        "all_ok": true,
+        "scans": []
+      }
+    }
+  ]
+}

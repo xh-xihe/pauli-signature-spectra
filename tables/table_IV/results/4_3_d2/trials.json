@@ -1,0 +1,301 @@
+{
+ "case": "4_3_d2",
+ "n": 4,
+ "K": 3,
+ "paulis": [
+  "XIII",
+  "YIII",
+  "ZIII",
+  "IXII",
+  "IYII",
+  "IZII",
+  "IIXI",
+  "IIYI",
+  "IIZI",
+  "IIIX",
+  "IIIY",
+  "IIIZ"
+ ],
+ "restarts": 4,
+ "units": "s = (lambda*)^2",
+ "modes": {
+  "unconstrained": {
+   "printed_s": [
+    0.0,
+    0.0
+   ],
+   "targets_s": [
+    0.0
+   ],
+   "allocations": [
+    "full"
+   ],
+   "target_frames": [
+    "v0000"
+   ]
+  },
+  "cyclic_basis": {
+   "printed_s": [
+    0.0,
+    0.0
+   ],
+   "targets_s": [
+    0.0
+   ],
+   "allocations": [
+    "3,0,0,0"
+   ],
+   "target_frames": [
+    "v0001"
+   ]
+  },
+  "cyclic_projector": {
+   "printed_s": [
+    0.0,
+    0.0
+   ],
+   "targets_s": [
+    0.0
+   ],
+   "allocations": [
+    "3,0,0,0",
+    "0,1,1,1",
+    "1,0,1,1",
+    "1,1,0,1",
+    "1,1,1,0",
+    "0,0,1,2",
+    "0,0,2,1",
+    "0,1,0,2",
+    "0,1,2,0",
+    "0,2,0,1",
+    "0,2,1,0",
+    "1,0,0,2",
+    "1,0,2,0",
+    "1,2,0,0",
+    "2,0,0,1",
+    "2,0,1,0",
+    "2,1,0,0",
+    "0,0,0,3",
+    "0,0,3,0",
+    "0,3,0,0"
+   ],
+   "target_frames": [
+    "v0001"
+   ]
+  },
+  "pi_basis": {
+   "printed_s": null,
+   "targets_s": [
+    null
+   ],
+   "allocations": [
+    "3,0,0"
+   ],
+   "target_frames": [
+    null
+   ]
+  },
+  "pi_projector": {
+   "printed_s": [
+    0.0,
+    0.0
+   ],
+   "targets_s": [
+    0.0
+   ],
+   "allocations": [
+    "3,0,0",
+    "1,0,1",
+    "0,1,0"
+   ],
+   "target_frames": [
+    "v0002"
+   ]
+  }
+ },
+ "trials": [
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "target_s": 0.0,
+   "seed": 343098649,
+   "start": "random",
+   "s": 2.6968626957555965e-33,
+   "orth": 1.1102230246251565e-16,
+   "kl": 1.214306433183765e-16,
+   "symmetry_error": 0.0,
+   "accepted": true,
+   "frame": "v0000"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "target_s": 0.015,
+   "seed": 633305376,
+   "start": "previous",
+   "s": 2.6968626957555965e-33,
+   "orth": 1.1102230246251565e-16,
+   "kl": 1.214306433183765e-16,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "target_s": 0.015,
+   "seed": 1189613232,
+   "start": "random",
+   "s": 1.4184274954565333e-22,
+   "orth": 2.220446049250313e-16,
+   "kl": 6.961157384048748e-12,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "target_s": 0.015,
+   "seed": 1852283344,
+   "start": "random",
+   "s": 1.3303490626046585e-26,
+   "orth": 1.1188630228279524e-16,
+   "kl": 6.515754979512825e-14,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "target_s": 0.015,
+   "seed": 392745956,
+   "start": "random",
+   "s": 1.5338470277066034e-22,
+   "orth": 3.925231146709438e-17,
+   "kl": 8.01234310380631e-12,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "cyclic_basis",
+   "allocation": "3,0,0,0",
+   "target_s": 0.0,
+   "seed": 3821124757,
+   "start": "random",
+   "s": 2.128994389627323e-31,
+   "orth": 2.220446049250313e-16,
+   "kl": 5.348352503249147e-16,
+   "symmetry_error": 4.742874840267547e-16,
+   "accepted": true,
+   "frame": "v0001"
+  },
+  {
+   "mode": "pi_basis",
+   "allocation": "3,0,0",
+   "target_s": null,
+   "seed": 1931380433,
+   "start": "random",
+   "s": 3.1167552961550164e-20,
+   "orth": 0.5393362370497772,
+   "kl": 5.006695389846727e-10,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_basis",
+   "allocation": "3,0,0",
+   "target_s": null,
+   "seed": 1322218668,
+   "start": "random",
+   "s": 5.077157761538986e-20,
+   "orth": 0.5180278629572992,
+   "kl": 2.555136106536595e-10,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_basis",
+   "allocation": "3,0,0",
+   "target_s": null,
+   "seed": 632431487,
+   "start": "random",
+   "s": 2.0965173669672645e-18,
+   "orth": 0.40812094719349656,
+   "kl": 2.204282579866957e-09,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_basis",
+   "allocation": "3,0,0",
+   "target_s": null,
+   "seed": 3907926066,
+   "start": "random",
+   "s": 2.4288829640350985e-19,
+   "orth": 0.7856969969014139,
+   "kl": 5.234867400671924e-10,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_projector",
+   "allocation": "3,0,0",
+   "target_s": 0.0,
+   "seed": 221030312,
+   "start": "random",
+   "s": 3.5034903225376974e-21,
+   "orth": 0.7657177217714615,
+   "kl": 2.6830489445979686e-10,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_projector",
+   "allocation": "3,0,0",
+   "target_s": 0.0,
+   "seed": 3441689822,
+   "start": "random",
+   "s": 5.542691596561155e-19,
+   "orth": 0.4512319724086312,
+   "kl": 4.0375402838500424e-10,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_projector",
+   "allocation": "3,0,0",
+   "target_s": 0.0,
+   "seed": 1974240297,
+   "start": "random",
+   "s": 9.177736533189151e-20,
+   "orth": 0.6108868033860895,
+   "kl": 3.0590521506813385e-10,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_projector",
+   "allocation": "3,0,0",
+   "target_s": 0.0,
+   "seed": 2966076393,
+   "start": "random",
+   "s": 5.1962279708031974e-20,
+   "orth": 0.8563937719181274,
+   "kl": 1.2667414955923864e-10,
+   "symmetry_error": null,
+   "accepted": false
+  },
+  {
+   "mode": "pi_projector",
+   "allocation": "1,0,1",
+   "target_s": 0.0,
+   "seed": 1096833929,
+   "start": "random",
+   "s": 9.429577074159938e-24,
+   "orth": 8.341327628613726e-12,
+   "kl": 2.5522514123577417e-12,
+   "symmetry_error": 3.331493771605378e-16,
+   "accepted": true,
+   "frame": "v0002"
+  }
+ ]
+}

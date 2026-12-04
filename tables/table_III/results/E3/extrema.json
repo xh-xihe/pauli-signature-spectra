@@ -1,0 +1,449 @@
+{
+ "random_starts": 4,
+ "trials": [
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "feasibility",
+   "seed": 1710278405,
+   "accepted": true,
+   "s": 0.07726943074973171,
+   "orth": 1.2434497875801753e-14,
+   "kl": 3.0580375383921097e-16,
+   "frame": "v0000"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "feasibility",
+   "seed": 1613356295,
+   "accepted": true,
+   "s": 0.029028751251147004,
+   "orth": 2.220446049250313e-16,
+   "kl": 6.862580103091267e-17,
+   "frame": "v0001"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "feasibility",
+   "seed": 3805700109,
+   "accepted": true,
+   "s": 0.0006454347315316086,
+   "orth": 2.7755575615628914e-17,
+   "kl": 9.294237357753832e-17,
+   "frame": "v0002"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "feasibility",
+   "seed": 345592839,
+   "accepted": true,
+   "s": 0.5274105485838381,
+   "orth": 1.1102230246251565e-16,
+   "kl": 1.1102230246251565e-16,
+   "frame": "v0003"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "min",
+   "start": "v0001",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 2.1008018989407205e-29,
+   "orth": 3.552713678800501e-15,
+   "kl": 2.06083980778777e-15,
+   "frame": "v0004"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "min",
+   "start": "blind2",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 1.409914901552503e-26,
+   "orth": 1.1102230246251565e-16,
+   "kl": 5.721958498152797e-17,
+   "frame": "v0005"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "min",
+   "start": "blind1",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 4.97253511501608e-19,
+   "orth": 2.8609792490763984e-17,
+   "kl": 1.1443916996305594e-16,
+   "frame": "v0006"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "min",
+   "start": "blind0",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 1.8597272607179834e-20,
+   "orth": 1.3455681013851972e-11,
+   "kl": 1.0809256793782447e-11,
+   "frame": "v0007"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "min",
+   "start": "blind3",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 6.033664434265732e-19,
+   "orth": 3.1031676915590914e-17,
+   "kl": 7.850462293418876e-17,
+   "frame": "v0008"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "max",
+   "start": "v0002",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 1.999999999957967,
+   "orth": 2.288313982745649e-11,
+   "kl": 1.2374878899379382e-11,
+   "frame": "v0009"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "max",
+   "start": "blind3",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 1.9999999999610827,
+   "orth": 1.0394463068053028e-11,
+   "kl": 7.28452723500238e-13,
+   "frame": "v0010"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "max",
+   "start": "blind0",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 2.0,
+   "orth": 2.7755575615628914e-17,
+   "kl": 1.1515957427264987e-16,
+   "frame": "v0011"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "max",
+   "start": "blind1",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 2.0,
+   "orth": 2.220446049250313e-16,
+   "kl": 2.220446049250313e-16,
+   "frame": "v0012"
+  },
+  {
+   "mode": "unconstrained",
+   "allocation": "full",
+   "operation": "max",
+   "start": "blind2",
+   "accepted": true,
+   "symmetry_error": 0.0,
+   "s": 2.0,
+   "orth": 5.594315114139762e-17,
+   "kl": 6.765421556309548e-17,
+   "frame": "v0013"
+  },
+  {
+   "mode": "cyclic_basis",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 2634192738,
+   "accepted": false,
+   "s": 0.7657040888559384,
+   "orth": 0.22563081209663816,
+   "kl": 0.20349890106800952
+  },
+  {
+   "mode": "cyclic_basis",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 3377747822,
+   "accepted": false,
+   "s": 0.7657040884742912,
+   "orth": 0.23077640066648353,
+   "kl": 0.19307350645560822
+  },
+  {
+   "mode": "cyclic_basis",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 1095997954,
+   "accepted": false,
+   "s": 0.7657040886515819,
+   "orth": 0.24519128456084205,
+   "kl": 0.20405232074709956
+  },
+  {
+   "mode": "cyclic_basis",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 4233935134,
+   "accepted": false,
+   "s": 0.7657040898729377,
+   "orth": 0.23155465217878213,
+   "kl": 0.19183350769401103
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,0,2",
+   "operation": "feasibility",
+   "seed": 291742789,
+   "accepted": false,
+   "s": 0.04687500000310717,
+   "orth": 0.6249999999875715,
+   "kl": 0.3211911349585888
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,0,2",
+   "operation": "feasibility",
+   "seed": 4210928680,
+   "accepted": false,
+   "s": 0.04687500000913873,
+   "orth": 0.6249999999634454,
+   "kl": 0.2885479247980084
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,0,2",
+   "operation": "feasibility",
+   "seed": 4140635177,
+   "accepted": false,
+   "s": 0.04687500000000001,
+   "orth": 0.6250000000000001,
+   "kl": 0.32462444529326245
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,0,2",
+   "operation": "feasibility",
+   "seed": 1079866482,
+   "accepted": false,
+   "s": 0.046874999999999986,
+   "orth": 0.625,
+   "kl": 0.3740708219946343
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,2,0",
+   "operation": "feasibility",
+   "seed": 3544917941,
+   "accepted": false,
+   "s": 0.04687499999999999,
+   "orth": 0.6250000000000002,
+   "kl": 0.37498350203447905
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,2,0",
+   "operation": "feasibility",
+   "seed": 4235306818,
+   "accepted": false,
+   "s": 0.046874999999999986,
+   "orth": 0.6250000000000001,
+   "kl": 0.3018752540974365
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,2,0",
+   "operation": "feasibility",
+   "seed": 1016375087,
+   "accepted": false,
+   "s": 0.046875,
+   "orth": 0.625,
+   "kl": 0.3060238574471136
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,2,0",
+   "operation": "feasibility",
+   "seed": 1252046862,
+   "accepted": false,
+   "s": 0.0468750000091388,
+   "orth": 0.6249999999634448,
+   "kl": 0.3644157096133364
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 1223914972,
+   "accepted": false,
+   "s": 0.7657040948405396,
+   "orth": 0.2765762286602469,
+   "kl": 0.1818476192106847
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 2403289806,
+   "accepted": false,
+   "s": 0.7657040867470224,
+   "orth": 0.3342310783068837,
+   "kl": 0.19960923292272784
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 3528417180,
+   "accepted": false,
+   "s": 0.7657040915513776,
+   "orth": 0.23203698859602162,
+   "kl": 0.18750540467566823
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "2,0,0",
+   "operation": "feasibility",
+   "seed": 3623980224,
+   "accepted": false,
+   "s": 0.7657040889451575,
+   "orth": 0.2777977018639347,
+   "kl": 0.17343843965845565
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,1,1",
+   "operation": "feasibility",
+   "seed": 3063990125,
+   "accepted": false,
+   "s": 0.2448979589057071,
+   "orth": 0.5714285731884747,
+   "kl": 0.2857142855521387
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,1,1",
+   "operation": "feasibility",
+   "seed": 129696738,
+   "accepted": false,
+   "s": 0.24489795917644774,
+   "orth": 0.5714285714473528,
+   "kl": 0.2857142857100707
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,1,1",
+   "operation": "feasibility",
+   "seed": 3026510960,
+   "accepted": false,
+   "s": 0.24489795917838098,
+   "orth": 0.5714285715069712,
+   "kl": 0.2857142857111985
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "0,1,1",
+   "operation": "feasibility",
+   "seed": 3798250284,
+   "accepted": false,
+   "s": 0.24489795925550584,
+   "orth": 0.5714285713834154,
+   "kl": 0.285714285756188
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,0,1",
+   "operation": "feasibility",
+   "seed": 3316437578,
+   "accepted": false,
+   "s": 0.32602068365485226,
+   "orth": 0.13960129743655036,
+   "kl": 0.09548376365145685
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,0,1",
+   "operation": "feasibility",
+   "seed": 179148143,
+   "accepted": false,
+   "s": 0.3260206843550123,
+   "orth": 0.1396012956320667,
+   "kl": 0.09328654785136496
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,0,1",
+   "operation": "feasibility",
+   "seed": 2279101809,
+   "accepted": false,
+   "s": 0.326020683271921,
+   "orth": 0.13960129703776702,
+   "kl": 0.0955157723587236
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,0,1",
+   "operation": "feasibility",
+   "seed": 3534295299,
+   "accepted": false,
+   "s": 0.32602068358256153,
+   "orth": 0.13960129749775718,
+   "kl": 0.09569269692354544
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,1,0",
+   "operation": "feasibility",
+   "seed": 989447008,
+   "accepted": false,
+   "s": 0.32602068350994123,
+   "orth": 0.13960129754795703,
+   "kl": 0.07005234802407385
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,1,0",
+   "operation": "feasibility",
+   "seed": 3217372706,
+   "accepted": false,
+   "s": 0.32602068305659765,
+   "orth": 0.13960129772722984,
+   "kl": 0.08715660493153295
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,1,0",
+   "operation": "feasibility",
+   "seed": 914919909,
+   "accepted": false,
+   "s": 0.32602068351323266,
+   "orth": 0.139601297454085,
+   "kl": 0.08026390829229994
+  },
+  {
+   "mode": "cyclic_projector",
+   "allocation": "1,1,0",
+   "operation": "feasibility",
+   "seed": 496263738,
+   "accepted": false,
+   "s": 0.32602068433469494,
+   "orth": 0.13960129694354606,
+   "kl": 0.0903302297781041
+  }
+ ]
+}

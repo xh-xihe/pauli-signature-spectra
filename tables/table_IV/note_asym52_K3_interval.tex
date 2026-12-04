@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Exact $((5,3))$ codes with nonzero signature for
+  $\{X_i,Y_i,Z_i,Z_iZ_j\}$}
+\end{center}
+
+\noindent
+The row $(r,n,K)=(2,5,3)$ of Table~IV concerns the unconstrained spectrum of
+$\mathcal E^{\mathrm{asym}}_{5,2}=\{X_i,Y_i,Z_i\}_{i=1}^{5}\cup\{Z_iZ_j\}_{1\le i<j\le5}$.
+The two-parameter family below consists of exact detecting codes and attains
+every $\lambda^*\in[0,\sqrt2/3]$. The unconstrained spectrum therefore contains
+$[0,\sqrt2/3]\approx[0,0.4714]$.
+
+% The text between the markers can be inserted into Appendix E.
+% BEGIN MANUSCRIPT TEXT
+\paragraph{Notation.}
+Qubits $1,2$ form one pair, qubits $3,4$ a second pair, and qubit $5$ is
+single. On a pair we use the Bell vectors
+\[
+  \Phi^{\pm}=\frac{|00\rangle\pm|11\rangle}{\sqrt2},\qquad
+  \Psi^{\pm}=\frac{|01\rangle\pm|10\rangle}{\sqrt2},
+\]
+and the two planes
+$\mathcal S_+=\operatorname{span}\{\Phi^-,\Psi^+\}$ and
+$\mathcal S_-=\operatorname{span}\{\Phi^+,\Psi^-\}$, which are the $\pm1$
+eigenspaces of $Y\otimes Y$. Three elementary facts are used.
+\begin{itemize}
+\item[(F1)] Each of $X\otimes I$, $I\otimes X$, $Z\otimes I$, $I\otimes Z$
+  anticommutes with $Y\otimes Y$ and therefore exchanges $\mathcal S_+$ and
+  $\mathcal S_-$.
+\item[(F2)] Every $Y_k$ is purely imaginary and antisymmetric in the
+  computational basis, so $\langle v|Y_k|v\rangle=0$ for every vector $v$
+  with real amplitudes.
+\item[(F3)] $Z\otimes Z$ equals $+1$ on $\Phi^\pm$ and $-1$ on $\Psi^\pm$.
+  Moreover $(Z\otimes I)\Phi^\pm=\Phi^\mp$, $(Z\otimes I)\Psi^\pm=\Psi^\mp$,
+  $(I\otimes Z)\Phi^\pm=\Phi^\mp$, and $(I\otimes Z)\Psi^\pm=-\Psi^\mp$.
+\end{itemize}
+
+\begin{proposition}
+\label{prop:asym52_K3_family}
+Let $\xi,\eta\in[0,\pi/2]$ and choose $\theta,\phi\in[0,\pi/2]$ with
+\begin{equation}
+  \cos2\theta=\tfrac13\cos2\xi,\qquad \cos2\phi=-\tfrac13\cos2\eta .
+  \label{eq:asym52_angles}
+\end{equation}
+On the pair $(1,2)$ put
+\[
+  \mu=\cos\theta\,\Phi^-+\sin\theta\,\Psi^+,\qquad
+  \nu=\sin\theta\,\Phi^--\cos\theta\,\Psi^+,\qquad
+  \chi=\cos\xi\,\Psi^-+\sin\xi\,\Phi^+,
+\]
+and on the pair $(3,4)$ put
+\[
+  \rho^{\pm}=\cos\eta\,\Phi^{\pm}+\sin\eta\,\Psi^{\mp},\qquad
+  \tau^{\pm}=\cos\phi\,\Phi^{\pm}+\sin\phi\,\Psi^{\mp},\qquad
+  \kappa^{\pm}=\sin\phi\,\Phi^{\pm}-\cos\phi\,\Psi^{\mp}.
+\]
+Define the five-qubit vectors
+\begin{equation}
+\begin{aligned}
+  c_1&=\tfrac1{\sqrt2}\bigl(\mu\otimes\rho^{+}\otimes|0\rangle
+        +\chi\otimes\tau^{+}\otimes|1\rangle\bigr),\\
+  c_2&=\tfrac1{\sqrt2}\bigl(\mu\otimes\rho^{-}\otimes|1\rangle
+        -\chi\otimes\tau^{-}\otimes|0\rangle\bigr),\\
+  c_3&=\tfrac1{\sqrt2}\,\nu\otimes\bigl(\kappa^{-}\otimes|0\rangle
+        +\kappa^{+}\otimes|1\rangle\bigr).
+\end{aligned}
+\label{eq:asym52_codewords}
+\end{equation}
+Then $c_1,c_2,c_3$ are orthonormal, and the projector $P$ onto their span
+satisfies $PEP=\alpha_EP$ for every
+$E\in\mathcal E^{\mathrm{asym}}_{5,2}$, with
+\[
+  \alpha_{Z_1Z_2}=-\tfrac13\cos2\xi,\qquad
+  \alpha_{Z_3Z_4}=\tfrac13\cos2\eta,
+\]
+and $\alpha_E=0$ for the other $23$ operators. Consequently
+\[
+  \lambda^{*2}(P)=\frac{\cos^22\xi+\cos^22\eta}{9},
+\]
+which takes every value in $[0,2/9]$.
+\end{proposition}
+
+\begin{proof}
+All vectors have real amplitudes. The vectors $\mu,\nu$ are orthonormal in
+$\mathcal S_+$ and $\chi\in\mathcal S_-$, so $\mu,\nu,\chi$ are orthonormal.
+On qubits $3,4,5$ write
+\[
+  a_1=\rho^+|0\rangle,\quad b_1=\tau^+|1\rangle,\quad
+  a_2=\rho^-|1\rangle,\quad b_2=\tau^-|0\rangle,\quad
+  g=\tfrac1{\sqrt2}\bigl(\kappa^-|0\rangle+\kappa^+|1\rangle\bigr),
+\]
+so that $c_1=(\mu a_1+\chi b_1)/\sqrt2$, $c_2=(\mu a_2-\chi b_2)/\sqrt2$,
+and $c_3=\nu g$. Here $\rho^+,\tau^+,\kappa^+\in\mathcal S_-$ and
+$\rho^-,\tau^-,\kappa^-\in\mathcal S_+$, with $\kappa^\pm\perp\tau^\pm$.
+Any two of $a_1,b_1,a_2,b_2,g$ are orthogonal: they differ either in the
+state of qubit $5$, or in the plane $\mathcal S_\pm$ of the pair $(3,4)$, or
+through $\kappa^\pm\perp\tau^\pm$. Hence $c_1,c_2,c_3$ are orthonormal.
+
+\emph{Step 1: operators on qubits $1,2$.} Since $a_1,b_1,a_2,b_2,g$ are
+orthonormal, an operator $E$ on the first pair has
+$\langle c_k|E|c_l\rangle=0$ for $k\ne l$ and
+\[
+  \langle c_1|E|c_1\rangle=\langle c_2|E|c_2\rangle
+  =\tfrac12\bigl(\langle\mu|E|\mu\rangle+\langle\chi|E|\chi\rangle\bigr),
+  \qquad
+  \langle c_3|E|c_3\rangle=\langle\nu|E|\nu\rangle .
+\]
+For $E\in\{X_1,X_2,Z_1,Z_2\}$ all three expectations vanish by (F1), and
+for $E\in\{Y_1,Y_2\}$ by (F2). For $E=Z_1Z_2$, (F3) gives
+$\langle\mu|E|\mu\rangle=\cos2\theta$,
+$\langle\chi|E|\chi\rangle=-\cos2\xi$, and
+$\langle\nu|E|\nu\rangle=-\cos2\theta$. The three diagonal entries agree
+exactly when $\cos2\theta=\tfrac13\cos2\xi$, and then
+$\alpha_{Z_1Z_2}=-\cos2\theta=-\tfrac13\cos2\xi$.
+
+\emph{Step 2: operators on qubits $3,4,5$.} Since $\mu,\chi,\nu$ are
+orthonormal, such an $E$ has
+$\langle c_3|E|c_1\rangle=\langle c_3|E|c_2\rangle=0$,
+$\langle c_k|E|c_k\rangle
+ =\tfrac12(\langle a_k|E|a_k\rangle+\langle b_k|E|b_k\rangle)$ for $k=1,2$,
+$\langle c_3|E|c_3\rangle=\langle g|E|g\rangle$, and
+$\langle c_1|E|c_2\rangle
+ =\tfrac12(\langle a_1|E|a_2\rangle-\langle b_1|E|b_2\rangle)$.
+
+(i) $E\in\{X_3,X_4,Z_3,Z_4,Z_3Z_5,Z_4Z_5\}$. On the pair $(3,4)$ these
+exchange $\mathcal S_\pm$ by (F1), and on qubit $5$ they are diagonal.
+Each of $a_k,b_k$ lies in a single plane, so its expectation vanishes. In
+$\langle g|E|g\rangle$ the cross terms vanish on qubit $5$ and the direct
+terms vanish by the exchange of planes. In $\langle c_1|E|c_2\rangle$ the
+states of qubit $5$ are orthogonal. Hence $\alpha_E=0$.
+
+(ii) $E\in\{Y_3,Y_4\}$. The diagonal entries vanish by (F2), and
+$\langle c_1|E|c_2\rangle=0$ on qubit $5$.
+
+(iii) $E=Z_5$. The diagonal entries are $\tfrac12(1-1)=0$ for
+$c_1,c_2,c_3$, and $\langle c_1|E|c_2\rangle=0$ on qubit $5$.
+
+(iv) $E\in\{X_5,Y_5\}$. These flip qubit $5$, so
+$\langle a_k|E|a_k\rangle=\langle b_k|E|b_k\rangle=0$. Further
+$\langle g|E|g\rangle$ is a combination of
+$\langle\kappa^-|\kappa^+\rangle$ and its conjugate, which vanish because
+$\kappa^-\in\mathcal S_+$ and $\kappa^+\in\mathcal S_-$. For the same
+reason $\langle a_1|E|a_2\rangle$ and $\langle b_1|E|b_2\rangle$, which
+are multiples of $\langle\rho^+|\rho^-\rangle$ and
+$\langle\tau^+|\tau^-\rangle$, vanish.
+
+(v) $E=Z_3Z_4$. By (F3),
+$\langle a_k|E|a_k\rangle=\cos2\eta$,
+$\langle b_k|E|b_k\rangle=\cos2\phi$, and
+$\langle g|E|g\rangle=-\cos2\phi$, while $\langle c_1|E|c_2\rangle=0$ on
+qubit $5$. The diagonal entries agree exactly when
+$\cos2\phi=-\tfrac13\cos2\eta$, and then
+$\alpha_{Z_3Z_4}=-\cos2\phi=\tfrac13\cos2\eta$.
+
+\emph{Step 3: $E=Z_iZ_j$ with $i\in\{1,2\}$ and $j\in\{3,4,5\}$.} By (F1),
+$Z_i$ exchanges the planes of the first pair, so among $\mu,\chi,\nu$ its
+only nonzero matrix elements are the real numbers
+$m_i=\langle\mu|Z_i|\chi\rangle$ and $n_i=\langle\nu|Z_i|\chi\rangle$. Thus
+\begin{align*}
+  \langle c_1|E|c_1\rangle&=m_i\,\langle a_1|Z_j|b_1\rangle, &
+  \langle c_2|E|c_2\rangle&=-m_i\,\langle a_2|Z_j|b_2\rangle, &
+  \langle c_3|E|c_3\rangle&=0,\\
+  \langle c_3|E|c_1\rangle&=\tfrac{n_i}{\sqrt2}\langle g|Z_j|b_1\rangle, &
+  \langle c_3|E|c_2\rangle&=-\tfrac{n_i}{\sqrt2}\langle g|Z_j|b_2\rangle,
+\end{align*}
+\[
+  \langle c_1|E|c_2\rangle=\tfrac{m_i}{2}
+     \bigl(\langle b_1|Z_j|a_2\rangle-\langle a_1|Z_j|b_2\rangle\bigr).
+\]
+\begin{sloppypar}\noindent
+Because $Z_j$ is diagonal on qubit $5$,
+$\langle a_1|Z_j|b_1\rangle=\langle a_2|Z_j|b_2\rangle=0$. Next,
+$\langle g|Z_j|b_1\rangle$ equals
+$\langle\kappa^+|Z_j|\tau^+\rangle/\sqrt2$ for $j=3,4$ and
+$-\langle\kappa^+|\tau^+\rangle/\sqrt2$ for $j=5$. The first vanishes by
+(F1) and the second because $\kappa^+\perp\tau^+$. The same argument with
+$\kappa^-,\tau^-$ gives $\langle g|Z_j|b_2\rangle=0$. Finally compare
+$\langle a_1|Z_j|b_2\rangle$ with $\langle b_1|Z_j|a_2\rangle$. For $j=5$ both vanish because
+$\rho^\pm$ and $\tau^\mp$ lie in different planes. For $j=3$, (F3) gives
+$Z_3\tau^-=\tau^+$ and $Z_3\rho^-=\rho^+$, so both equal
+$\langle\rho^+|\tau^+\rangle=\cos(\eta-\phi)$. For $j=4$, (F3) gives
+$Z_4\tau^-=\cos\phi\,\Phi^+-\sin\phi\,\Psi^-$ and
+$Z_4\rho^-=\cos\eta\,\Phi^+-\sin\eta\,\Psi^-$, so both equal
+$\cos(\eta+\phi)$. Hence every matrix element of $E$ vanishes and
+$\alpha_E=0$.
+\end{sloppypar}
+
+Steps 1--3 cover $7+12+6=25$ operators, which is all of
+$\mathcal E^{\mathrm{asym}}_{5,2}$. As $\xi$ and $\eta$ range over
+$[0,\pi/4]$, $\cos^22\xi$ and $\cos^22\eta$ range independently over
+$[0,1]$.
+\end{proof}
+
+At $\xi=\eta=0$ the code is spanned by
+\begin{equation}
+\begin{aligned}
+  c_1&=\tfrac1{\sqrt6}\Bigl[(\sqrt2\,\Phi^-+\Psi^+)\,\Phi^+\,|0\rangle
+        +\Psi^-\,(\Phi^++\sqrt2\,\Psi^-)\,|1\rangle\Bigr],\\
+  c_2&=\tfrac1{\sqrt6}\Bigl[(\sqrt2\,\Phi^-+\Psi^+)\,\Phi^-\,|1\rangle
+        -\Psi^-\,(\Phi^-+\sqrt2\,\Psi^+)\,|0\rangle\Bigr],\\
+  c_3&=\tfrac1{3\sqrt2}\,(\Phi^--\sqrt2\,\Psi^+)
+        \Bigl[(\sqrt2\,\Phi^--\Psi^+)\,|0\rangle
+             +(\sqrt2\,\Phi^+-\Psi^-)\,|1\rangle\Bigr],
+\end{aligned}
+\label{eq:asym52_endpoint}
+\end{equation}
+where in each product the first factor lives on qubits $1,2$, the second on
+qubits $3,4$, and the ket on qubit $5$. For this code
+$\alpha_{Z_1Z_2}=-1/3$, $\alpha_{Z_3Z_4}=1/3$, all other coefficients
+vanish, and $\lambda^*=\sqrt2/3$.
+% END MANUSCRIPT TEXT
+
+\begin{remark}
+The Pauli operator $L=Y_1Y_2Z_3X_5$ maps $c_1\mapsto c_2\mapsto c_1$ and
+fixes $c_3$, so it commutes with $P$. Because every Pauli operator in the
+family that acts on qubit $5$ through $X$ or $Y$ has weight one, the
+relative phase between the two terms of $c_3$ is arbitrary.
+\end{remark}
+
+\begin{remark}
+\textbf{Status of the upper endpoint.} Proposition~\ref{prop:asym52_K3_family}
+establishes attainability throughout $[0,\sqrt{2}/3]$. The squared upper
+endpoint of this construction is $2/9$, which rounds to $0.22$ in Table~IV.
+Global optimality remains open. The accompanying numerical records identify
+the targets, symmetry sectors, acceptance tolerances, and measured scores for
+this row. A rank-three projector commuting with
+$S_5$ lies in the Dicke space, because the other irreducible
+representations have dimensions $4$ and $5$.
+\end{remark}
+
+\begin{remark}
+\textbf{Verification.} The script \texttt{verify\_asym52\_K3\_family.py}
+checks orthonormality and the $25$ Knill--Laflamme conditions (1)
+symbolically for all $(\xi,\eta)$, by reducing each matrix entry modulo
+the relations \eqref{eq:asym52_angles} and $\cos^2+\sin^2=1$; (2) in exact
+arithmetic at $\xi=\eta=0$; and (3) numerically on a $13\times13$ grid.
+\end{remark}
+\end{document}
