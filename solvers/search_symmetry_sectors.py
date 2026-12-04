@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-JHRV full symmetry spectrum scanner.
+Search for Pauli signature spectra across symmetry sectors.
 
 The numqi implementation supports five symmetry modes.
 
@@ -33,10 +33,6 @@ import torch
 import numqi
 
 
-os.environ.setdefault("MKL_NUM_THREADS", "12")
-os.environ.setdefault("OMP_NUM_THREADS", "12")
-if torch.get_num_threads() != 12:
-    torch.set_num_threads(12)
 
 
 DTYPE_NP = np.complex128
@@ -115,7 +111,7 @@ class SearchConfig:
     scan_count: int = 0
     scan_lambda2_min: float = 0.0
     scan_lambda2_max: float = 5.0
-    legacy_detect_backend: bool = True
+    use_detection_grid: bool = True
     seed: int = 7
 
 
@@ -234,7 +230,7 @@ def orbit_indices(index: int, n: int) -> list[int]:
 
 
 @functools.lru_cache(maxsize=None)
-def legacy_cyclic_k0_embedding(n: int) -> np.ndarray:
+def cyclic_orbit_basis(n: int) -> np.ndarray:
     dim = 2**n
     representatives: set[int] = set()
     columns: list[np.ndarray] = []
@@ -909,7 +905,7 @@ def optimize_target(
     return best, fallback_best
 
 
-def optimize_target_legacy_scan(
+def optimize_detection_target(
     model: BaseSpectrumModel,
     target: float,
     config: SearchConfig,
@@ -959,8 +955,8 @@ def build_mode_backend_plan(
     dim = 2**n
     branches: list[BranchSpec] = []
 
-    legacy_detect_scan = (
-        config.legacy_detect_backend
+    use_target_grid = (
+        config.use_detection_grid
         and kl_level == "detect"
         and mode in {MODE_UNCONSTRAINED, MODE_CYCLIC_BASIS}
         and config.scan_count > 0
@@ -974,10 +970,10 @@ def build_mode_backend_plan(
 
     if mode == MODE_UNCONSTRAINED:
         branches.append(BranchSpec("full", UnconstrainedModel(op_list, dim, k, config.penalty_kl, 0.0, None, None)))
-        return ModeBackendPlan(branches=branches, target_optimizer="legacy_scan" if legacy_detect_scan else "general", use_endpoint_pass=not legacy_detect_scan)
+        return ModeBackendPlan(branches=branches, target_optimizer="detection_grid" if use_target_grid else "general", use_endpoint_pass=not use_target_grid)
 
     if mode == MODE_CYCLIC_BASIS:
-        basis = legacy_cyclic_k0_embedding(n) if legacy_detect_scan else cyclic_bases[0]
+        basis = cyclic_orbit_basis(n) if use_target_grid else cyclic_bases[0]
         if basis.shape[1] < k:
             return ModeBackendPlan(branches=[], target_optimizer="general", use_endpoint_pass=True)
         branches.append(
@@ -988,13 +984,13 @@ def build_mode_backend_plan(
                     basis,
                     k,
                     config.penalty_kl,
-                    config.penalty_sym if (use_soft_symmetry and not legacy_detect_scan) else 0.0,
-                    None if legacy_detect_scan else cyclic_generators,
-                    None if legacy_detect_scan or not use_soft_symmetry else cyclic_generators,
+                    config.penalty_sym if (use_soft_symmetry and not use_target_grid) else 0.0,
+                    None if use_target_grid else cyclic_generators,
+                    None if use_target_grid or not use_soft_symmetry else cyclic_generators,
                 ),
             )
         )
-        return ModeBackendPlan(branches=branches, target_optimizer="legacy_scan" if legacy_detect_scan else "general", use_endpoint_pass=not legacy_detect_scan)
+        return ModeBackendPlan(branches=branches, target_optimizer="detection_grid" if use_target_grid else "general", use_endpoint_pass=not use_target_grid)
 
     if mode == MODE_CYCLIC_PROJECTOR:
         if soft_only:
@@ -1154,8 +1150,8 @@ def run_mode_interval(
                     row_tag,
                     base=config.seed,
                 )
-                if plan.target_optimizer == "legacy_scan":
-                    candidate_target = optimize_target_legacy_scan(branch.model, float(target), config, seed_target)
+                if plan.target_optimizer == "detection_grid":
+                    candidate_target = optimize_detection_target(branch.model, float(target), config, seed_target)
                 else:
                     candidate_target, _ = optimize_target(branch.model, float(target), config, seed_target)
                 if candidate_target is not None:
@@ -1383,13 +1379,13 @@ def paper_table_action(args: argparse.Namespace) -> None:
         scan_count=args.scan_count,
         scan_lambda2_min=args.scan_lambda2_min,
         scan_lambda2_max=args.scan_lambda2_max,
-        legacy_detect_backend=args.legacy_detect_backend,
+        use_detection_grid=args.use_detection_grid,
         seed=args.seed,
     )
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    live_csv_path = outdir / "jhrv_paper_table_live.csv"
-    live_md_path = outdir / "jhrv_paper_table_live.md"
+    live_csv_path = outdir / "table_iv_live.csv"
+    live_md_path = outdir / "table_iv_live.md"
 
     results: list[tuple[TableRow, dict[str, IntervalResult]]] = []
     live_results: list[tuple[TableRow, dict[str, IntervalResult | None]]] = [
@@ -1422,8 +1418,8 @@ def paper_table_action(args: argparse.Namespace) -> None:
 
     print()
     print_paper_table(results)
-    csv_path = outdir / "jhrv_paper_table.csv"
-    latex_path = outdir / "jhrv_paper_table.tex"
+    csv_path = outdir / "table_iv.csv"
+    latex_path = outdir / "table_iv.tex"
     write_paper_table_csv(csv_path, results)
     write_paper_table_latex(latex_path, results)
     print()
@@ -1447,7 +1443,7 @@ def named_case_action(args: argparse.Namespace) -> None:
         scan_count=args.scan_count,
         scan_lambda2_min=args.scan_lambda2_min,
         scan_lambda2_max=args.scan_lambda2_max,
-        legacy_detect_backend=args.legacy_detect_backend,
+        use_detection_grid=args.use_detection_grid,
         seed=args.seed,
     )
     spec = next(item for item in NAMED_ARTICLE_ERRORS if item.name == args.name)
@@ -1486,7 +1482,7 @@ def single_row_action(args: argparse.Namespace) -> None:
         scan_count=args.scan_count,
         scan_lambda2_min=args.scan_lambda2_min,
         scan_lambda2_max=args.scan_lambda2_max,
-        legacy_detect_backend=args.legacy_detect_backend,
+        use_detection_grid=args.use_detection_grid,
         seed=args.seed,
     )
     matrices = [op for _, op in build_table_error_ops(row, kl_level=args.kl_level)]
@@ -1523,7 +1519,7 @@ def diagnostics_action(args: argparse.Namespace) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Full JHRV symmetry scanner using numqi.")
+    parser = argparse.ArgumentParser(description="Search Pauli signature spectra in symmetry sectors using numqi.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     common = argparse.ArgumentParser(add_help=False)
@@ -1540,15 +1536,15 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--scan-count", type=int, default=0)
     common.add_argument("--scan-lambda2-min", type=float, default=0.0)
     common.add_argument("--scan-lambda2-max", type=float, default=5.0)
-    common.add_argument("--legacy-detect-backend", dest="legacy_detect_backend", action="store_true")
-    common.add_argument("--no-legacy-detect-backend", dest="legacy_detect_backend", action="store_false")
-    common.set_defaults(legacy_detect_backend=True)
+    common.add_argument("--detection-grid", "--legacy-detect-backend", dest="use_detection_grid", action="store_true")
+    common.add_argument("--no-detection-grid", "--no-legacy-detect-backend", dest="use_detection_grid", action="store_false")
+    common.set_defaults(use_detection_grid=True)
     common.add_argument("--seed", type=int, default=7)
     common.add_argument("--use-soft-symmetry", action="store_true")
     common.add_argument("--soft-only", action="store_true")
 
     paper_table = subparsers.add_parser("paper-table", parents=[common], help="Reproduce the 5-column paper table.")
-    paper_table.add_argument("--outdir", default="out_jhrv_table")
+    paper_table.add_argument("--outdir", default="table_iv_search")
 
     named_case = subparsers.add_parser("named-case", parents=[common], help="Run one named article error family.")
     named_case.add_argument("--name", required=True, choices=[item.name for item in NAMED_ARTICLE_ERRORS])
@@ -1568,6 +1564,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
+    torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "12")))
     print(f"[setup] torch_threads={torch.get_num_threads()}")
     print(f"[setup] numqi={numqi.__file__}")
 

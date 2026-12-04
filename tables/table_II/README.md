@@ -13,11 +13,11 @@ python tables/table_II/verify.py
 python tables/index_archives.py
 ```
 
-The four numerical batches can also be run from their recorded seeds. Each JSON stores the setup, feasibility flag, feasible endpoint estimates and applicable target residuals. The original batches store scalar diagnostics. They do not archive the candidate frames.
+The four numerical batches can also be run from their recorded seeds. Each JSON stores the setup, feasibility flag, feasible endpoint estimates and applicable target residuals. The batch files store scalar diagnostics for each tuple.
 
 ```bash
-python tables/table_II/random_n3_cyclic_plus1_scan.py --sizes 5 --sets-per-size 1000 --seed 20260420 --grid-points 9 --output table_II_m5.json
-python tables/table_II/random_n3_cyclic_plus1_scan.py --sizes 6 --sets-per-size 1000 --seed 20260419 --grid-points 9 --output table_II_m6.json
-python tables/table_II/random_n3_cyclic_plus1_scan.py --sizes 5 --sets-per-size 3 --seed 314159 --grid-points 7 --output table_II_m5_small.json
-python tables/table_II/random_n3_cyclic_plus1_scan.py --sizes 6 --sets-per-size 10 --seed 314159 --grid-points 7 --output table_II_m6_small.json
+python solvers/sample_cyclic_tuples.py --sizes 5 --sets-per-size 1000 --seed 20260420 --grid-points 9 --output table_II_m5.json
+python solvers/sample_cyclic_tuples.py --sizes 6 --sets-per-size 1000 --seed 20260419 --grid-points 9 --output table_II_m6.json
+python solvers/sample_cyclic_tuples.py --sizes 5 --sets-per-size 3 --seed 314159 --grid-points 7 --output table_II_m5_small.json
+python solvers/sample_cyclic_tuples.py --sizes 6 --sets-per-size 10 --seed 314159 --grid-points 7 --output table_II_m6_small.json
 ```

@@ -15,7 +15,7 @@ def main():
     p.add_argument("--out", type=Path, default=Path("reproduced"))
     p.add_argument("--jobs", type=int, default=1, help="Number of local CPU worker processes.")
     p.add_argument("--include-batches", action="store_true",
-                   help="Also regenerate the original Table I/II random populations and small source batches.")
+                   help="Also regenerate the Table I/II random populations and small batches.")
     args = p.parse_args()
     if args.jobs < 1:
         p.error("--jobs must be positive.")
@@ -45,9 +45,10 @@ def main():
             continue
         if kind == "fixed_target":
             if (table, config["row"], config["mode"]) != ("IV","r2_n5_K3_dasym","unconstrained"):
-                p.error("This original fixed-target experiment uses the unrestricted five-qubit rank-three model.")
+                p.error("This fixed-target experiment uses the unrestricted five-qubit rank-three model.")
             destination = folder/"fixed_target"
-            subprocess.run([sys.executable, str(scripts/"table_IV"/"run_original_5_3_r2.py"),
+            subprocess.run([sys.executable, str(scripts.parent/"solvers"/"scan_stiefel_targets.py"),
+                            "--qubits", "5", "--rank", "3", "--zz-order", "2",
                             "--target-s", str(config["target_s"]), "--seed", str(config["seed"]),
                             "--restarts", str(config["restarts"]), "--outdir", str(destination)], check=True, env=env)
             (destination/"config.json").write_text(json.dumps(config, indent=2)+"\n", encoding="utf8")

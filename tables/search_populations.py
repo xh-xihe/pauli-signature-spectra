@@ -1,4 +1,4 @@
-"""Replay the original random populations and report the observed counts."""
+"""Replay the random Pauli populations and report the observed counts."""
 import argparse
 from collections import Counter
 import json
@@ -33,8 +33,8 @@ def main():
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).resolve().parents[1]
-    scanner = "random_n3_pauli_lambda_scan.py" if args.table == "I" else "random_n3_cyclic_plus1_scan.py"
-    script = root/"codes"/scanner
+    scanner = "sample_unrestricted_tuples.py" if args.table == "I" else "sample_cyclic_tuples.py"
+    script = root/"solvers"/scanner
     paths = [args.config] if args.config else sorted((root/"configs"/"populations").glob(args.table+"_*.json"))
     if not paths:
         p.error("No population configurations found.")

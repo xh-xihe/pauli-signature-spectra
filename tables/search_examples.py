@@ -4,11 +4,13 @@ import csv
 import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+import sys
 
 import torch
 from search_config import load_rows, save_config
-from table_I import random_n3_pauli_lambda_scan as unrestricted
-from table_II import random_n3_cyclic_plus1_scan as cyclic
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solvers"))
+import sample_unrestricted_tuples as unrestricted
+import sample_cyclic_tuples as cyclic
 
 
 def run_example(job):

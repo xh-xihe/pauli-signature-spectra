@@ -27,8 +27,8 @@ Add `--include-batches` to regenerate the larger random populations discussed ar
 
 [Numerical settings and result provenance](tables/FROM_SCRATCH.md) · [Table I](tables/from_scratch/I/table.md) · [Table II](tables/from_scratch/II/table.md) · [Table III](tables/from_scratch/III/table.md) · [Table IV](tables/from_scratch/IV/table.md)
 
-- [Original search scripts](codes/README.md) are the authors' working Python programs for Tables I–IV, including the numqi Stiefel searches for Tables III and IV.
-- [Table results and independent checks](tables/README.md) cover the three-, four- and five-qubit examples in Appendices D and E. The later SciPy searches, archived codewords and analytic constructions for Tables III and IV are documented there.
+- [Search solvers](solvers/README.md) sample Pauli tuples, search symmetry sectors and optimize codewords at specified target scores.
+- [Table results and independent checks](tables/README.md) cover the three-, four- and five-qubit examples in Appendices D and E. They include SciPy searches, archived codewords and analytic constructions for Tables III and IV.
 - [Eight-qubit codes](numerics_823/README.md) and [nine-qubit codes](numerics_923/README.md) support the distance-three results in Appendix F.
 
 ## Citation

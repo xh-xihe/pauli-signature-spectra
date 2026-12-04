@@ -3,7 +3,10 @@ import argparse
 import json
 from pathlib import Path
 
-import random_n3_pauli_lambda_scan as scan
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "solvers"))
+import sample_unrestricted_tuples as scan
 
 ROWS = [
     "YXY ZXZ IZX ZYZ YIZ XXZ",
@@ -22,7 +25,7 @@ def main():
         seed = 155907 + i
         terms = words.split()
         fit = scan.scan_one_set(matrices, [labels.index(s) for s in terms],
-                                K=2, grid_points=21, seed=seed)
+                                K=2, grid_points=21, seed=seed, protocol={"optimizer": {"gram_tolerance": 1e-8}})
         records.append({"labels": terms, "seed": seed, "result": fit})
         print(i + 1, fit["feasible"], fit.get("lam_min"), fit.get("lam_max"),
               sum(point["ok"] for point in fit.get("scans", [])), flush=True)

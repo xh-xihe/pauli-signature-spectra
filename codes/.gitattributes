@@ -1,2 +1,0 @@
-# Preserve original research scripts byte for byte, including their line endings.
-*.py -text whitespace=cr-at-eol

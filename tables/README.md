@@ -4,7 +4,7 @@ Tables I–III contain three-qubit examples from Appendix D. Table IV contains f
 
 For the complete random-start workflow, use `python reproduce_tables.py --jobs 4 --out reproduced` from the repository root. [Parameters and commands](FROM_SCRATCH.md) · [Reference runs](from_scratch)
 
-The authors' [original search scripts](../codes/README.md) are under `codes/`. For Tables III and IV, `reproduce.py` and `extrema.py` in this directory are later, independent SciPy implementations. Their result files record the starts and methods used in those runs. In particular, the nine target witnesses in the unrestricted `5_3_r2` grid come from the analytic family.
+The [search solvers](../solvers/README.md) implement Pauli tuple sampling and Stiefel optimization. The SciPy routines in `reproduce.py` and `extrema.py` compute target witnesses and free extrema. The nine target witnesses in the unrestricted `5_3_r2` grid use the explicit analytic family.
 
 | Table | Data and code |
 | --- | --- |
@@ -32,7 +32,7 @@ The frame verifier independently applies each Pauli word to computational-basis 
 
 Tables I and II have batch commands in their own directories. To replay Tables III and IV from fresh optimization, run the commands below in order. These commands update the local result files. The expanded search on the five-qubit rank-two distance-two row uses 16 independent feasibility starts per sector.
 
-The original random-scan JSON files retain their historical diagnostics. When rerunning Tables I and II, the released scripts also reject final frames whose Gram matrix differs from the identity by more than 1e-8 in Frobenius norm.
+The random-population files contain scalar diagnostics for each tuple. The fixed-tuple searches for Tables I and II also require the Frobenius norm of the Gram error to be at most 1e-8.
 
 ```bash
 python tables/reproduce.py III

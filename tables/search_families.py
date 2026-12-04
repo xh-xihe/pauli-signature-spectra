@@ -1,4 +1,4 @@
-"""Blind Table III/IV search using the authors' numqi models, followed by constrained refinement."""
+"""Blind Table III/IV search using numqi Stiefel models, followed by constrained refinement."""
 import argparse
 import csv
 import json
@@ -10,10 +10,10 @@ import sys
 
 for setting in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ[setting] = "1"
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "codes"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solvers"))
 import numpy as np
 import torch
-import jhrv
+import search_symmetry_sectors as symmetry_search
 from search import Block, Branch, accepted, polish, run_trial, seed_for, symmetry_error, validate
 from extrema import coordinates, free_endpoint
 from symmetry import operator_word
@@ -21,11 +21,11 @@ from search_config import load_rows, save_config
 
 
 def search_branch(model, name, n, k):
-    if isinstance(model, jhrv.UnconstrainedModel):
+    if isinstance(model, symmetry_search.UnconstrainedModel):
         blocks = [Block((np.eye(2**n),), k)]
-    elif isinstance(model, jhrv.EmbeddedModel):
+    elif isinstance(model, symmetry_search.EmbeddedModel):
         blocks = [Block((model.basis.numpy(),), k)]
-    elif isinstance(model, jhrv.CyclicProjectorModel):
+    elif isinstance(model, symmetry_search.CyclicProjectorModel):
         ranks = [rank for rank in model.allocation if rank]
         blocks = [Block((b.numpy(),), r) for b, r in zip(model.basis_tensors, ranks, strict=True)]
     else:
@@ -40,13 +40,13 @@ def experiment(job):
     c, mode, folder = job
     torch.set_num_threads(1)
     row_name = c["row"]
-    row = jhrv.NamedErrorSpec(row_name, c["n"], c["k"])
+    row = symmetry_search.NamedErrorSpec(row_name, c["n"], c["k"])
     repeats = c["endpoint_restarts"]
     ops = np.stack([operator_word(tuple(w)) for w in c["paulis"]])
     validation = c["validation"]
     entry_tol = validation["max_matrix_entry"]
     score_tol = validation["absolute_score_error"]
-    plan = jhrv.build_mode_backend_plan(row, mode, list(ops), jhrv.SearchConfig(penalty_kl=c["kl_weight"]))
+    plan = symmetry_search.build_mode_backend_plan(row, mode, list(ops), symmetry_search.SearchConfig(penalty_kl=c["kl_weight"]))
     frames, records, sectors = {}, [], []
     usable = []
 
@@ -72,12 +72,12 @@ def experiment(job):
             model.set_lambda_target(direction)
             candidates = []
             if any(p.numel() for p in model.parameters()):
-                callback = jhrv.numqi.optimize.MinimizeCallback(print_freq=0)
-                jhrv.numqi.optimize.minimize(model, theta0="uniform", num_repeat=repeats,
+                callback = symmetry_search.numqi.optimize.MinimizeCallback(print_freq=0)
+                symmetry_search.numqi.optimize.minimize(model, theta0="uniform", num_repeat=repeats,
                     tol=c["optimizer_tolerance"], maxiter=c["endpoint_maxiter"], callback=callback, seed=base, print_every_round=0)
                 with torch.no_grad():
                     for state in callback.history_state:
-                        jhrv.numqi.optimize.set_model_flat_parameter(model, state["optim_x"])
+                        symmetry_search.numqi.optimize.set_model_flat_parameter(model, state["optim_x"])
                         candidates.append(model.build_code().numpy().copy())
             else:
                 candidates.append(model.build_code().detach().numpy())
@@ -103,11 +103,11 @@ def experiment(job):
             for target in extra["squared_targets"]:
                 base = extra["seed"]
                 model.set_lambda_target(np.sqrt(target))
-                callback = jhrv.numqi.optimize.MinimizeCallback(print_freq=0)
-                jhrv.numqi.optimize.minimize(model, theta0="uniform", num_repeat=extra["restarts"], tol=c["optimizer_tolerance"],
+                callback = symmetry_search.numqi.optimize.MinimizeCallback(print_freq=0)
+                symmetry_search.numqi.optimize.minimize(model, theta0="uniform", num_repeat=extra["restarts"], tol=c["optimizer_tolerance"],
                     maxiter=extra["maxiter"], callback=callback, seed=base, print_every_round=0)
                 for index, state in enumerate(callback.history_state):
-                    jhrv.numqi.optimize.set_model_flat_parameter(model, state["optim_x"])
+                    symmetry_search.numqi.optimize.set_model_flat_parameter(model, state["optim_x"])
                     raw = model.build_code().detach().numpy()
                     record(raw, b.name, "geometric_target", base, target, restart=index)
                     if validate(raw, ops)["s"] < 1e-5:
@@ -162,7 +162,7 @@ def main():
     p.add_argument("--restarts", type=int)
     p.add_argument("--config", type=Path)
     p.add_argument("--row", nargs="+")
-    p.add_argument("--mode", choices=jhrv.ALL_MODES)
+    p.add_argument("--mode", choices=symmetry_search.ALL_MODES)
     args = p.parse_args()
     if args.jobs < 1 or (args.restarts is not None and args.restarts < 1):
         p.error("Jobs and restarts must be positive.")

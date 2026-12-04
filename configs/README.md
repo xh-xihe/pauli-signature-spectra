@@ -9,9 +9,9 @@ The same entry point runs one configuration or a full table. The search reads th
 | III | [4 named families](III) | [12 symmetry cells](../tables/from_scratch/III/table.md) |
 | IV | [14 combinations of rank and error family](IV) | [70 symmetry cells](../tables/from_scratch/IV/table.md) |
 
-The [five random-population configurations](populations) also work with `--config`. Their fields give the batch seed, tuple sizes, sample count per size and grid size. For example, `python reproduce_tables.py --config configs/populations/II_m5_3.json --out small_batch` regenerates the small three-tuple cyclic batch. [Original Table I batch](../tables/table_I/results) · [Original Table II batches](../tables/table_II/results)
+The [five random-population configurations](populations) also work with `--config`. Their fields give the batch seed, tuple sizes, sample count per size and grid size. For example, `python reproduce_tables.py --config configs/populations/II_m5_3.json --out small_batch` regenerates the small three-tuple cyclic batch. [Table I batch](../tables/table_I/results) · [Table II batches](../tables/table_II/results)
 
-The separate [fixed-target configuration](target_checks/IV_r2_n5_K3_s022.json) asks the original rank-three unrestricted solver to find a code at the specified squared score 0.22. The [main row configuration](IV/r2_n5_K3_dasym.json) estimates its extrema from random starts and a geometric discovery grid.
+The separate [fixed-target configuration](target_checks/IV_r2_n5_K3_s022.json) asks the rank-three unrestricted solver to find a code at the specified squared score 0.22. The [main row configuration](IV/r2_n5_K3_dasym.json) estimates its extrema from random starts and a geometric discovery grid.
 
 In every file, `n` is the number of qubits, `k` is the code rank, and `paulis` gives the ordered monitored tuple. The grid size includes both endpoints. The endpoints used to form this grid are estimated during the run. `modes` selects the symmetry conditions for the row.
 

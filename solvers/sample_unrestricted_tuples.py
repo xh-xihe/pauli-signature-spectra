@@ -2,7 +2,7 @@
 """
 Random n=3 Pauli-set scan for the attainable lambda_*^2 range at K=2.
 
-This script follows the setup in the draft:
+The search uses the following quantities:
 - P is a rank-K projector on n qubits.
 - A Pauli set E is "detectable" when P E_a P = alpha_a P for every E_a in E.
 - lambda_*^2(P) = sum_a alpha_a^2 for the chosen tuple E=(E_1,...,E_m),
@@ -19,7 +19,7 @@ Dependencies:
     numpy, torch
 
 Example:
-    python random_n3_pauli_lambda_scan.py --n 3 --K 2 --sizes 6 7 8 \
+    python solvers/sample_unrestricted_tuples.py --n 3 --K 2 --sizes 6 7 8 \
         --sets-per-size 5 --grid-points 9 --output results.json
 """
 from __future__ import annotations
@@ -108,6 +108,7 @@ def optimize_lbfgs(
 ) -> dict[str, Any]:
     """LBFGS over full-rank complex matrices with polar projection inside the objective."""
     optimizer = optimizer or {}
+    gram_tolerance = optimizer.get("gram_tolerance")
     torch.manual_seed(seed)
     D = errors.shape[-1]
     best: dict[str, Any] | None = None
@@ -154,17 +155,18 @@ def optimize_lbfgs(
             pass
 
         with torch.no_grad():
-            if not torch.isfinite(theta).all():
-                continue
-            try:
-                frame = polar_stiefel(theta)
-            except torch.linalg.LinAlgError:
-                continue
-            gram_error = torch.linalg.matrix_norm(
-                frame.conj().T @ frame - torch.eye(K, dtype=frame.dtype, device=frame.device)
-            )
-            if not torch.isfinite(gram_error) or gram_error > optimizer.get("gram_tolerance", 1e-8):
-                continue
+            if gram_tolerance is not None:
+                if not torch.isfinite(theta).all():
+                    continue
+                try:
+                    frame = polar_stiefel(theta)
+                except torch.linalg.LinAlgError:
+                    continue
+                gram_error = torch.linalg.matrix_norm(
+                    frame.conj().T @ frame - torch.eye(K, dtype=frame.dtype, device=frame.device)
+                )
+                if not torch.isfinite(gram_error) or gram_error > gram_tolerance:
+                    continue
             kl, lam2, alphas = kl_and_lambda2(theta, errors)
             if mode == "feas":
                 loss = kl
@@ -397,7 +399,7 @@ def main() -> None:
     parser.add_argument("--sets-per-size", type=int, default=5, help="number of random sets for each size")
     parser.add_argument("--grid-points", type=int, default=9, help="number of target values in the interval scan")
     parser.add_argument("--seed", type=int, default=1234, help="RNG seed")
-    parser.add_argument("--output", type=str, default="random_n3_pauli_lambda_scan_results.json", help="JSON output path")
+    parser.add_argument("--output", type=str, default="sample_unrestricted_tuples_results.json", help="JSON output path")
     args = parser.parse_args()
 
     results = run_experiment(

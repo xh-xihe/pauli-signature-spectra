@@ -1,0 +1,12 @@
+{
+  "qubits": 5,
+  "rank": 3,
+  "mode": "unconstrained",
+  "distance": "asym",
+  "zz_order": 2,
+  "targets_s": [
+    0.22
+  ],
+  "base_seed": 155907,
+  "restarts": 50
+}
